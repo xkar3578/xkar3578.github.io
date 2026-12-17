@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e9fbfa">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Syed Usman Shah — Senior Full-Stack Developer">
-  <meta property="og:description" content="Seven web, mobile and desktop projects, including HyperSpin, Fluuz, Mercado Express and POCO.">
+  <meta property="og:description" content="Explore 11 web, mobile and desktop projects, including HyperTheme Designer, HyperList, Fluuz and Mercado Express.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/terminal.svg">
   <script>
     try {
@@ -98,7 +98,7 @@
       <div class="project-head">
         <h2 id="project-heading"><span class="selected">Selected </span><span class="project-word">projects</span><span class="period">.</span></h2>
         <div class="controls">
-          <button class="text-link" id="all-projects" type="button" aria-expanded="false" aria-controls="cards">View all 7</button>
+          <button class="text-link" id="all-projects" type="button" aria-expanded="false" aria-controls="cards">View all 11</button>
           <button class="icon-button prev" type="button" aria-label="Previous project" aria-controls="cards"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="icon-button next" type="button" aria-label="Next project" aria-controls="cards"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
@@ -142,6 +142,30 @@
             <p class="case-stack">The mobile app uses Expo and Redux. The web panel uses Vite, and the API uses PostgreSQL.</p>
           </template>
         </article>
+        <article class="project" data-slug="hypertheme" data-url="https://docs.hyperspin-fe.com/docs/themebuilder/intro/">
+          <div class="cover"><img src="assets/art/hypertheme.webp" alt="A golden brush painting a landscape across transparent layers" width="1672" height="941"></div>
+          <h3><button type="button" aria-haspopup="dialog">HyperTheme Designer <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></h3>
+          <p>A visual editor for building arcade themes with layered artwork, animation and sound.</p>
+          <ul class="tags"><li>Angular</li><li>TypeScript</li><li>PixiJS</li></ul>
+          <template>
+            <h3>Saving work offline</h3>
+            <p>A creator can lose their connection halfway through an upload and keep editing. I worked on preserving drafts and replaying uploads in order after a restart. If someone else changed the theme, the editor lets the creator resolve the conflict.</p>
+            <h3>From canvas to playback</h3>
+            <p>I added drag-and-drop reordering for animation frames and improved audio timing in the PixiJS player. I also wrote tests for reconnecting when two browser tabs have the same draft open.</p>
+          </template>
+        </article>
+        <article class="project" data-slug="hyperlist">
+          <div class="cover"><img src="assets/art/hyperlist.webp" alt="Colorful game cartridges filed in a collection box" width="1672" height="941"></div>
+          <h3><button type="button" aria-haspopup="dialog">HyperList <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></h3>
+          <p>A shared workspace for editing, reviewing and publishing game collections.</p>
+          <ul class="tags"><li>Angular</li><li>ASP.NET Core</li><li>Redis</li></ul>
+          <template>
+            <h3>Resuming a draft</h3>
+            <p>I built Angular features that let contributors reopen a draft, review imported games and change their order. Viewers can inspect a collection without editing it.</p>
+            <h3>Protecting a newer revision</h3>
+            <p>If two editors start from the same revision, the second save could overwrite the first. I added permission and revision checks to the ASP.NET Core API and tested publishing with SQL Server and Redis. I also wrote Playwright tests for the editor.</p>
+          </template>
+        </article>
         <article class="project" data-slug="poco">
           <div class="cover"><img src="assets/art/poco.webp" alt="Office buildings with glass façades and planted terraces" width="1672" height="941"></div>
           <h3><button type="button" aria-haspopup="dialog">POCO Dashboard <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></h3>
@@ -152,6 +176,30 @@
             <p>I worked on the React dashboard, which uses Vite and ApexCharts. I refined the tables, chart tooltips, parking summaries and Excel exports so users could compare figures across buildings.</p>
             <h3>Costs and charts</h3>
             <p>I added building filters to the ASP.NET Core API, supplied the data behind charts and cost tables, and implemented saving cost totals.</p>
+          </template>
+        </article>
+        <article class="project" data-slug="buggernaut" data-url="https://bug.hyperspin-fe.com/">
+          <div class="cover"><img src="assets/art/buggernaut.webp" alt="A magnifying glass over a ladybug on a circuit board" width="1672" height="941"></div>
+          <h3><button type="button" aria-haspopup="dialog">Buggernaut <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></h3>
+          <p>A bug tracker where users can submit reports with video evidence and follow updates.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>ASP.NET Core</li></ul>
+          <template>
+            <h3>Showing a bug in action</h3>
+            <p>A recording can show a problem that is hard to describe in writing. I fixed browser video uploads in the Next.js reporting flow and added tests for submitting attachments.</p>
+            <h3>Keeping reports current</h3>
+            <p>I worked on replacing attachments in the ASP.NET Core API and clearing cached report data after a change. I also restored forum notifications for people who submitted reports.</p>
+          </template>
+        </article>
+        <article class="project" data-slug="hyperspeech">
+          <div class="cover"><img src="assets/art/hyperspeech.webp" alt="An orange speaker surrounded by a turquoise sound wave" width="1672" height="941"></div>
+          <h3><button type="button" aria-haspopup="dialog">HyperSpeech <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></h3>
+          <p>A Windows and Linux plugin that reads game titles and descriptions aloud in HyperSpin.</p>
+          <ul class="tags"><li>C#</li><li>.NET</li><li>Text-to-speech</li></ul>
+          <template>
+            <h3>Following the selection</h3>
+            <p>I built a C# plugin that announces a title when the player stops scrolling. If the player stays on that game, the plugin reads its description after a configurable delay.</p>
+            <h3>Knowing when to stop</h3>
+            <p>Moving to a new game cancels the previous announcement, and starting a game pauses narration. I implemented speech playback for Windows and Linux and wrote tests for voice settings and timing.</p>
           </template>
         </article>
         <article class="project" data-slug="checkpup" data-url="https://checkpup.com/">
@@ -199,12 +247,12 @@
         <h2 id="toolkit-heading">Developer toolkit<span class="period">.</span></h2>
         <div class="columns">
           <div class="stack">
-            <div><h3>Web</h3><p>React, Angular, Next.js, TypeScript, Redux, Vite</p></div>
+            <div><h3>Web</h3><p>React, Angular, Next.js, TypeScript, Redux, Vite, PixiJS</p></div>
             <div><h3>Desktop</h3><p>Electron, Angular, TypeScript</p></div>
             <div><h3>Mobile</h3><p>React Native, Expo, Firebase</p></div>
             <div><h3>Backend</h3><p>C#, ASP.NET Core, Entity Framework Core, REST APIs</p></div>
-            <div><h3>Databases</h3><p>SQL Server, PostgreSQL</p></div>
-            <div><h3>Workflow</h3><p>Git, GitHub, Azure DevOps, Postman, Swagger</p></div>
+            <div><h3>Data</h3><p>SQL Server, PostgreSQL, Redis</p></div>
+            <div><h3>Workflow</h3><p>Git, GitHub, Playwright, Azure DevOps, Postman, Swagger</p></div>
           </div>
           <div class="agents">
             <h3>AI coding agents</h3>
