@@ -254,6 +254,12 @@ h1 {
 .project-head, .controls { display: flex; align-items: center }
 .project-head { justify-content: space-between; gap: 12px }
 .controls { gap: 12px }
+#all-projects { margin-right: 10px; min-height: 42px; white-space: nowrap }
+#all-projects[aria-expanded=true] { margin-right: 0 }
+#all-projects[aria-expanded=true] ~ button { display: none }
+.projects .cards.expanded { row-gap: 46px; touch-action: auto }
+.cards.expanded .project { display: block }
+.case-copy .case-stack { font-size: .94em; padding-top: 14px; color: var(--muted) }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2vw, 34px); margin-top: 32px; touch-action: pan-y pinch-zoom }
 .project { position: relative; min-width: 0 }
 .project:nth-child(n+4) { display: none }
@@ -463,12 +469,14 @@ dialog::backdrop { background: #07182caa; backdrop-filter: blur(5px) }
   .case-foot .text-link { gap: 6px }
 }
 @media (max-width: 540px) {
+  .project-head .selected { display: none }
+  .project-word { display: inline-block }
+  .project-word::first-letter { text-transform: uppercase }
+  #all-projects { font-size: 14px; margin-right: 5px }
+  .projects .cards.expanded { row-gap: 36px }
   .tech-list { font-size: 14px; gap: 18px 0; display: grid; grid-template-columns: repeat(6, 1fr) }
   .tech-list li { grid-column: span 2; justify-content: center }
-  .tech-list li:nth-child(4), .tech-list li:nth-child(6) { grid-column: 2 / span 2 }
-  .tech-list li:nth-child(n+4) { justify-content: flex-start }
-  .tech-list li:nth-child(5), .tech-list li:nth-child(7) { padding-left: 8px }
-  .tech-list .agent { margin-left: -4px }
+  .tech-list li:nth-child(n+4) { grid-column: span 3 }
 }
 @media (max-width: 375px) {
   :root { --gutter: 5vw }

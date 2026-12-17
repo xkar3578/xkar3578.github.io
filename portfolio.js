@@ -69,11 +69,22 @@ syncNavigation()
 const cards = document.querySelector('#cards')
 const projects = [...cards.children]
 const statusText = document.querySelector('#project-status')
+const viewAll = document.querySelector('#all-projects')
+const totalLabel = 'View all ' + projects.length
+viewAll.textContent = totalLabel
+viewAll.addEventListener('click', () => {
+  const expanded = cards.classList.toggle('expanded')
+  viewAll.setAttribute('aria-expanded', String(expanded))
+  viewAll.textContent = expanded ? 'Show fewer' : totalLabel
+  if (expanded) cards.replaceChildren(...projects)
+  statusText.textContent = expanded ? 'All ' + projects.length + ' projects are visible.' : 'Showing featured projects.'
+})
 const dialog = document.querySelector('#case')
 const closeButton = document.querySelector('.case-close')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function rotate(direction) {
+  if (cards.classList.contains('expanded')) return
   if (direction > 0) cards.append(cards.firstElementChild)
   else cards.prepend(cards.lastElementChild)
   const visible = [...cards.children].filter(card => card.offsetWidth)
