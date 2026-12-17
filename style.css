@@ -478,6 +478,10 @@ dialog::backdrop { background: #07182caa; backdrop-filter: blur(5px) }
   .tech-list li { grid-column: span 2; justify-content: center }
   .tech-list li:nth-child(n+4) { grid-column: span 3 }
 }
+@media (max-width: 415px) {
+  .hero-actions .button { padding-inline: 10px; gap: 7px }
+  .hero-actions .dark .icon { display: none }
+}
 @media (max-width: 375px) {
   :root { --gutter: 5vw }
   .hero { padding-top: 90px }
@@ -486,7 +490,7 @@ dialog::backdrop { background: #07182caa; backdrop-filter: blur(5px) }
   .header-actions { gap: 3px }
   .talk { padding: 0 9px; font-size: 13px }
   .nav-toggle, .theme-toggle { width: 32px }
-  .hero-actions .button { padding-inline: 12px; gap: 7px; font-size: 13px }
+  .hero-actions .button { padding-inline: 8px; font-size: 13px }
   .hero-actions .icon { width: 16px }
   .tech-list { font-size: 13px }
   h2 { font-size: 24px }
