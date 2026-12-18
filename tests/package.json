@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-browser-tests",
+  "private": true,
+  "scripts": {
+    "test": "playwright test portfolio.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
