@@ -484,6 +484,9 @@ dialog::backdrop { background: #07182caa; backdrop-filter: blur(5px) }
 }
 @media (max-width: 375px) {
   :root { --gutter: 5vw }
+  .links { gap: 12px }
+  .location { padding-left: 12px }
+  footer a { gap: 5px; font-size: 13px }
   .hero { padding-top: 90px }
   .brand { font-size: 18px }
   .brand img { width: 25px }
