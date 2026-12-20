@@ -1,0 +1,7 @@
+[build]
+  command = "node _src/netlify.cjs"
+  publish = "dist"
+
+# Preserve existing .html links shared from the portfolio.
+[build.processing.html]
+  pretty_urls = false
