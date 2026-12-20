@@ -7,8 +7,8 @@ const github = 'https://github.com/xkar3578'
 const linkedin = 'https://www.linkedin.com/in/syed-usman-shah-4826a3286/'
 const email = 'scar3578@gmail.com'
 const base = 'https://xkar3578.github.io/'
-const inbox = process.env.INQUIRY_ENDPOINT || 'api/inquiries'
-if(inbox!=='api/inquiries'&&!/^https:\/\/[a-z0-9.-]+(:\d+)?\/api\/inquiries$/i.test(inbox))throw Error('Invalid INQUIRY_ENDPOINT')
+const inbox = process.env.INQUIRY_ENDPOINT || 'https://formsubmit.co/ajax/'+email
+if(process.env.INQUIRY_ENDPOINT&&!/^https:\/\/[a-z0-9.-]+(:\d+)?\/api\/inquiries$/i.test(inbox))throw Error('Invalid INQUIRY_ENDPOINT')
 const sections = {index:'Home',projects:'Projects',services:'Services',about:'About',faq:'FAQ',contact:'Contact'}
 const paths = {
   play:'M6 4l13 8-13 8z',
@@ -69,7 +69,7 @@ function followLink(){const key=location.hash.slice(1);if(Object.hasOwn(routes,k
 followLink();addEventListener('hashchange',followLink)`:''}</script>
 <link rel="preload" href="${prefix}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${prefix}style.css">
-<script defer src="${prefix}portfolio.js"></script>
+<script defer src="${prefix}portfolio.js${file==='contact'?'?v=contact2':''}"></script>
 ${file==='index'?'<script defer src="assets/monogram.js"></script>':''}
 </head>
 <body class="${active==='index'?'home':'page-'+active}">
@@ -234,12 +234,13 @@ ${intro('Contact','Let’s talk','Tell me what you’re building, where you need
  <p class="place">${icon('pin')} Faisalabad, Pakistan · UTC+5</p></div>
  <form action="${inbox}" method="post">
  <h2>Project brief<span>.</span></h2>
+ <div hidden><label>Leave blank<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
  <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\\S.*"></label>
  <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
  <label>Project type<select name="type">${services.map(([name,key])=>`<option data-service="${key}">${name}</option>`).join('')}<option>Something else</option></select></label>
  <label>What do you need?<textarea name="message" rows="4" placeholder="A short description of your project…" required maxlength="1200"></textarea></label>
- <button class="btn" type="submit">Send inquiry ${icon('up')}</button>
- <small class="form-note" role="status"></small>
+ <button class="btn" type="submit" disabled>Send inquiry ${icon('up')}</button>
+ <small class="form-note" role="status" aria-live="polite"></small>
  <noscript><small>Use the direct email link to send your brief.</small></noscript>
  </form></div>`)
 fs.mkdirSync(path.join(root,'work'),{recursive:true})

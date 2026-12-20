@@ -199,51 +199,60 @@ if($('#copy')){
   const action=form.querySelector('[type="submit"]')
   const notice=form.querySelector('.form-note')
   const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
-  const configured=local||new URL(form.action).origin!==location.origin&&location.protocol==='https:'
-  if(local){
-    // Preview submissions stay local even when a production endpoint was built into the HTML.
-    form.action='/api/inquiries'
-    notice.textContent='Local preview. Test inquiries are saved on this computer only.'
-  }else if(!configured){
-    action.firstChild.textContent='Create email draft '
-    notice.textContent='Opens your email app for you to review and send.'
-  }
+  const online=location.protocol==='https:'
+  const relay=!local&&online&&new URL(form.action).origin==='https://formsubmit.co'
+  if(local)form.action='/api/inquiries'
+  const note=local ? 'Local preview. Test inquiries are saved on this computer only.'
+    : !online ? 'Open the live contact page to send your inquiry.'
+    : relay ? 'FormSubmit emails your brief to me and keeps a copy for 30 days.' : ''
+  notice.textContent=note
+  action.disabled=!local&&!online
+  form.addEventListener('input',()=>{
+    if(!action.disabled&&notice.dataset.state){
+      delete notice.dataset.state
+      notice.textContent=note
+    }
+  })
   form.onsubmit=async event=>{
     event.preventDefault()
-    if(action.disabled)return
-    const fields=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
-    const {name,email,type,message}=fields
-    if(!message){
+    if(action.disabled||form.elements._honey?.value)return
+    const fields={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),
+      type:form.elements.type.value,message:form.elements.message.value.trim()}
+    if(!fields.message){
+      notice.dataset.state='error'
       notice.textContent='Please add a short project description.'
       form.elements.message.focus()
       return
     }
-    if(!configured){
-      const subject=encodeURIComponent(type+' inquiry from '+name)
-      const body=encodeURIComponent(`Hi Usman,\n\n${message}\n\n${name}\n${email}`)
-      location.href='mailto:'+copy.dataset.email+'?subject='+subject+'&body='+body
-      return
-    }
+    if(relay)Object.assign(fields,{_subject:'Portfolio inquiry | '+fields.type,_template:'table',_honey:''})
     action.disabled=true
+    const inputs=[...form.querySelectorAll('input,select,textarea')]
+    for(const field of inputs)field.disabled=true
     form.setAttribute('aria-busy','true')
     notice.dataset.state='sending'
+    action.firstChild.textContent=local?'Saving… ':'Sending… '
     notice.textContent=local?'Saving your test inquiry…':'Sending your inquiry…'
     const controller=new AbortController()
-    const timeout=setTimeout(()=>controller.abort(),12000)
+    const timeout=setTimeout(()=>controller.abort(),local?12000:45000)
     try{
-      const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},
+      const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify(fields),credentials:'omit',redirect:'error',signal:controller.signal})
-      if(!response.ok||!(await response.json()).ok)throw Error()
+      if(!response.ok)throw Error()
+      const result=await response.json()
+      const accepted=relay ? (result.success===true||result.success==='true')&&!/activat|confirm your email/i.test(result.message) : result.ok===true
+      if(!accepted)throw Error()
       form.reset()
       if(selection)selection.selected=true
       notice.dataset.state='success'
-      notice.textContent=local?'Test inquiry saved on this computer. No email was sent.':'Thanks for the details. I’ll reply by email.'
+      notice.textContent=local?'Test inquiry saved on this computer. No email was sent.':'Thanks! Your inquiry was sent. I’ll reply by email.'
     }catch{
       notice.dataset.state='error'
       notice.textContent='I couldn’t confirm receipt. Your brief is still here. Try again or use the direct email link.'
     }finally{
       clearTimeout(timeout)
+      for(const field of inputs)field.disabled=false
       action.disabled=false
+      action.firstChild.textContent='Send inquiry '
       form.removeAttribute('aria-busy')
     }
   }

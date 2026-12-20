@@ -35,11 +35,15 @@ Each project has a gallery. The 24 screenshots include local applications and te
 
 Run `node _src/preview.cjs` from this folder with Node.js 20 or newer. Open [the local preview](http://127.0.0.1:43117/). The server binds to the loopback interface. Set `PORT` to change the port.
 
-The project brief form posts to `/api/inquiries` on this computer. The preview saves test messages in `%LOCALAPPDATA%/PortfolioPreview/inbox/inquiries.jsonl` on Windows, or under the home directory if `LOCALAPPDATA` is unset. Set `INQUIRY_DIR` to use a different private folder outside the site. The preview sends no email. Opening [index.html](index.html) directly also works for browsing, with an email draft for inquiries.
+The project brief form posts to `/api/inquiries` on this computer. The preview saves test messages in `%LOCALAPPDATA%/PortfolioPreview/inbox/inquiries.jsonl` on Windows, or under the home directory if `LOCALAPPDATA` is unset. Set `INQUIRY_DIR` to use a different private folder outside the site. The preview sends no email. Opening [index.html](index.html) directly works for browsing with form submission disabled.
 
 ## Contact on a static host
 
-GitHub Pages serves the static files. The default public build offers an email draft and a direct email link. To enable direct submissions, host a separate HTTPS endpoint that accepts JSON fields `name`, `email`, `type` and `message`, and returns `{"ok":true}` after saving a message. Set `INQUIRY_ENDPOINT` to its full URL ending in `/api/inquiries` before rebuilding. Allow requests from the exact portfolio origin. If using the Node handler behind an HTTPS reverse proxy, set `INQUIRY_ORIGIN` to that origin, provide persistent storage, and arrange inbox monitoring or delivery.
+The [contact page](https://xkar3578.github.io/contact.html) submits through [FormSubmit](https://formsubmit.co/documentation) over HTTPS. Visitors stay on the page. The subject includes the selected service and the reply address belongs to the visitor. The form clears only after the service confirms acceptance. FormSubmit retains submissions for 30 days. No Gmail credentials are required.
+
+If the destination address or site origin changes, submit a test inquiry and activate the new pairing through the recipient’s inbox. Keep activation links out of source control. The automated tests intercept delivery requests.
+
+To use a separate backend, set `INQUIRY_ENDPOINT` to an HTTPS URL ending in `/api/inquiries` before rebuilding. The endpoint should accept JSON fields `name`, `email`, `type` and `message`, and return `{"ok":true}` after saving a message. Allow requests from the exact portfolio origin.
 
 ## Services and clients
 

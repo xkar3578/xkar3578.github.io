@@ -15,7 +15,7 @@
 <script>try{if(localStorage.getItem('usman-mode')==='light')document.documentElement.dataset.mode='light'}catch{}</script>
 <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="portfolio.js"></script>
+<script defer src="portfolio.js?v=contact2"></script>
 
 </head>
 <body class="page-contact">
@@ -36,14 +36,15 @@
  <button id="copy" data-email="scar3578@gmail.com"><svg class="i i-copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><span aria-live="polite">Copy email</span></button>
  <div class="channels"><a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" >LinkedIn <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/xkar3578" target="_blank" rel="noopener noreferrer" >GitHub <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
  <p class="place"><svg class="i i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Faisalabad, Pakistan · UTC+5</p></div>
- <form action="api/inquiries" method="post">
+ <form action="https://formsubmit.co/ajax/scar3578@gmail.com" method="post">
  <h2>Project brief<span>.</span></h2>
+ <div hidden><label>Leave blank<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
  <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
  <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
  <label>Project type<select name="type"><option data-service="browser">Web applications</option><option data-service="shop">Shopify stores</option><option data-service="wordpress">WordPress websites</option><option data-service="mobile">Mobile apps</option><option data-service="server">Backend & APIs</option><option data-service="desktop">Desktop software</option><option>Something else</option></select></label>
  <label>What do you need?<textarea name="message" rows="4" placeholder="A short description of your project…" required maxlength="1200"></textarea></label>
- <button class="btn" type="submit">Send inquiry <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
- <small class="form-note" role="status"></small>
+ <button class="btn" type="submit" disabled>Send inquiry <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+ <small class="form-note" role="status" aria-live="polite"></small>
  <noscript><small>Use the direct email link to send your brief.</small></noscript>
  </form></div></main>
 <footer>

@@ -6,6 +6,7 @@ const {projects} = require('../_src/content.cjs')
 const root = path.resolve(__dirname,'..')
 const base = new URL(process.env.PORTFOLIO_URL || pathToFileURL(path.join(root,'index.html')))
 const url = file => new URL(file,base).href
+const local=['localhost','127.0.0.1','[::1]'].includes(base.hostname)
 const routes = ['index','projects','services','about','faq','contact',...projects.map(p=>'work/'+p.slug)]
 test.use({launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}})
 test('All pages have valid local links and no visible résumé links',()=>{
@@ -123,14 +124,15 @@ test('FAQ and contact options',async({page})=>{
  await page.locator('.actions a').click()
  await expect(page).toHaveURL(url('contact.html'))
  await expect(page.locator('.address')).toHaveAttribute('href','mailto:scar3578@gmail.com')
- await expect(page.locator('form')).toHaveAttribute('action',/api\/inquiries$/)
+ await expect(page.locator('form')).toHaveAttribute('action',local?/^\/api\/inquiries$/:/^https:\/\/(formsubmit\.co\/ajax\/[^/]+|[^/]+\/api\/inquiries)$/)
+ await expect(page.locator('form button')).toHaveText('Send inquiry')
  await expect(page.locator('input:invalid')).toHaveCount(2)
  await expect(page.locator('textarea:invalid')).toHaveCount(1)
  await page.locator('#copy').click()
  await expect(page.locator('#copy span')).toHaveText(/Email copied|Email selected/)
 })
 test('Brief submission preserves unsent text and resets after receipt',async({page})=>{
- test.skip(base.protocol==='file:','Direct submissions use the local preview server')
+ test.skip(!local,'Only the local preview posts to the local inbox')
  let count=0
  await page.route('**/api/inquiries',route=>{
    expect(route.request().postDataJSON()).toEqual({name:'Test',email:'test@example.com',message:'A sample store',type:'Shopify stores'})
@@ -149,6 +151,52 @@ test('Brief submission preserves unsent text and resets after receipt',async({pa
  await expect(page.locator('.form-note')).toHaveAttribute('data-state','success')
  await expect(page.locator('textarea')).toHaveValue('')
  expect(count).toBe(2)
+})
+test('Public contact form stays on the page, preserves failures and sends once',async({page})=>{
+ const origin='https://portfolio.test/'
+ const target='https://formsubmit.co/ajax/scar3578@gmail.com'
+ const payloads=[]
+ // Serve the built page with a test origin. No requests reach the external service.
+ await page.route('**/*',async route=>{
+   const req=route.request()
+   if(req.url()===target&&req.method()==='POST'){
+     payloads.push(req.postDataJSON())
+     const response=[
+       {success:'false',message:'This form needs Activation.'},
+       {success:'true',message:'Please confirm your email'},
+       {success:'true',message:'The form was submitted successfully.'}
+     ][payloads.length-1]
+     return route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},json:response})
+   }
+   if(req.url().startsWith(origin)&&req.method()==='GET')
+     return route.fulfill({path:path.join(root,new URL(req.url()).pathname)})
+   return route.abort()
+ })
+ const contact=origin+'contact.html?service=wordpress'
+ await page.goto(contact)
+ test.skip(await page.locator('form').getAttribute('action')!==target,'Custom endpoint build')
+ const note=page.locator('.form-note')
+ const send=page.getByRole('button',{name:'Send inquiry'})
+ const message=page.locator('textarea')
+ await expect(note).toContainText('FormSubmit')
+ await page.locator('[name=name]').fill('  Visitor  ')
+ await page.locator('[name=email]').fill('test@example.com')
+ await message.fill('    ')
+ await send.click()
+ await expect(note).toContainText('description')
+ expect(payloads).toHaveLength(0)
+ await message.fill('Please build a WordPress website.')
+ for(let i=1;i<=3;i++){
+   await send.click()
+   await expect(note).toHaveAttribute('data-state',i===3?'success':'error')
+   await expect(message).toHaveValue(i===3?'':'Please build a WordPress website.')
+   await expect(send).toBeEnabled()
+   await expect(page).toHaveURL(contact)
+   expect(payloads).toHaveLength(i)
+ }
+ expect(payloads[2]).toEqual({name:'Visitor',email:'test@example.com',type:'WordPress websites',
+   message:'Please build a WordPress website.',_subject:'Portfolio inquiry | WordPress websites',_template:'table',_honey:''})
+ await expect(page.locator('select')).toHaveValue('WordPress websites')
 })
 test('Homepage order and demo dialogs',async({page})=>{
  await page.goto(url('index.html'))
