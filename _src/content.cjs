@@ -1,9 +1,10 @@
-const projects = require('./projects.json')
+const applications = require('./projects.json')
+const websites = require('./websites.json')
 const categories = {
   hyperspin: ['Arcade software', 'Desktop', 'APIs'],
   hyperhq: ['Game library management', 'Desktop'],
   fluuz: ['Payments', 'Web', 'Mobile', 'APIs'],
-  'mercado-express': ['E-commerce', 'Web', 'Mobile', 'APIs'],
+  'mercado-express': ['E-commerce', 'Web', 'Mobile', 'APIs','E-commerce'],
   hypertheme: ['Creative tools', 'Web'],
   hyperlist: ['Collaboration', 'Web', 'APIs'],
   poco: ['Property analytics', 'Web', 'APIs'],
@@ -31,14 +32,28 @@ const screens = {
   'mercado-express':['Store inventory with sample products in the Mercado Express admin panel','Local Mercado Express admin panel with sample products'],
   poco:['POCO building dashboard with property and floor area reports','Local POCO dashboard with sample building data']
 }
-for (const p of projects) {
+for (const p of applications) {
   const [sector,...types] = categories[p.slug]
   Object.assign(p,{sector,types,stack:p.tags.concat(extras[p.slug]||[]),screen:screens[p.slug]})
 }
+for (const p of websites) {
+  const platform=p.tags[0]
+  p.website=true
+  p.types=['Web','Websites']
+  if(platform==='Shopify'||platform==='WordPress')p.types.push('E-commerce',platform)
+  p.stack=p.tags
+  p.screen=[p.shots[0],p.title+' on desktop']
+}
+// Keep the arcade pair together and alternate new storefronts with app projects.
+const projects = [
+  ...applications.slice(0,2), ...websites.slice(0,2), ...applications.slice(2,4),
+  ...websites.slice(2,4), ...applications.slice(4,6), ...websites.slice(4,6),
+  ...applications.slice(6,8), ...websites.slice(6), ...applications.slice(8)
+]
 const services = [
-  ['Web applications','browser','I build dashboards, customer portals and editing tools. I connect the interface to your data and make tasks like reviewing a payment or publishing a collection easy to follow.','Angular · React · Next.js',['hyperlist','poco']],
-  ['Shopify stores','shop','I build storefronts with custom product pages, collection filters and reusable theme sections. You can change products and promotions in the Shopify editor.','Liquid · Theme development',[]],
-  ['WordPress websites','wordpress','I build business websites with custom themes, flexible page layouts and contact forms. I set up reusable blocks so your team can publish updates independently.','Custom themes · Block editor',[]],
+  ['Web applications','browser','I build dashboards, customer portals and editing tools. I connect the interface to your data and make tasks like reviewing a payment or publishing a collection easy to follow.','Angular · React · Next.js',['spark-commerce','hyperlist','poco']],
+  ['Shopify stores','shop','I build storefronts with custom product pages, collection filters and reusable theme sections. You can change products and promotions in the Shopify editor.','Liquid · Theme development',['shine-in','brightshelf-books']],
+  ['WordPress websites','wordpress','I build business websites and WooCommerce stores with searchable catalogs, mobile navigation and pages your team can update.','WooCommerce · Divi · Elementor',['same-day-trainers','next-day-needles','tested-peptides','sila-pharma']],
   ['Mobile apps','mobile','I build cross-platform apps and connect them to the same services your team uses on the web. I work on flows like onboarding, product discovery and checkout.','React Native · Expo · Redux',['mercado-express','fluuz']],
   ['Backend & APIs','server','I design endpoints, model how records relate and test what happens when access changes or two people update the same record. I also work on existing APIs and integrations.','ASP.NET Core · SQL Server · PostgreSQL',['hyperlist','buggernaut']],
   ['Desktop software','desktop','I build desktop interfaces and plugins for Windows and Linux. My work includes launching games, managing artwork and announcing titles as players browse.','Electron · TypeScript · C#',['hyperhq','hyperspin','hyperspeech']]
@@ -52,4 +67,4 @@ const faqs = [
   ['How do you use Codex and Claude Code?','I use them to explore code, compare approaches and draft tests. I review changes and run the relevant checks. If your team restricts AI tools, we can agree on a workflow that follows those rules.'],
   ['Can I see work that isn’t publicly accessible?','Several project pages include screenshots from local builds with sample data. I can explain my contributions and the engineering decisions behind them without sharing private repositories or customer data.']
 ]
-module.exports={projects,services,faqs}
+module.exports={projects,websites,services,faqs}

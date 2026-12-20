@@ -1,6 +1,6 @@
 const fs = require('node:fs')
 const path = require('node:path')
-const {projects, services, faqs} = require('./content.cjs')
+const {projects, websites, services, faqs} = require('./content.cjs')
 const {cases, demos, testimonials} = require('./work.cjs')
 const root = path.dirname(__dirname)
 const github = 'https://github.com/xkar3578'
@@ -99,9 +99,17 @@ const views = {
  'mercado-express':['Inventory','Product editor','Editing an inventory item in Mercado Express'],
  poco:['Dashboard','Stack plan','POCO floor occupancy chart with vacant and occupied areas']
 }
+for(const p of websites){
+  views[p.slug]=['Desktop','Mobile',...p.shots.slice(1)]
+  cases[p.slug]={title:p.headline,challenge:p.challenge,result:p.result}
+}
+const devices = (p,priority=false) => `<span class="devices">
+ <img class="wide-shot" src="${pic(p)}" alt="${p.screen[0]}" ${priority?'':'loading="lazy"'} decoding="async">
+ <img class="phone-shot" src="${pic(p).replace('.webp','-2.webp')}" alt="${p.shots[1]}" loading="lazy" decoding="async">
+</span>`
 const card = (p,priority=false) => `<article data-categories="${p.types.join(' ')}">
 <a class="card" href="work/${p.slug}.html">
-<div class="cover capture" data-slug="${p.slug}"><img src="${pic(p)}" ${priority?'':'loading="lazy"'} alt="${p.screen[0]}"><span class="count">${(views[p.slug].length+1)/2} screens</span></div>
+<div class="cover capture" data-slug="${p.slug}">${p.website?devices(p,priority):`<img src="${pic(p)}" ${priority?'':'loading="lazy"'} alt="${p.screen[0]}">`}<span class="count">${(views[p.slug].length+1)/2} screens</span></div>
 <div class="card-title"><h3>${p.title}</h3>${icon('up')}</div>
 <p>${p.summary}</p>${tags(p.tags)}</a></article>`
 function panorama() {
@@ -119,7 +127,7 @@ const serviceList = full => `<div class="services">${services.map(([name,symbol,
   const id = 'service-'+serviceId[symbol]
   const links = examples.map(slug=>`<a href="work/${slug}.html">${projects.find(p=>p.slug===slug).title}${icon('up')}</a>`).join('')
   const inquiry = `<a href="contact.html?service=${symbol}">Discuss a ${symbol==='shop'?'Shopify':'WordPress'} project${icon('up')}</a>`
-  const content = `<p>${text}</p><div class="examples">${links||inquiry}</div>`
+  const content = `<p>${text}</p><div class="examples">${links}</div>${['shop','wordpress'].includes(symbol)?`<div class="examples brief">${inquiry}</div>`:''}`
   const label = `<span class="svc-icon">${icon(symbol)}</span><span class="svc-name"><strong>${name}</strong><small>${tools}</small></span>`
   return full ? `<article class="service" data-offer="${symbol}" id="${id}"><div class="svc-icon">${icon(symbol)}</div><div class="svc-name"><h3>${name}</h3><small>${tools}</small></div><div>${content}</div></article>` :
     `<details class="service" data-offer="${symbol}" name="offer"><summary>${label}<span class="toggle">${icon('plus')}</span></summary><div class="offer-info">${content}</div></details>`
@@ -166,6 +174,20 @@ const featured = [
  ['hypertheme','I helped creators keep editing offline. When the connection returns, the editor resumes uploads in order and flags conflicting edits.'],
  ['mercado-express','I built inventory and basket tools for store managers, then connected product recommendations to the mobile shopping app.']
 ].map(([slug,copy])=>({ ...projects.find(p=>p.slug===slug),copy }))
+const webPicks = websites.slice(0,4)
+const webShowcase = () => `<section class="wrap block sites" id="websites">
+ <div class="row"><h2>Websites &amp; stores<span>.</span></h2>
+ <a class="textlink" href="projects.html#websites">All ${websites.length} websites ${icon('right')}</a></div>
+ <div class="site-tour">
+  <div class="site-stage">
+   ${webPicks.map((p,i)=>`<a class="site-preview" data-slug="${p.slug}" href="work/${p.slug}.html" aria-label="View ${p.title} case study" ${i?'hidden':''}>${devices(p)}</a>`).join('')}
+  </div>
+  <div class="site-list">${webPicks.map((p,i)=>`<div class="site-item">
+   <button type="button" aria-pressed="${!i}" aria-label="Preview ${p.title}"><span>${p.title}</span><small>${p.tags[0]==='WordPress'?'WooCommerce':p.tags[0]}</small></button>
+   <a href="work/${p.slug}.html" aria-label="Open ${p.title} case study">${icon('up')}</a>
+  </div>`).join('')}</div>
+ </div>
+</section>`
 const showcase = () => `<div class="showcase">
  <div class="display" data-slug="${featured[0].slug}">
   <div class="frames">${featured.map((p,i)=>`<div class="frame ${!i?'current':''}" data-slug="${p.slug}"><a class="shot" href="work/${p.slug}.html" aria-label="View ${p.title}"><img src="${pic(p)}" alt="" loading="lazy" decoding="async"></a></div>`).join('')}</div>
@@ -186,7 +208,7 @@ write('index','','Syed Usman Shah, senior full-stack developer in Faisalabad. Ex
  <div class="greeting">
  <p class="hello"><span></span>Senior Full-Stack Developer</p>
  <h1 aria-label="Syed Usman Shah"><span class="line"><b>Syed Usman</b></span> <span class="line"><b>Shah<span>.</span></b></span></h1>
- <p class="lead">I build the apps your customers use and the dashboards your team runs every day.</p>
+ <p class="lead">I build online stores, customer apps and the dashboards your team runs every day.</p>
  <div class="buttons">${link('#work','View projects','right')}${link('#offer','What I offer','right','outline')}</div>
  <div class="meta">${social()}<span class="place">${icon('pin')}Faisalabad, Pakistan</span></div></div>
  ${artwork}</div>
@@ -196,14 +218,15 @@ ${stack()}
 <section class="wrap block featured" id="work"><div class="row"><div><h2>Selected work<span>.</span></h2></div>
 <a class="textlink" href="projects.html">All ${projects.length} projects ${icon('right')}</a></div>
 ${showcase()}</section>
+${webShowcase()}
 <section class="wrap block split" id="offer"><div class="offer-intro"><h2>What I offer<span>.</span></h2>
 <p class="lead">A new storefront, a custom app, or a feature your team needs help shipping.</p>
 ${link('services.html','All services','right','outline')}</div>${serviceList(false)}</section>
 ${about()}${approach()}${clients()}${quickFaqs()}`)
 
-write('projects','Projects','Explore HyperHQ, HyperSpin, Fluuz and other web, mobile and desktop applications.',()=>`
-${intro('Portfolio','My projects','See how I built features for desktop tools, mobile apps and web services. Each project includes screenshots and a breakdown of my contributions.')}
-<div class="wrap archive"><div class="filters" role="group" aria-label="Filter projects">${['All','Web','Mobile','Desktop','APIs'].map((t,i)=>`<button type="button" aria-pressed="${!i}" data-filter="${t}">${t}</button>`).join('')}<span role="status">${projects.length} projects</span></div>
+write('projects','Projects','Explore Shopify stores, WordPress websites, React projects and web, mobile and desktop applications by Syed Usman Shah.',()=>`
+${intro('Portfolio','My projects','Explore the seven websites I built independently, from fashion storefronts to an e-commerce academy, alongside my work on web, mobile and desktop apps.')}
+<div class="wrap archive" id="websites"><div class="filters" role="group" aria-label="Filter projects">${['All','Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs'].map((t,i)=>`<button type="button" aria-pressed="${!i}" data-filter="${t}">${t}</button>`).join('')}<span role="status">${projects.length} projects</span></div>
 <div class="cards">${projects.map((p,i)=>card(p,i<2)).join('')}</div></div>`)
 
 write('services','Services','Custom apps, Shopify storefronts, WordPress websites and backend development by Syed Usman Shah.',()=>`
@@ -216,7 +239,7 @@ ${intro('About me','Syed Usman Shah','I’m a senior full-stack developer based 
 <div class="wrap bio" id="approach">
   <div>${portrait()}<h2>What I look for<span>.</span></h2>
   <p>I like projects where the hard part is easy to miss. What happens to an unsaved theme if the internet drops? What if two people edit the same game collection at once?</p>
-  <p>Those questions shaped my work on <a href="work/hypertheme.html">HyperTheme Designer</a> and <a href="work/hyperlist.html">HyperList</a>. I’ve also built features for payments, shopping and property management, working across the interface, API and database.</p>
+  <p>Those questions shaped my work on <a href="work/hypertheme.html">HyperTheme Designer</a> and <a href="work/hyperlist.html">HyperList</a>. I also developed <a href="projects.html#websites">seven websites independently</a>, including two Shopify stores, four WooCommerce stores and a React site for an e-commerce academy.</p>
   ${link('projects.html','See my work','right','outline')}</div>
   ${timeline()}
 </div>${approach()}
@@ -249,10 +272,10 @@ function screenshot(p){
  const labels=[first,...more.filter((_,i)=>i%2===0)]
  const alts=[p.screen[0],...more.filter((_,i)=>i%2===1)]
  const full='../'+pic(p)
- return `<div class="gallery"><div class="views" role="group" aria-label="Screenshots">
+ return `<div class="gallery${p.website?' site-gallery':''}"><div class="views" role="group" aria-label="Screenshots">
  ${labels.map((name,index)=>`<a href="${index?full.replace('.webp','-'+(index+1)+'.webp'):full}" data-alt="${alts[index]}" aria-current="${!index}">${name}</a>`).join('')}</div>
  <figure><a href="${full}" class="enlarge" aria-label="Enlarge ${p.title} screenshot"><img src="${full}" alt="${p.screen[0]}" fetchpriority="high"><span>${icon('expand')}</span></a>
- <figcaption><span>${p.screen[1]}</span><span class="position" aria-live="polite">1 / ${labels.length}</span></figcaption></figure></div>`
+ <figcaption><span class="shot-caption">${p.screen[1]}</span><span class="position" aria-live="polite">1 / ${labels.length}</span></figcaption></figure></div>`
 }
 projects.forEach((p,i)=>write('work/'+p.slug,p.title,p.summary,()=>{
  const next=projects[(i+1)%projects.length]
@@ -263,7 +286,7 @@ projects.forEach((p,i)=>write('work/'+p.slug,p.title,p.summary,()=>{
  <div class="casehead"><div><p class="over">${p.sector}</p><h1>${p.title}<span>.</span></h1><p class="lead">${p.summary}</p></div>
  <div class="project-actions">${demo(p)}${p.url?external(p.url,(p.slug==='hypertheme'?'View documentation':'Visit website')+icon('up'),'class="btn outline"'):''}</div></div>
  ${screenshot(p)}
- <section class="casecopy"><div><p class="over">My contribution</p>
+ <section class="casecopy"><div><p class="over">${p.website?'Solo developer':'My contribution'}</p>
  <h2>${cases[p.slug].title}</h2><p>${cases[p.slug].challenge}</p>
  ${p.content.map(([title,copy])=>`<h3>${title}</h3><p>${copy}</p>`).join('')}
  </div><aside><h3>What changed</h3><p>${cases[p.slug].result}</p><h3>${p.slug==='checkpup'?'Focus areas':'Technology'}</h3>${tags(p.stack)}</aside></section>

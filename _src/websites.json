@@ -1,0 +1,218 @@
+[
+  {
+    "slug": "shine-in",
+    "title": "Shine In",
+    "sector": "Fashion retail",
+    "tags": [
+      "Shopify"
+    ],
+    "summary": "A fashion storefront that takes shoppers from seasonal photography to a filterable collection of outfits.",
+    "headline": "From a campaign image to the collection",
+    "challenge": "A landscape photo has room for both a model and a headline. On a phone, the same crop can hide the garment or leave too little space for the shop link.",
+    "content": [
+      [
+        "A layout for each screen",
+        "I built the Shopify storefront with a wide campaign banner on desktop. On mobile, the portrait and the link to the collection stack vertically so the clothes stay in view."
+      ],
+      [
+        "Browsing the range",
+        "I added collection pages with sorting, filters and a choice of grid layouts. Each product card shows the style name, price and sale status."
+      ]
+    ],
+    "result": "Shoppers can open a collection from the campaign, narrow the selection and compare outfits without opening every product page.",
+    "shots": [
+      "Seasonal campaign with a link to shop the collection",
+      "Portrait campaign with the collection link below the model",
+      "Winter collection",
+      "Winter collection with filters, sorting and a four-column clothing grid"
+    ],
+    "cv": "Built seasonal campaign layouts, collection filters and sortable product grids.",
+    "url": "https://www.shinein.com.pk/"
+  },
+  {
+    "slug": "spark-commerce",
+    "title": "Spark Commerce",
+    "sector": "E-commerce education",
+    "tags": [
+      "React",
+      "JavaScript"
+    ],
+    "summary": "A React website for people who want to learn online selling or hire an agency to manage their store.",
+    "headline": "Two paths into one business",
+    "challenge": "A first-time seller looking for a course and an established brand looking for an agency need different information before they get in touch.",
+    "content": [
+      [
+        "Courses and services",
+        "I built separate routes through the site for training and agency work. The homepage introduces both paths, with a diagram showing the marketplaces and tools the team works with."
+      ],
+      [
+        "Comparing services",
+        "I organized the agency offering into a grid. Each service has a short description and its own links for package details and inquiries."
+      ]
+    ],
+    "result": "Visitors can move straight to training or compare agency packages and inquire about a specific service.",
+    "shots": [
+      "Training and agency homepage with a diagram of selling platforms",
+      "Platform diagram above the introduction and compact navigation",
+      "Agency services",
+      "Agency service catalog with package and inquiry links"
+    ],
+    "cv": "Built separate paths for course discovery, agency packages and service inquiries.",
+    "url": "https://www.sparkcommerce.org/"
+  },
+  {
+    "slug": "brightshelf-books",
+    "title": "BrightShelf Books",
+    "sector": "Online bookstore",
+    "tags": [
+      "Shopify"
+    ],
+    "summary": "A Shopify bookstore with subject collections, search and dedicated links for bulk orders and tracking.",
+    "headline": "Helping readers find the right edition",
+    "challenge": "Technical books often have similar titles. Readers need the edition, cover and subject in front of them to tell one reference book from another.",
+    "content": [
+      [
+        "Organizing the catalog",
+        "I grouped books by subject and publisher, with direct navigation to collections such as medical texts and NFPA standards. Featured categories also appear in a rotating homepage banner."
+      ],
+      [
+        "Comparing books",
+        "I built product rows that pair cover art with the full title and price. Readers can add a book to their cart from the row, while bulk orders and tracking have separate links in the header."
+      ]
+    ],
+    "result": "Readers can compare editions side by side and move from a subject collection to the cart in the same view.",
+    "shots": [
+      "Bookstore homepage with a featured subject and category navigation",
+      "Mobile bookstore showing the code books campaign and category shortcuts",
+      "Book catalog",
+      "NFPA reference books with edition details and add-to-cart buttons"
+    ],
+    "cv": "Organized technical books by subject and edition, with bulk ordering and tracking links.",
+    "url": "https://brightshelfbooks.com/"
+  },
+  {
+    "slug": "same-day-trainers",
+    "title": "Same Day Trainers",
+    "sector": "Footwear retail",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "Divi"
+    ],
+    "summary": "A UK footwear store with brand navigation, product search and delivery promotions.",
+    "headline": "Different ways to find a pair",
+    "challenge": "Some shoppers arrive with a brand in mind. Others start with a department or want to browse what is on sale.",
+    "content": [
+      [
+        "Store navigation",
+        "I built the storefront with WooCommerce and a Divi child theme. I gave brands their own menu alongside the men’s, women’s and junior collections, with search available from the header."
+      ],
+      [
+        "Shopping on a phone",
+        "I used a condensed menu and a separate search control on smaller screens. The homepage keeps the delivery offer visible above the featured products."
+      ]
+    ],
+    "result": "Shoppers can browse by brand or department, or go directly to search when they know the style they want.",
+    "shots": [
+      "Footwear banner and store navigation by brand and department",
+      "Compact search and menu controls above the footwear campaign",
+      "Shop",
+      "Store catalog with product listings, prices and sale labels"
+    ],
+    "cv": "Built a footwear store with brand menus, department pages and product search.",
+    "url": "https://www.samedaytrainers.co.uk/"
+  },
+  {
+    "slug": "tested-peptides",
+    "title": "Tested Peptides",
+    "sector": "Research catalog",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "WoodMart"
+    ],
+    "summary": "A research product catalog with a dedicated section for certificates of analysis.",
+    "headline": "Keeping documentation close to the catalog",
+    "challenge": "Visitors need to identify a product precisely and know where to find the corresponding documentation.",
+    "content": [
+      [
+        "Catalog layout",
+        "I built the site in WordPress using WooCommerce, WoodMart and Elementor. Each card brings the product image, full name and price together, with a separate link to the complete catalog."
+      ],
+      [
+        "Documentation and navigation",
+        "I placed the certificate of analysis section beside the catalog in the main menu. On mobile, the product row scrolls horizontally so the labels remain readable."
+      ]
+    ],
+    "result": "Visitors can compare listings on a phone or desktop and reach the documentation section from the main menu.",
+    "shots": [
+      "Research catalog with a row of labeled products and a documentation link",
+      "Mobile product carousel and compact store navigation"
+    ],
+    "cv": "Built responsive catalog views and a dedicated section for certificates of analysis.",
+    "url": "https://testedpeptides.co.uk/"
+  },
+  {
+    "slug": "next-day-needles",
+    "title": "Next Day Needles",
+    "sector": "Medical supplies",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "WoodMart"
+    ],
+    "summary": "A UK medical supplies storefront with retail and wholesale navigation and a mobile shopping toolbar.",
+    "headline": "Keeping common actions within reach",
+    "challenge": "The desktop header has space for account controls, search, a wishlist and a cart. On a phone, all those actions compete with the catalog for space.",
+    "content": [
+      [
+        "Mobile navigation",
+        "I built a WooCommerce storefront with a WoodMart child theme and Elementor. I moved the shop, wishlist, cart and account shortcuts into a bottom bar on mobile."
+      ],
+      [
+        "Retail and wholesale",
+        "I gave wholesale inquiries a separate entry in the main navigation. A delivery notice runs above the header so visitors can check the ordering window before they browse."
+      ]
+    ],
+    "result": "Mobile shoppers can return to saved items, check the cart and access their account without reopening the main menu.",
+    "shots": [
+      "Medical supplies storefront with retail, wholesale and cart links",
+      "Mobile shop with a bottom toolbar for saved items, cart and account"
+    ],
+    "cv": "Developed retail and wholesale navigation and a mobile toolbar for common store actions.",
+    "url": "https://nextdayneedles.co.uk/"
+  },
+  {
+    "slug": "sila-pharma",
+    "title": "Sila Pharma",
+    "sector": "Research storefront",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "Elementor",
+      "WoodMart"
+    ],
+    "summary": "A research storefront with a product catalog, bundles and documentation for qualified visitors.",
+    "headline": "A consistent storefront across screen sizes",
+    "challenge": "The site combines a product collection with documentation, account access and a notice for qualified visitors. Each needs a clear place in the layout.",
+    "content": [
+      [
+        "Visual system",
+        "I built the WooCommerce site using Elementor and the WoodMart theme. I paired a dark green background with gold controls and used the same typography across the introduction and catalog."
+      ],
+      [
+        "Responsive catalog",
+        "I arranged the collection introduction and product imagery side by side on desktop. The mobile layout brings the catalog below a compact summary and keeps account and cart controls in the header."
+      ]
+    ],
+    "result": "Visitors can move from the collection overview to individual listings and find documentation through the same navigation.",
+    "shots": [
+      "Dark green storefront with gold accents and a collection introduction",
+      "Mobile introduction above the product catalog and account controls"
+    ],
+    "cv": "Created a responsive storefront with product bundles, account access and documentation.",
+    "url": "https://silapharma.com/"
+  }
+]

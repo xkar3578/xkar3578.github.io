@@ -687,3 +687,85 @@ form button:disabled{opacity:.68;cursor:wait}
 }
 @keyframes depart{to{opacity:0;transform:translateY(-8px)}}
 @keyframes enter-page{from{opacity:0;transform:translateY(12px)}}
+
+/* Paired desktop and phone captures for the seven websites. */
+[data-slug=shine-in]{--tint:#e2bdac;--dark:#783f48}
+[data-slug=spark-commerce]{--tint:#ffc085;--dark:#ce4119}
+[data-slug=brightshelf-books]{--tint:#829ec2;--dark:#203562}
+[data-slug=same-day-trainers]{--tint:#84a7b6;--dark:#233340}
+[data-slug=tested-peptides]{--tint:#c598e1;--dark:#45205c}
+[data-slug=next-day-needles]{--tint:#9cebd6;--dark:#167e94}
+[data-slug=sila-pharma]{--tint:#b7af8a;--dark:#1c443b}
+:root:has(#websites:target){scroll-behavior:auto}
+.sites{border-block:1px solid var(--line);padding-block:clamp(56px,6.8vw,100px)}
+.sites .row{align-items:center}
+.site-tour{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:6%;align-items:center}
+.site-stage,.site-preview{display:grid;position:relative;isolation:isolate}
+.site-stage{aspect-ratio:1.6;border-radius:18px;overflow:clip}
+.site-preview{grid-area:1/1;align-items:center;background:radial-gradient(ellipse at 10% 0%,#fffb,transparent 82%),linear-gradient(135deg,var(--tint),var(--dark))}
+.site-preview[hidden]{display:none}
+.site-preview:focus-visible{outline-offset:-5px}
+.site-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.site-item:first-child{border-top:1px solid var(--line)}
+.site-item button{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;text-align:left;padding:clamp(19px,2.1vw,33px) 0;font:650 clamp(20px,2vw,32px)/1.15 Space,DM,sans-serif;letter-spacing:-.04em}
+.site-item small{font:500 14px/1.3 DM,sans-serif;letter-spacing:0;color:var(--muted)}
+.site-item a{display:grid;place-items:center;font-size:19px;width:42px;height:42px;border-radius:50%;transition:background .25s,color .25s}
+.site-item [aria-pressed=true],.site-item [aria-pressed=true] small{color:var(--accent)}
+.site-item [aria-pressed=true]+a,.site-item a:hover,.site-item a:focus-visible{background:var(--brand);color:var(--bg)}
+.devices{position:absolute;inset:0;display:grid;place-items:center;container-type:inline-size}
+.devices .wide-shot,.cards .capture .devices .wide-shot,.devices .phone-shot,.cards .capture .devices .phone-shot{position:absolute;object-fit:contain;display:block;height:auto;max-height:none;box-shadow:0 20px 44px -8px #100d1d66,0 4px 7px #120b251c}
+.devices .wide-shot,.cards .capture .devices .wide-shot{width:78%;left:6%;top:50%;translate:0 -52%;border-radius:1cqw;border:1px solid #fff5}
+.devices .phone-shot,.cards .capture .devices .phone-shot{width:20.7%;right:6%;bottom:6.6%;border-radius:2.5cqw;border:clamp(2px,.5cqw,5px) solid #101519;outline:1px solid #d6d4cecc}
+.cards .capture:has(.devices) .count{right:auto;left:4%;bottom:5%}
+.cards .capture:has(.devices){perspective:none}
+.cards .card .capture .devices img{transform:none;transition:none}
+.cards .card .capture .devices{transition:transform .5s var(--ease)}
+.cards .card:hover .capture .devices{transform:scale(1.03)}
+.site-gallery .enlarge.phone-view{display:grid;place-items:center;padding:clamp(15px,3vw,48px);background:radial-gradient(ellipse,var(--shade),transparent),var(--bg)}
+.story .site-gallery .phone-view img{width:min(100%,336px,33svh);border:5px solid #0a1013;outline:1px solid var(--outline);border-radius:30px;box-shadow:0 20px 40px #0002}
+.site-gallery figcaption .position{white-space:nowrap}
+.examples.brief{margin-top:20px}
+.examples.brief a{border-bottom:1px solid var(--outline);padding-bottom:4px;color:var(--fg)}
+.filters button{padding-inline:clamp(11px,1.12vw,18px)}
+@media(max-width:1120px){
+ .site-tour{gap:4%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .site-item{gap:5px}.site-item small{font-size:12px}
+ .site-item button{font-size:clamp(17px,2vw,23px);padding:18px 0}
+ .site-item a{height:34px;width:34px;font-size:16px}
+}
+@media(max-width:840px){
+ .site-tour{grid-template-columns:1fr;gap:22px}
+ .site-item button{font-size:22px;padding:17px 0}
+ .site-item{gap:16px}
+ .site-item a{width:38px;height:38px;font-size:18px}
+ .site-item small{font-size:14px}
+}
+@media(max-width:740px){
+ .sites .row{align-items:flex-start;gap:14px}
+ .sites .row h2{font-size:clamp(28px,7.7vw,44px)}
+ .site-stage{border-radius:13px}
+ .site-item{gap:6px}
+ .site-item button{font-size:clamp(17px,4.9vw,23px);gap:5px}
+ .site-item small{font-size:12px}
+ .filters button{padding:9px 12px}
+ .story .site-gallery .phone-view img{width:min(96%,326px,36svh);border-width:4px;border-radius:21px}
+}
+@media(max-width:380px){
+ .site-item button{flex-direction:column;align-items:flex-start;gap:3px;padding-block:12px}
+ .filters button{font-size:13px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .site-stage.reveal.shown{animation:photo-in .86s var(--ease) backwards}
+ .site-preview .wide-shot{animation:desk-arrive .5s var(--ease) backwards}
+ .site-preview .phone-shot{animation:phone-arrive .58s var(--ease) .04s backwards}
+ .site-preview:hover .phone-shot{transform:translateY(-5%)}
+ .site-preview .phone-shot{transition:transform .4s var(--ease)}
+ @keyframes desk-arrive{from{opacity:.2;transform:translateX(-3%) scale(.98)}}
+ @keyframes phone-arrive{from{opacity:0;transform:translateY(10%)}}
+}
+@media(prefers-reduced-motion:reduce){.cards .card:hover .capture .devices{transform:none}}
+@media(max-width:555px){
+ .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters button{padding:11px 2px;white-space:nowrap}
+ .filters span{grid-column:1/-1}
+}

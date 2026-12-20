@@ -41,10 +41,34 @@ if($('.filters')){
     }
     $('.filters span').textContent=count+' project'+(count===1?'':'s')
   }
-  buttons.forEach(button=>button.onclick=()=>{location.hash=button.dataset.filter.toLowerCase()})
+  buttons.forEach(button=>button.onclick=()=>{
+    // Keep the controls in place when the chosen filter is also a section ID.
+    const hash='#'+button.dataset.filter.toLowerCase()
+    if(location.hash!==hash)history.pushState(null,'',hash)
+    filter()
+  })
   addEventListener('hashchange',filter)
   filter()
 }
+
+const siteButtons=[...document.querySelectorAll('.site-item button')]
+const sitePreviews=[...document.querySelectorAll('.site-preview')]
+function showWebsite(i){
+  siteButtons.forEach((b,index)=>{
+    b.setAttribute('aria-pressed',String(i===index))
+    sitePreviews[index].hidden=index!==i
+  })
+}
+siteButtons.forEach((button,i)=>{
+  button.onclick=()=>showWebsite(i)
+  button.parentNode.onpointerenter=e=>{if(e.pointerType==='mouse')showWebsite(i)}
+  button.onfocus=()=>showWebsite(i)
+  button.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    siteButtons[(i+(e.key==='ArrowUp'?-1:1)+siteButtons.length)%siteButtons.length].focus()
+  }
+})
 
 const expand=$('.enlarge')
 if(expand){
@@ -79,6 +103,10 @@ if(expand){
       expand.href=view.href
       status.textContent=caption(view)
       $('.position').textContent=(views.indexOf(view)+1)+' / '+views.length
+      if($('.site-gallery')){
+        expand.classList.toggle('phone-view',view.textContent==='Mobile')
+        $('.shot-caption').textContent=view.dataset.alt
+      }
       const visibleShot=expand.querySelector('img')
       visibleShot.classList.remove('swapping')
       void visibleShot.offsetWidth
@@ -392,7 +420,7 @@ function initializeMotion(){
       observer.unobserve(entry.target)
     }
   },{rootMargin:'0px 0px -3% 0px'})
-  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.service,.timeline>div,.skills>div,.client-intro,.client-list,.offer-intro,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.intro-me .lead,.portrait')
+  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.site-stage,.service,.timeline>div,.skills>div,.client-intro,.client-list,.offer-intro,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.intro-me .lead,.portrait')
   elements.forEach(el=>{
     const offset=el.closest('.stack')?[...el.parentElement.children].indexOf(el)*.055:
       el.matches('.client-list li,.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:

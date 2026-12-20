@@ -2,7 +2,7 @@
 
 [Portfolio](https://xkar3578.github.io/) · [GitHub](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
 
-I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers 10 projects across web, mobile and desktop development.
+I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers 17 projects, including [seven websites I built independently](projects.html#websites).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/night.jpg">
@@ -22,14 +22,23 @@ I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers
 | [POCO Dashboard](work/poco.html) | Added building filters and improved cost reports, charts and exports | React, Vite, ApexCharts, ASP.NET Core |
 | [Buggernaut](work/buggernaut.html) | Fixed video attachments in bug reports and restored notifications | Next.js, TypeScript, ASP.NET Core |
 | [HyperSpeech](work/hyperspeech.html) | Built a plugin that announces game titles and stops speaking when the selection changes | C#, .NET, text-to-speech |
+| [Shine In](work/shine-in.html) | Built responsive campaign layouts and filterable clothing collections | Shopify |
+| [Spark Commerce](work/spark-commerce.html) | Created separate paths for courses, agency packages and inquiries | React, JavaScript |
+| [BrightShelf Books](work/brightshelf-books.html) | Organized the catalog by subject and edition and added bulk ordering and tracking links | Shopify |
+| [Same Day Trainers](work/same-day-trainers.html) | Built brand menus, department pages and product search | WordPress, WooCommerce, Divi |
+| [Tested Peptides](work/tested-peptides.html) | Built a responsive product catalog with links to certificates of analysis | WordPress, WooCommerce, Elementor, WoodMart |
+| [Next Day Needles](work/next-day-needles.html) | Developed retail and wholesale navigation and a mobile shopping toolbar | WordPress, WooCommerce, Elementor, WoodMart |
+| [Sila Pharma](work/sila-pharma.html) | Built responsive catalog pages with bundles, account access and documentation | WordPress, WooCommerce, Elementor, WoodMart |
 
 I also built test ordering and report screens for [CheckPup](work/checkpup.html).
 
 ## Screenshots and demos
 
-The homepage features five projects. Each of the 10 case studies explains the problem, the implementation and what changed for users. Three short recordings show local builds with sample data. Watch [HyperHQ’s Wheel Manager](assets/demos/hyperhq.mp4), [the HyperSpin game wheel](assets/demos/hyperspin.mp4) and [HyperTheme Designer’s animation preview](assets/demos/hypertheme.mp4).
+The homepage features five applications and four [website previews](index.html#websites). The seven website galleries include desktop and mobile screenshots, plus four additional catalog and service views. Each case study links to the live site.
 
-Each project has a gallery. The 24 screenshots include local applications and test views with sample data. HyperHQ opens on the Systems screen with Sega Genesis selected and the ROM covers visible. Collection rules and the Wheel Manager use example data. HyperSpin opens on the Atari 7800 system wheel, followed by the local game wheel renderer with sample titles and two search views. HyperTheme Designer shows editing, playback and the animation timeline. HyperSpeech shows the plugin configuration in the local HyperHQ settings component. Two public [CheckPup](https://checkpup.com/) pages show the product and ordering process.
+Three short recordings show local builds with sample data. Watch [HyperHQ’s Wheel Manager](assets/demos/hyperhq.mp4), [the HyperSpin game wheel](assets/demos/hyperspin.mp4) and [HyperTheme Designer’s animation preview](assets/demos/hypertheme.mp4).
+
+The application galleries contain another 24 screenshots. HyperHQ opens on the Systems screen with Sega Genesis selected and the ROM covers visible. Collection rules and the Wheel Manager use example data. HyperSpin opens on the Atari 7800 system wheel, followed by the local game wheel renderer with sample titles and two search views. HyperTheme Designer shows editing, playback and the animation timeline. HyperSpeech shows the plugin configuration in the local HyperHQ settings component. Two public [CheckPup](https://checkpup.com/) pages show the product and ordering process.
 
 ## Local preview
 
@@ -47,11 +56,12 @@ To use a separate backend, set `INQUIRY_ENDPOINT` to an HTTPS URL ending in `/ap
 
 ## Services and clients
 
-The homepage and Services page list six offerings. Shopify and WordPress link to preselected project briefs until project examples are available. The clients section describes collaboration in the developer’s own words. It contains no attributed testimonials.
+The homepage and Services page list six offerings. Shopify and WordPress include examples and links to preselected project briefs. The clients section describes collaboration in the developer’s own words. It contains no attributed testimonials.
 
 ## Editing
 
-- Edit [_src/projects.json](_src/projects.json) for project copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds case studies, video descriptions and the optional list of approved quotations. Each quote needs a `text` and a `credit` field.
+- Edit [_src/websites.json](_src/websites.json) for the seven websites, their links, screenshots and CV summaries. The first four appear on the homepage.
+- Edit [_src/projects.json](_src/projects.json) for application copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds application case studies, video descriptions and the optional list of approved quotations. Each quote needs a `text` and a `credit` field.
 - To use a portrait in the introduction and About page, add `assets/usman.jpg` and rebuild. Both sections use the Copper monogram by default.
 - Edit [_src/build.cjs](_src/build.cjs) for shared layouts. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
 - [style.css](style.css) defines both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, the scrolling showcase, pointer effects and the project brief form.

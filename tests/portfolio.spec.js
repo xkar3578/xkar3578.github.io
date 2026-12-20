@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test')
 const path = require('node:path')
 const { existsSync, readFileSync } = require('node:fs')
 const { pathToFileURL, fileURLToPath } = require('node:url')
-const {projects} = require('../_src/content.cjs')
+const {projects,websites} = require('../_src/content.cjs')
 const root = path.resolve(__dirname,'..')
 const base = new URL(process.env.PORTFOLIO_URL || pathToFileURL(path.join(root,'index.html')))
 const url = file => new URL(file,base).href
@@ -10,7 +10,9 @@ const local=['localhost','127.0.0.1','[::1]'].includes(base.hostname)
 const routes = ['index','projects','services','about','faq','contact',...projects.map(p=>'work/'+p.slug)]
 test.use({launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}})
 test('All pages have valid local links and no visible résumé links',()=>{
- expect(projects).toHaveLength(10)
+ expect(projects).toHaveLength(17)
+ expect(new Set(projects.map(p=>p.slug)).size).toBe(projects.length)
+ expect(websites).toHaveLength(7)
  for(const name of routes){
    const file = path.join(root,name+'.html')
    const html = readFileSync(file,'utf8')
@@ -67,9 +69,47 @@ test('Filters, theme and mobile menu',async({page})=>{
  await page.locator('.menu').click()
  await page.locator('nav a[href="projects.html"]').click()
  await expect(page.locator('html')).toHaveAttribute('data-mode','light')
- for(const type of ['Web','Mobile','Desktop','APIs','All']){
+ for(const type of ['Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs','All']){
    await page.locator('[data-filter="'+type+'"]').click()
    await expect(page.locator('.cards article:visible')).toHaveCount(projects.filter(p=>type==='All'||p.types.includes(type)).length)
+ }
+ await page.goBack()
+ await expect(page.locator('[data-filter="APIs"]')).toHaveAttribute('aria-pressed','true')
+ await page.goForward()
+ await expect(page.locator('[data-filter="All"]')).toHaveAttribute('aria-pressed','true')
+})
+test('Website previews, filters and links stay in sync',async({page})=>{
+ await page.goto(url('index.html#websites'))
+ await page.evaluate(()=>document.fonts.ready)
+ await expect.poll(()=>page.locator('.sites').evaluate(el=>Math.abs(el.getBoundingClientRect().top-106))).toBeLessThan(45)
+ await expect(page.locator('.site-list button')).toHaveCount(4)
+ for(const p of websites.slice(0,4)){
+   await page.getByRole('button',{name:'Preview '+p.title,exact:true}).click()
+   await expect(page.locator('.site-preview:visible')).toHaveAttribute('href','work/'+p.slug+'.html')
+   await expect(page.locator('.site-preview:visible img')).toHaveCount(2)
+ }
+ await page.keyboard.press('ArrowDown')
+ await expect(page.locator('.site-preview:visible')).toHaveAttribute('data-slug',websites[0].slug)
+ await page.locator('.sites .textlink').click()
+ await expect(page.locator('.cards article:visible')).toHaveCount(7)
+ for(const [filter,count] of [['shopify',2],['wordpress',4],['e-commerce',7]]){
+   await page.goto(url('projects.html#'+filter))
+   await expect(page.locator('.cards article:visible')).toHaveCount(count)
+ }
+})
+test('All seven websites have real desktop and mobile views',async({page})=>{
+ for(const p of websites){
+   await page.setViewportSize({width:390,height:844})
+   await page.goto(url('work/'+p.slug+'.html'))
+   await expect(page.locator('.casehead .project-actions a')).toHaveAttribute('href',p.url)
+   await expect(page.locator('.views a')).toHaveCount(p.shots.length===4?3:2)
+   const shot=page.locator('.enlarge img')
+   await shot.evaluate(img=>img.decode())
+   expect(await shot.evaluate(img=>img.naturalWidth>img.naturalHeight)).toBeTruthy()
+   await page.locator('.views a').nth(1).click()
+   await shot.evaluate(img=>img.decode())
+   expect(await shot.evaluate(img=>img.naturalHeight>img.naturalWidth*1.7&&img.clientHeight<innerHeight)).toBeTruthy()
+   await expect(page.locator('.shot-caption')).toHaveText(p.shots[1])
  }
 })
 for(const p of projects){
@@ -223,11 +263,14 @@ test('What I offer connects Shopify and WordPress services to the right brief', 
    await detail.locator('summary').click()
    await expect(detail.locator('p')).toBeVisible()
    await expect(page.locator('.split details[open]')).toHaveCount(1)
-   await detail.locator('a').click()
+   const examples=websites.filter(p=>p.tags[0]===name.split(' ')[0])
+   await expect(detail.locator('.examples:not(.brief) a')).toHaveCount(examples.length)
+   await detail.locator('.brief a').click()
    await expect(page.locator('select')).toHaveValue(name)
    await page.goto(url('services.html'))
    const item=page.locator('.service').filter({hasText:name})
-   await expect(item.locator('a')).toHaveAttribute('href','contact.html?service='+key)
+   await expect(item.locator('.brief a')).toHaveAttribute('href','contact.html?service='+key)
+   for(const p of examples)await expect(item.locator('a[href="work/'+p.slug+'.html"]')).toHaveCount(1)
    await page.goto(url('index.html#offer'))
  }
 })
