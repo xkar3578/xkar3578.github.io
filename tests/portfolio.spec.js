@@ -1,86 +1,230 @@
 const { test, expect } = require('@playwright/test')
-const { readFile } = require('node:fs/promises')
 const path = require('node:path')
-const { pathToFileURL } = require('node:url')
-
-const root = path.resolve(__dirname, '..')
-const site = process.env.PORTFOLIO_URL || pathToFileURL(path.join(root, 'index.html')).href
-const cv = 'Syed-Usman-Shah-CV.pdf'
-
-// These URLs also appear in the CV. Keep them stable when the gallery changes.
-const projects = {
-  hyperspin: 'HyperSpin',
-  fluuz: 'Fluuz',
-  'mercado-express': 'Mercado Express',
-  hypertheme: 'HyperTheme Designer',
-  hyperlist: 'HyperList',
-  poco: 'POCO Dashboard',
-  buggernaut: 'Buggernaut',
-  hyperspeech: 'HyperSpeech',
-  checkpup: 'CheckPup',
-  pengwyn: 'Pengwyn BINC',
-  'yeti-strong-club': 'Yeti Strong Club'
-}
-
-test.use({
-  reducedMotion: 'reduce',
-  launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}
+const { existsSync, readFileSync } = require('node:fs')
+const { pathToFileURL, fileURLToPath } = require('node:url')
+const {projects} = require('../_src/content.cjs')
+const root = path.resolve(__dirname,'..')
+const base = new URL(process.env.PORTFOLIO_URL || pathToFileURL(path.join(root,'index.html')))
+const url = file => new URL(file,base).href
+const routes = ['index','projects','services','about','faq','contact',...projects.map(p=>'work/'+p.slug)]
+test.use({launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}})
+test('All pages have valid local links and no visible résumé links',()=>{
+ expect(projects).toHaveLength(10)
+ for(const name of routes){
+   const file = path.join(root,name+'.html')
+   const html = readFileSync(file,'utf8')
+   expect(html).not.toMatch(/\.pdf|download cv|résumé/i)
+   for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+     const target=new URL(ref,pathToFileURL(file))
+     if(target.protocol!=='file:')continue
+     expect(existsSync(fileURLToPath(target)),name+' -> '+ref).toBeTruthy()
+     if(target.hash)expect(readFileSync(fileURLToPath(target),'utf8')).toContain('id="'+target.hash.slice(1)+'"')
+   }
+ }
+ expect(readFileSync(path.join(root,'Syed-Usman-Shah-CV.pdf')).subarray(0,5).toString()).toBe('%PDF-')
 })
-
-for (const [device, width, height] of [['mobile', 390, 844], ['desktop', 1440, 900]]) {
-  test.describe(device, () => {
-    test.use({ viewport: { width, height } })
-
-    test('the gallery fits the screen and restores keyboard focus', async ({ page }) => {
-      await page.goto(site)
-      const gallery = page.getByRole('button', { name: 'View all ' + Object.keys(projects).length })
-      await gallery.click()
-      await expect(page.locator('.project:visible')).toHaveCount(Object.keys(projects).length)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-      const opener = page.getByRole('button', { name: 'HyperSpin', exact: true })
-      await opener.press('Enter')
-      const dialog = page.getByRole('dialog')
-      await expect(dialog).toHaveAccessibleName('HyperSpin')
-      await expect(dialog).toContainText('Angular')
-      await expect(dialog).toContainText('ASP.NET Core')
-      await page.getByRole('button', { name: 'Next project' }).click()
-      await expect(dialog).toHaveAccessibleName('Fluuz')
-      await page.keyboard.press('Escape')
-      await expect(dialog).toBeHidden()
-      await expect(opener).toBeFocused()
-    })
-
-    test('each shared URL opens its case study', async ({ page }) => {
-      for (const [slug, name] of Object.entries(projects)) {
-        await page.goto(site + '#' + slug)
-        const dialog = page.getByRole('dialog', { name, exact: true })
-        await expect(dialog).toBeVisible()
-        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-        await expect(dialog.getByRole('img')).toHaveJSProperty('complete', true)
-        expect(await dialog.getByRole('img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0)
-      }
-    })
-
-    test('the selected theme survives a reload', async ({ page }) => {
-      await page.goto(site)
-      await page.getByRole('button', { name: 'Switch to dark mode' }).click()
-      await page.reload()
-      await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
-    })
-
-    test('both download buttons serve the published CV', async ({ page }) => {
-      await page.goto(site)
-      const links = page.getByRole('link', { name: 'Download CV', exact: true })
-      await expect(links).toHaveCount(2)
-      const expected = await readFile(path.join(root, cv))
-      for (const link of await links.all()) {
-        const pending = page.waitForEvent('download')
-        await link.click()
-        const download = await pending
-        expect(download.suggestedFilename()).toBe(cv)
-        const received = await readFile(await download.path())
-        expect(received.equals(expected)).toBe(true)
-      }
-    })
-  })
+for(const width of [320,390,768,1024,1440]){
+ test('Pages render without overflow or broken images at '+width, async({page})=>{
+   const errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   await page.setViewportSize({width,height:870})
+   for(const route of routes){
+     await page.goto(url(route+'.html'))
+     await expect(page.locator('h1')).toHaveCount(1)
+     const check=await page.evaluate(async()=>{
+       await document.fonts.ready
+       const images=Array.from(document.images)
+       for(const img of images)img.loading='eager'
+       await Promise.all(images.map(img=>img.decode().catch(()=>{})))
+       return {broken:images.filter(i=>!i.naturalWidth).map(i=>i.src),overflow:document.documentElement.scrollWidth-innerWidth}
+     })
+     expect(check,route).toEqual({broken:[],overflow:0})
+   }
+   expect(errors).toEqual([])
+ })
 }
+test('Legacy project and section links still work',async({page})=>{
+ for(const p of projects){
+   await page.goto(url('index.html#'+p.slug),{waitUntil:'commit'})
+   await expect(page).toHaveURL(url('work/'+p.slug+'.html'))
+   await expect(page.locator('h1')).toContainText(p.title)
+ }
+ for(const section of ['projects','toolkit','about','contact']){
+   await page.goto(url('index.html#'+section),{waitUntil:'commit'})
+   await expect(page).toHaveURL(url(section==='toolkit'?'about.html#toolkit':section+'.html'))
+ }
+})
+test('Filters, theme and mobile menu',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.goto(url('index.html'))
+ await page.locator('.theme').click()
+ await expect(page.locator('html')).toHaveAttribute('data-mode','light')
+ await page.locator('.menu').click()
+ await expect(page.locator('nav')).toBeVisible()
+ await page.keyboard.press('Escape')
+ await expect(page.locator('nav')).toBeHidden()
+ await page.locator('.menu').click()
+ await page.locator('nav a[href="projects.html"]').click()
+ await expect(page.locator('html')).toHaveAttribute('data-mode','light')
+ for(const type of ['Web','Mobile','Desktop','APIs','All']){
+   await page.locator('[data-filter="'+type+'"]').click()
+   await expect(page.locator('.cards article:visible')).toHaveCount(projects.filter(p=>type==='All'||p.types.includes(type)).length)
+ }
+})
+for(const p of projects){
+ test(p.title+' gallery, keyboard navigation and focus restoration',async({page})=>{
+   await page.goto(url('work/'+p.slug+'.html'))
+   const count=await page.locator('.views a').count()
+   expect(count).toBeGreaterThanOrEqual(2)
+   const urls=await page.locator('.views a').evaluateAll(tabs=>tabs.map(tab=>tab.href))
+   expect(new Set(urls).size).toEqual(count)
+   for(let n=0;n<count;n++){
+     await page.locator('.views a').nth(n).click()
+     const file='assets/screens/'+p.slug+(n?'-'+(n+1):'')+'.webp'
+     await expect(page.locator('.enlarge img')).toHaveJSProperty('src',url(file))
+     await page.locator('.enlarge').click()
+     await expect(page.locator('dialog')).toBeVisible()
+     await expect(page.locator('dialog img')).toHaveJSProperty('src',url(file))
+     await page.locator('dialog img').evaluate(el=>el.decode())
+     await page.keyboard.press('ArrowRight')
+     await expect(page.locator('dialog img')).toHaveJSProperty('src',urls[(n+1)%count])
+     await page.getByRole('button',{name:'Previous screenshot'}).click()
+     await expect(page.locator('dialog img')).toHaveJSProperty('src',urls[n])
+     await page.keyboard.press('Escape')
+     await expect(page.locator('.enlarge')).toBeFocused()
+   }
+ })
+}
+test('Intro, scroll showcase and reduced motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await page.setViewportSize({width:1366,height:850})
+ await page.goto(url('index.html'))
+ await expect(page.locator('.float')).toHaveCSS('animation-name','assemble')
+ await expect(page.locator('.display')).toBeVisible()
+ await expect(page.locator('.chapter')).toHaveCount(5)
+ for(let i=0;i<5;i++){
+   const chapter=page.locator('.chapter').nth(i)
+   const slug=(await chapter.getAttribute('id')).slice('featured-'.length)
+   await chapter.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+   await expect(page.locator('.frame.current')).toHaveAttribute('data-slug',slug)
+   await expect(chapter.locator('.pitch')).toHaveClass(/shown/)
+ }
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await expect(page.locator('.float')).toHaveCSS('animation-name','none')
+ await expect(page.locator('.display')).toBeHidden()
+ await expect(page.locator('.still').first()).toBeVisible()
+ await expect(page.locator('.pitch').first()).toHaveCSS('opacity','1')
+})
+test('FAQ and contact options',async({page})=>{
+ await page.goto(url('faq.html'))
+ await page.locator('summary').nth(2).click()
+ await expect(page.locator('details[open]')).toHaveCount(1)
+ await expect(page.locator('details').nth(2).locator('p')).toBeVisible()
+ await page.locator('.actions a').click()
+ await expect(page).toHaveURL(url('contact.html'))
+ await expect(page.locator('.address')).toHaveAttribute('href','mailto:scar3578@gmail.com')
+ await expect(page.locator('form')).toHaveAttribute('action',/api\/inquiries$/)
+ await expect(page.locator('input:invalid')).toHaveCount(2)
+ await expect(page.locator('textarea:invalid')).toHaveCount(1)
+ await page.locator('#copy').click()
+ await expect(page.locator('#copy span')).toHaveText(/Email copied|Email selected/)
+})
+test('Brief submission preserves unsent text and resets after receipt',async({page})=>{
+ test.skip(base.protocol==='file:','Direct submissions use the local preview server')
+ let count=0
+ await page.route('**/api/inquiries',route=>{
+   expect(route.request().postDataJSON()).toEqual({name:'Test',email:'test@example.com',message:'A sample store',type:'Shopify stores'})
+   count++
+   return route.fulfill({status:count===1?500:201,json:{ok:count===2}})
+ })
+ await page.goto(url('contact.html?service=shop'))
+ await page.locator('[name=name]').fill('Test')
+ await page.locator('[name=email]').fill('test@example.com')
+ await page.locator('textarea').fill('A sample store')
+ const submit=page.locator('form button')
+ await submit.click()
+ await expect(page.locator('.form-note')).toHaveAttribute('data-state','error')
+ await expect(page.locator('textarea')).toHaveValue('A sample store')
+ await submit.click()
+ await expect(page.locator('.form-note')).toHaveAttribute('data-state','success')
+ await expect(page.locator('textarea')).toHaveValue('')
+ expect(count).toBe(2)
+})
+test('Homepage order and demo dialogs',async({page})=>{
+ await page.goto(url('index.html'))
+ const order=await page.locator('main > *').evaluateAll(items=>items.map(item=>item.id||item.className))
+ expect(order.indexOf('work')).toBeLessThan(order.indexOf('offer'))
+ await expect(page.locator('.process li')).toHaveCount(4)
+ await expect(page.locator('.watch')).toHaveCount(3)
+ for (const link of await page.locator('.watch').all()){
+   await link.click()
+   await expect(page.locator('.reel video')).toBeVisible()
+   await expect(page.locator('.reel p')).not.toBeEmpty()
+   await page.keyboard.press('Escape')
+   await expect(page.locator('.reel')).toHaveCount(0)
+   await expect(link).toBeFocused()
+ }
+})
+test('What I offer connects Shopify and WordPress services to the right brief', async ({page})=>{
+ await page.goto(url('index.html#offer'))
+ await expect(page.locator('.split summary')).toHaveCount(6)
+ await expect(page.locator('.client-list')).toContainText('Chris Jackson')
+ await expect(page.locator('.client-list')).toContainText('Yassar')
+ for(const [name,key] of [['Shopify stores','shop'],['WordPress websites','wordpress']]){
+   const detail=page.locator('.split details').filter({hasText:name})
+   await detail.locator('summary').click()
+   await expect(detail.locator('p')).toBeVisible()
+   await expect(page.locator('.split details[open]')).toHaveCount(1)
+   await detail.locator('a').click()
+   await expect(page.locator('select')).toHaveValue(name)
+   await page.goto(url('services.html'))
+   const item=page.locator('.service').filter({hasText:name})
+   await expect(item.locator('a')).toHaveAttribute('href','contact.html?service='+key)
+   await page.goto(url('index.html#offer'))
+ }
+})
+test('Covers, labels and gallery counts match for HyperHQ and HyperSpin', async ({page})=>{
+ for(const [slug,label,count] of [['hyperhq','Systems & ROMs',3],['hyperspin','System wheel',4]]){
+   await page.goto(url('projects.html'))
+   const card=page.locator('[data-slug="'+slug+'"]')
+   await expect(card.locator('.count')).toHaveText(count+' screens')
+   const src=await card.locator('img').evaluate(img=>img.src)
+   await card.click()
+   await expect(page.locator('.views a')).toHaveCount(count)
+   await expect(page.locator('.views [aria-current="true"]')).toHaveText(label)
+   await expect(page.locator('.enlarge img')).toHaveJSProperty('src',src)
+   if(slug==='hyperspin')await expect(page.locator('.views a').nth(1)).toHaveText('Game wheel')
+ }
+})
+test('Landscape themes and static fallback keep the hero readable without motion',async ({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto(url('index.html'))
+ const hero=page.locator('.hero')
+ await expect(hero.locator('.sky.night')).toHaveCSS('opacity','1')
+ await expect(hero.locator('.sculpture')).not.toHaveClass(/ready/)
+ await expect(hero.locator('.float img')).toBeVisible()
+ await expect(hero.locator('.starlight i').first()).toHaveCSS('animation-name','none')
+ await page.locator('.theme').click()
+ await expect(hero.locator('.sky.day')).toHaveCSS('opacity','1')
+ await expect(hero.locator('.sky.night')).toHaveCSS('opacity','0')
+ await page.locator('.buttons [href="#offer"]').click()
+ await expect(page.locator('header')).toHaveClass(/pinned/)
+ await expect(page.locator('#offer h2')).toBeInViewport()
+ await expect(page.locator('.still').first()).toBeVisible()
+})
+test('Scrolling and selecting a preview keep its link and controls in sync',async ({page})=>{
+ test.setTimeout(60000)
+ await page.setViewportSize({width:1320,height:850})
+ await page.goto(url('index.html'))
+ await page.locator('#featured-hyperhq').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await expect(page.locator('.display')).toBeVisible()
+ await page.getByRole('button',{name:'Show HyperSpin',exact:true}).click()
+ const selected=page.locator('.frame.current a')
+ await expect(selected).toHaveAttribute('href','work/hyperspin.html',{timeout:12000})
+ await expect(page.locator('.sequence [aria-current=true]')).toHaveAttribute('data-slug','hyperspin')
+ await expect(page.locator('.frame:not([inert])')).toHaveCount(1)
+ await selected.click()
+ await expect(page).toHaveURL(url('work/hyperspin.html'))
+ await expect(page.locator('.views [aria-current=true]')).toHaveText('System wheel')
+})

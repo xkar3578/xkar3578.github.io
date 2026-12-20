@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperSpin · Syed Usman Shah</title>
+<meta name="description" content="A customizable arcade interface for browsing game collections and launching games.">
+<link rel="canonical" href="https://xkar3578.github.io/work/hyperspin.html">
+<meta property="og:title" content="HyperSpin · Syed Usman Shah">
+<meta property="og:description" content="A customizable arcade interface for browsing game collections and launching games.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://xkar3578.github.io/assets/portfolio-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg">
+<script>try{if(localStorage.getItem('usman-mode')==='light')document.documentElement.dataset.mode='light'}catch{}</script>
+<link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../portfolio.js"></script>
+
+</head>
+<body class="page-projects">
+<a class="skip" href="#main">Skip to content</a><header>
+ <div class="wrap bar"><a class="brand" href="../index.html" aria-label="Syed Usman Shah, home"><img src="../assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a>
+ <nav id="nav" aria-label="Main"><a  href="../index.html">Home</a><a aria-current="page" href="../projects.html">Projects</a><a  href="../services.html">Services</a><a  href="../about.html">About</a><a  href="../faq.html">FAQ</a></nav>
+ <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+ <a class="btn small" href="../contact.html" >Let’s talk <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="i i-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="progress" aria-hidden="true"></div></header>
+<main id="main"><div class="wrap story">
+ <div class="case-scene" aria-hidden="true"><div class="landscape" aria-hidden="true">
+   <img class="sky night" src="../assets/twilight.webp" alt="" width="1923" height="818" fetchpriority="high">
+   <img class="sky day" src="../assets/dawn.webp" alt="" width="1923" height="818" fetchpriority="low">
+   <div class="starlight"><i></i><i></i><i></i></div>
+  </div></div>
+ <a class="back" href="../projects.html"><svg class="i i-left" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></svg> All projects</a>
+ <div class="casehead"><div><p class="over">Arcade software</p><h1>HyperSpin<span>.</span></h1><p class="lead">A customizable arcade interface for browsing game collections and launching games.</p></div>
+ <div class="project-actions"><a class="watch" href="../assets/demos/hyperspin.mp4" data-demo="HyperSpin" data-description="Moving between titles on the HyperSpin game wheel. Local renderer with a sample library." aria-label="Watch HyperSpin demo"><svg class="i i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>Watch demo</a><a href="https://hyperspin-fe.com/" target="_blank" rel="noopener noreferrer" class="btn outline">Visit website<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+ <div class="gallery"><div class="views" role="group" aria-label="Screenshots">
+ <a href="../assets/screens/hyperspin.webp" data-alt="HyperSpin’s system selection wheel over an arcade theme" aria-current="true">System wheel</a><a href="../assets/screens/hyperspin-2.webp" data-alt="HyperSpin’s game wheel with Solaris selected" aria-current="false">Game wheel</a><a href="../assets/screens/hyperspin-3.webp" data-alt="HyperSpin search with sample games and the on-screen keyboard" aria-current="false">Library search</a><a href="../assets/screens/hyperspin-4.webp" data-alt="HyperSpin’s expanded library with sample game artwork" aria-current="false">All games</a></div>
+ <figure><a href="../assets/screens/hyperspin.webp" class="enlarge" aria-label="Enlarge HyperSpin screenshot"><img src="../assets/screens/hyperspin.webp" alt="HyperSpin’s system selection wheel over an arcade theme" fetchpriority="high"><span><svg class="i i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+ <figcaption><span>My local HyperSpin system wheel, followed by the game wheel and search views with sample selections.</span><span class="position" aria-live="polite">1 / 4</span></figcaption></figure></div>
+ <section class="casecopy"><div><p class="over">My contribution</p>
+ <h2>Finding the right game in a large library</h2><p>Players rely on search, artwork and short gameplay previews to pick a game. Some real matches were disappearing from search, and a newly published theme could show the wrong cover.</p>
+ <h3>Browsing a game library</h3><p>I fixed a search issue that dropped valid matches when their ranking scores were negative. I also adjusted overlay contrast for smaller screens and worked on controls for showing gameplay previews over theme artwork.</p><h3>Keeping artwork in sync</h3><p>I updated the ASP.NET Core API so published themes keep the selected cover and the gallery shows the right thumbnail. I also worked on game launch behavior on Windows and Linux.</p>
+ </div><aside><h3>What changed</h3><p>Valid matches stay visible even when their ranking score is negative. Published themes show the cover the creator chose.</p><h3>Technology</h3><ul class="tags"><li>Angular</li><li>ASP.NET Core</li><li>Electron</li><li>TypeScript</li></ul></aside></section>
+ <a class="next" href="hyperhq.html"><span>Next project</span><strong>HyperHQ <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></strong></a>
+ </div></main>
+<footer>
+ <div class="landscape" aria-hidden="true">
+   <img class="sky night" src="../assets/twilight.webp" alt="" width="1923" height="818" fetchpriority="high">
+   <img class="sky day" src="../assets/dawn.webp" alt="" width="1923" height="818" fetchpriority="low">
+   <div class="starlight"><i></i><i></i><i></i></div>
+  </div>
+ <div class="end wrap"><div><p class="over">Get in touch</p><h2>Let’s work together<span>.</span></h2></div><a class="btn " href="../contact.html">Start a conversation<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+ <div class="wrap foot"><a class="brand" href="../index.html" aria-label="Syed Usman Shah, home"><img src="../assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a><span>© 2026 Syed Usman Shah</span><div class="social">
+  <a href="https://github.com/xkar3578" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="../assets/icons/github.svg" alt="" width="22" height="22"></a>
+  <a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm2 7v10h3V9zm1.5-4.8a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 0 0 0-3.56ZM10 9v10h3v-5.1c0-2.9 3.5-3.1 3.5 0V19h3v-6.3c0-4.5-4.9-4.9-6.5-2.4V9Z" fill-rule="evenodd"/></svg></a>
+  <a href="mailto:scar3578@gmail.com" aria-label="Email Usman" title="Email"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg></a></div><a class="toTop" aria-label="Back to top" href="#top"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a></div></footer>
+</body>
+</html>

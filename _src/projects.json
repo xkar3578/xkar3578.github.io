@@ -1,0 +1,208 @@
+[
+  {
+    "slug": "hyperspin",
+    "title": "HyperSpin",
+    "url": "https://hyperspin-fe.com/",
+    "summary": "A customizable arcade interface for browsing game collections and launching games.",
+    "tags": [
+      "Angular",
+      "ASP.NET Core",
+      "Electron"
+    ],
+    "content": [
+      [
+        "Browsing a game library",
+        "I fixed a search issue that dropped valid matches when their ranking scores were negative. I also adjusted overlay contrast for smaller screens and worked on controls for showing gameplay previews over theme artwork."
+      ],
+      [
+        "Keeping artwork in sync",
+        "I updated the ASP.NET Core API so published themes keep the selected cover and the gallery shows the right thumbnail. I also worked on game launch behavior on Windows and Linux."
+      ]
+    ]
+  },
+  {
+    "slug": "hyperhq",
+    "title": "HyperHQ",
+    "summary": "A desktop app for organizing game libraries, configuring emulators and customizing the HyperSpin menu.",
+    "tags": [
+      "Angular",
+      "TypeScript",
+      "Electron"
+    ],
+    "content": [
+      [
+        "Organizing a game library",
+        "I worked on the Wheel Manager, where players arrange systems and collections in their HyperSpin menu. I aligned the controls with the game list and fixed a settings issue so either save button keeps the full configuration."
+      ],
+      [
+        "Working with mixed collections",
+        "A collection can include both Steam games and local files. I updated the filter to check each game individually, helped identify missing source libraries and fixed how themes are assigned to collections."
+      ]
+    ]
+  },
+  {
+    "slug": "fluuz",
+    "title": "Fluuz",
+    "summary": "A payments platform for onboarding customers, reviewing accounts and tracking transactions.",
+    "tags": [
+      "Next.js",
+      "React Native",
+      "ASP.NET Core"
+    ],
+    "content": [
+      [
+        "Account review",
+        "I worked on customer onboarding and identity checks in the Next.js dashboard. I connected bank account approval and rejection controls to the ASP.NET Core API."
+      ],
+      [
+        "Transactions across currencies",
+        "I added an API that groups amounts by currency and displayed those totals in the dashboard. I also worked on transaction status updates and the add-card screen in the React Native and Expo app."
+      ]
+    ]
+  },
+  {
+    "slug": "mercado-express",
+    "title": "Mercado Express",
+    "summary": "A mobile shopping app and a web dashboard for managing store inventory, baskets and orders.",
+    "tags": [
+      "React Native",
+      "React",
+      "ASP.NET Core"
+    ],
+    "content": [
+      [
+        "Setting up a store",
+        "I built product and basket management tools in the React admin panel. I also updated the ASP.NET Core API to give new stores a starting set of baskets and worked on order history."
+      ],
+      [
+        "Finding related products",
+        "I built the related-products endpoint and displayed its results in the React Native app. I also worked on the guided tour and connected the app to store settings."
+      ]
+    ]
+  },
+  {
+    "slug": "hypertheme",
+    "title": "HyperTheme Designer",
+    "url": "https://docs.hyperspin-fe.com/docs/themebuilder/intro/",
+    "summary": "A visual editor for building arcade themes with layered artwork, animation and sound.",
+    "tags": [
+      "Angular",
+      "TypeScript",
+      "PixiJS"
+    ],
+    "content": [
+      [
+        "Saving work offline",
+        "A creator can lose their connection halfway through an upload and keep editing. I worked on preserving drafts and replaying uploads in order after a restart. If someone else changed the theme, the editor lets the creator resolve the conflict."
+      ],
+      [
+        "From canvas to playback",
+        "I added drag-and-drop reordering for animation frames and improved audio timing in the PixiJS player. I also wrote tests for reconnecting when two browser tabs have the same draft open."
+      ]
+    ]
+  },
+  {
+    "slug": "hyperlist",
+    "title": "HyperList",
+    "summary": "A shared workspace for editing, reviewing and publishing game collections.",
+    "tags": [
+      "Angular",
+      "ASP.NET Core",
+      "Redis"
+    ],
+    "content": [
+      [
+        "Resuming a draft",
+        "I built Angular features that let contributors reopen a draft, review imported games and change their order. Viewers can inspect a collection without editing it."
+      ],
+      [
+        "Protecting a newer revision",
+        "If two editors start from the same revision, the second save could overwrite the first. I added permission and revision checks to the ASP.NET Core API and tested publishing with SQL Server and Redis. I also wrote Playwright tests for the editor."
+      ]
+    ]
+  },
+  {
+    "slug": "poco",
+    "title": "POCO Dashboard",
+    "summary": "A property dashboard for comparing building costs, occupied space, vacancies and parking.",
+    "tags": [
+      "React",
+      "ApexCharts",
+      "ASP.NET Core"
+    ],
+    "content": [
+      [
+        "Building reports",
+        "I worked on the React dashboard, which uses Vite and ApexCharts. I refined the tables, chart tooltips, parking summaries and Excel exports so users could compare figures across buildings."
+      ],
+      [
+        "Costs and charts",
+        "I added building filters to the ASP.NET Core API, supplied the data behind charts and cost tables, and implemented saving cost totals."
+      ]
+    ]
+  },
+  {
+    "slug": "buggernaut",
+    "title": "Buggernaut",
+    "url": "https://bug.hyperspin-fe.com/",
+    "summary": "A bug tracker where users can submit reports with video evidence and follow updates.",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "ASP.NET Core"
+    ],
+    "content": [
+      [
+        "Showing a bug in action",
+        "A recording can show a problem that is hard to describe in writing. I fixed browser video uploads in the Next.js reporting flow and added tests for submitting attachments."
+      ],
+      [
+        "Keeping reports current",
+        "I worked on replacing attachments in the ASP.NET Core API and clearing cached report data after a change. I also restored forum notifications for people who submitted reports."
+      ]
+    ]
+  },
+  {
+    "slug": "hyperspeech",
+    "title": "HyperSpeech",
+    "summary": "A Windows and Linux plugin that reads game titles and descriptions aloud in HyperSpin.",
+    "tags": [
+      "C#",
+      ".NET",
+      "Text-to-speech"
+    ],
+    "content": [
+      [
+        "Following the selection",
+        "I built a C# plugin that announces a title when the player stops scrolling. If the player stays on that game, the plugin reads its description after a configurable delay."
+      ],
+      [
+        "Knowing when to stop",
+        "Moving to a new game cancels the previous announcement, and starting a game pauses narration. I implemented speech playback for Windows and Linux and wrote tests for voice settings and timing."
+      ]
+    ]
+  },
+  {
+    "slug": "checkpup",
+    "title": "CheckPup",
+    "url": "https://checkpup.com/",
+    "art": "checkpup.webp",
+    "alt": "Golden retriever wearing a teal collar",
+    "summary": "A pet wellness platform where dog owners can order tests and read personalized reports.",
+    "tags": [
+      "Test ordering",
+      "Reports",
+      "API integration"
+    ],
+    "content": [
+      [
+        "From test order to results",
+        "I built responsive screens for ordering a test and viewing the results. I also created reusable components for the dashboard and reports so owners could recognize the same information across views."
+      ],
+      [
+        "Making the report useful",
+        "I connected the report screens to APIs for clinical signs and recommendations, then organized that data into action plans, supplement guidance and upcoming checkups."
+      ]
+    ]
+  }
+]

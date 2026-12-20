@@ -1,199 +1,401 @@
-'use strict'
-
+const $ = selector => document.querySelector(selector)
 const root = document.documentElement
-const header = document.querySelector('.topbar')
-const navigation = document.querySelector('#navigation')
-const menuButton = document.querySelector('.nav-toggle')
-const themeButton = document.querySelector('.theme-toggle')
-const sections = [...navigation.querySelectorAll('a')].map(link => ({
-  link, section: document.querySelector(link.hash)
-}))
-
-function updateThemeLabel() {
-  const label = root.dataset.theme === 'night' ? 'Switch to light mode' : 'Switch to dark mode'
-  themeButton.title = label
-  themeButton.setAttribute('aria-label', label)
-  document.querySelector('[name="theme-color"]').content = root.dataset.theme === 'night' ? '#010d2a' : '#e9fbfa'
+const motion = matchMedia('(prefers-reduced-motion:no-preference)')
+const theme = $('.theme')
+function setMode(mode) {
+  root.dataset.mode = mode
+  theme.setAttribute('aria-label', mode === 'light' ? 'Use dark mode' : 'Use light mode')
+}
+setMode(root.dataset.mode || 'dark')
+theme.onclick = () => {
+  setMode(root.dataset.mode === 'light' ? 'dark' : 'light')
+  try { localStorage.setItem('usman-mode', root.dataset.mode) } catch {}
 }
 
-themeButton.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night'
-  try { localStorage.setItem('usman-theme', root.dataset.theme) } catch {}
-  updateThemeLabel()
-})
-updateThemeLabel()
-
-function menu(open) {
-  header.classList.toggle('menu-open', open)
-  menuButton.setAttribute('aria-expanded', String(open))
-  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-  menuButton.querySelector('use').setAttribute('href', open ? '#close' : '#menu')
+const menu = $('.menu')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open))
+  $('#nav').classList.toggle('shown',open)
 }
-
-menuButton.addEventListener('click', event => {
-  const opening = !header.classList.contains('menu-open')
-  menu(opening)
-  if (opening && event.detail === 0) sections[0].link.focus()
-})
-document.addEventListener('click', event => {
-  if (!menuButton.contains(event.target) && event.target.closest('button') !== themeButton) menu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('menu-open')) {
-    menu(false)
-    menuButton.focus()
+menu.onclick = () => toggle(menu.getAttribute('aria-expanded') === 'false')
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && $('#nav').classList.contains('shown')) {
+    toggle(false)
+    menu.focus()
   }
 })
-header.addEventListener('focusout', event => {
-  if (event.relatedTarget && !header.contains(event.relatedTarget)) menu(false)
+for(const eventName of ['click','focusin'])document.addEventListener(eventName,event=>{
+  if(!event.target.closest('.bar'))toggle(false)
 })
-window.matchMedia('(max-width: 820px)').addEventListener('change', () => menu(false))
-
-let activeLink
-function syncNavigation() {
-  header.classList.toggle('solid', window.scrollY > 20)
-  const reference = header.offsetHeight + 75
-  const atEnd = window.scrollY + innerHeight >= root.scrollHeight - 2
-  const current = atEnd ? sections.at(-1) : sections.filter(({section}) => section.getBoundingClientRect().top <= reference).pop()
-  const link = current?.link || sections[0].link
-  if (activeLink === link) return
-  for (const item of sections) item.link.removeAttribute('aria-current')
-  link.setAttribute('aria-current', 'location')
-  activeLink = link
-}
-window.addEventListener('scroll', syncNavigation, { passive: true })
-window.addEventListener('resize', syncNavigation)
-syncNavigation()
-
-// Keep the original order for the detail views while rotating the visible row.
-const cards = document.querySelector('#cards')
-const projects = [...cards.children]
-const statusText = document.querySelector('#project-status')
-const viewAll = document.querySelector('#all-projects')
-const totalLabel = 'View all ' + projects.length
-viewAll.textContent = totalLabel
-viewAll.addEventListener('click', () => {
-  const expanded = cards.classList.toggle('expanded')
-  viewAll.setAttribute('aria-expanded', String(expanded))
-  viewAll.textContent = expanded ? 'Show fewer' : totalLabel
-  if (expanded) cards.replaceChildren(...projects)
-  statusText.textContent = expanded ? 'All ' + projects.length + ' projects are visible.' : 'Showing featured projects.'
-})
-const dialog = document.querySelector('#case')
-const closeButton = document.querySelector('.case-close')
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-function rotate(direction) {
-  if (cards.classList.contains('expanded')) return
-  if (direction > 0) cards.append(cards.firstElementChild)
-  else cards.prepend(cards.lastElementChild)
-  const visible = [...cards.children].filter(card => card.offsetWidth)
-  statusText.textContent = 'Showing ' + visible.map(card => card.querySelector('h3').textContent.trim()).join(', ')
-  if (!reducedMotion.matches) {
-    cards.animate([
-      {opacity: .55, transform: 'translateX(' + direction * 12 + 'px)'},
-      {opacity: 1, transform: 'translateX(0)'}
-    ], {duration: 210, easing: 'ease-out'})
+if($('.filters')){
+  const buttons = [...document.querySelectorAll('[data-filter]')]
+  function filter(){
+    const type=buttons.find(b=>b.dataset.filter.toLowerCase()===location.hash.slice(1))?.dataset.filter||'All'
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)))
+    let count=0
+    for(const card of document.querySelectorAll('[data-categories]')){
+      const wasHidden=card.hidden
+      card.hidden=type!=='All'&&!card.dataset.categories.split(' ').includes(type)
+      card.querySelector('.card').classList.toggle('appear',wasHidden&&!card.hidden)
+      if(!card.hidden)count++
+    }
+    $('.filters span').textContent=count+' project'+(count===1?'':'s')
   }
-}
-document.querySelector('.next').addEventListener('click', () => rotate(1))
-document.querySelector('.prev').addEventListener('click', () => rotate(-1))
-let startTouch
-cards.addEventListener('touchstart', event => {
-  startTouch = event.touches.length === 1 ? event.touches[0] : null
-}, {passive: true})
-cards.addEventListener('touchend', event => {
-  if (!startTouch) return
-  const dx = startTouch.clientX - event.changedTouches[0].clientX
-  const dy = startTouch.clientY - event.changedTouches[0].clientY
-  if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) rotate(Math.sign(dx))
-  startTouch = null
-}, {passive: true})
-
-let currentProject
-function showProject(project) {
-  currentProject = project
-  const copy = document.createElement('div')
-  copy.className = 'case-copy'
-  const heading = document.createElement('h2')
-  heading.id = 'case-title'
-  heading.textContent = project.querySelector('h3').textContent.trim()
-  const website = document.querySelector('#case-link')
-  website.hidden = !project.dataset.url
-  if (project.dataset.url) website.href = project.dataset.url
-  else website.removeAttribute('href')
-  copy.append(heading, project.querySelector('p').cloneNode(true),
-    project.querySelector('.tags').cloneNode(true), project.querySelector('template').content.cloneNode(true))
-  document.querySelector('#case-content').replaceChildren(project.querySelector('img').cloneNode(), copy)
-  if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
-  closeButton.focus({preventScroll: true})
+  buttons.forEach(button=>button.onclick=()=>{location.hash=button.dataset.filter.toLowerCase()})
+  addEventListener('hashchange',filter)
+  filter()
 }
 
-// Each project has a URL fragment so readers can bookmark or share it.
-function syncProject() {
-  const project = projects.find(card => location.hash === '#' + card.dataset.slug)
-  if (project) {
-    if (!dialog.open || project !== currentProject) showProject(project)
-  } else if (dialog.open) dialog.close()
-}
-projects.forEach(project => {
-  project.querySelector('button').addEventListener('click', () => {
-    history.pushState({fromGallery: true}, '', '#' + project.dataset.slug)
-    showProject(project)
+const expand=$('.enlarge')
+if(expand){
+  const viewer=document.createElement('dialog')
+  viewer.setAttribute('aria-label','Project screenshot')
+  const close=document.createElement('button')
+  close.type='button'
+  close.setAttribute('aria-label','Close screenshot')
+  close.append($('.i-x').cloneNode(true))
+  const img=expand.querySelector('img').cloneNode()
+  const views=[...document.querySelectorAll('.views a')]
+  const controls=document.createElement('div')
+  controls.className='gallery-controls'
+  const status=document.createElement('span')
+  status.setAttribute('aria-live','polite')
+  const caption=view=>(views.indexOf(view)+1)+' / '+views.length+' · '+view.textContent
+  status.textContent=caption(views[0])
+  function control(direction){
+    const button=document.createElement('button')
+    button.type='button'
+    button.setAttribute('aria-label',direction===1?'Next screenshot':'Previous screenshot')
+    button.append($('.next .i-right').cloneNode(true))
+    button.onclick=()=>step(direction)
+    return button
+  }
+  controls.append(control(-1),status,control(1))
+  for(const view of views){
+    view.onclick=event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey)return
+      event.preventDefault()
+      for(const tab of views)tab.setAttribute('aria-current',String(tab===view))
+      expand.href=view.href
+      status.textContent=caption(view)
+      $('.position').textContent=(views.indexOf(view)+1)+' / '+views.length
+      const visibleShot=expand.querySelector('img')
+      visibleShot.classList.remove('swapping')
+      void visibleShot.offsetWidth
+      visibleShot.classList.add('swapping')
+      for(const target of [img,expand.querySelector('img')]){
+        target.src=view.href
+        target.alt=view.dataset.alt
+      }
+      expand.setAttribute('aria-label','Enlarge '+view.textContent+' screenshot')
+    }
+  }
+  let startX, startY
+  function startGesture(event){
+    if(event.touches.length===1)[startX,startY]=[event.touches[0].clientX,event.touches[0].clientY]
+    else startX=undefined
+  }
+  function step(direction){
+    const here=views.findIndex(a=>a.getAttribute('aria-current')==='true')
+    img.classList.remove('zoom')
+    views[(here+direction+views.length)%views.length].click()
+    viewer.scrollTo(0,0)
+  }
+  function endGesture(event){
+    if(startX===undefined||img.classList.contains('zoom'))return
+    const dx=event.changedTouches[0].clientX-startX
+    const dy=event.changedTouches[0].clientY-startY
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.8)step(dx<0?1:-1)
+    startX=undefined
+  }
+  for(const el of [expand,img]){
+    el.addEventListener('touchstart',startGesture,{passive:true})
+    el.addEventListener('touchend',endGesture,{passive:true})
+  }
+  viewer.addEventListener('keydown',event=>{
+    if(img.classList.contains('zoom'))return
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault()
+      step(event.key==='ArrowRight'?1:-1)
+    }
   })
-})
-function exitProject() {
-  if (history.state?.fromGallery) history.back()
-  else {
-    history.replaceState(null, '', '#projects')
-    dialog.close()
-    document.querySelector('#projects').scrollIntoView()
+  viewer.append(close,img,controls)
+  document.body.append(viewer)
+  expand.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+    e.preventDefault()
+    viewer.showModal()
+  }
+  close.onclick=()=>viewer.close()
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+  img.onclick=()=>img.classList.toggle('zoom')
+  viewer.onclose=()=>{img.classList.remove('zoom');expand.focus({preventScroll:true})}
+}
+// Load a clip only when a visitor requests one. The link remains usable without JS.
+for(const link of document.querySelectorAll('.watch')){
+  link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!window.HTMLDialogElement)return
+    event.preventDefault()
+    const modal=document.createElement('dialog')
+    modal.className='reel'
+    modal.setAttribute('aria-label',link.dataset.demo+' demo')
+    const heading=document.createElement('div')
+    heading.className='film-title'
+    heading.textContent=link.dataset.demo
+    const close=document.createElement('button')
+    close.type='button'
+    close.setAttribute('aria-label','Close video')
+    close.append($('.i-x').cloneNode(true))
+    heading.append(close)
+    const clip=document.createElement('video')
+    clip.controls=true
+    clip.playsInline=true
+    clip.muted=true
+    clip.src=link.href
+    clip.setAttribute('aria-describedby','demo-description')
+    const description=document.createElement('p')
+    description.id='demo-description'
+    description.textContent=link.dataset.description
+    clip.onerror=()=>{
+      const file=document.createElement('a')
+      file.href=link.href
+      file.textContent='Open video file'
+      description.append(' ',file)
+    }
+    modal.append(heading,clip,description)
+    document.body.append(modal)
+    modal.onclose=()=>{
+      clip.pause()
+      modal.remove()
+      link.focus({preventScroll:true})
+    }
+    close.onclick=()=>modal.close()
+    modal.onclick=e=>{if(e.target===modal)modal.close()}
+    modal.showModal()
+    clip.play().catch(()=>{})
+  })
+}
+if($('#copy')){
+  const requested = new URLSearchParams(location.search).get('service')
+  const selection = [...document.querySelectorAll('option[data-service]')].find(option=>option.dataset.service===requested)
+  if(selection)selection.selected=true
+  const copy=$('#copy')
+  let timer
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(copy.dataset.email)
+      $('#copy span').textContent='Email copied'
+    }catch{
+      const range=document.createRange()
+      range.selectNodeContents($('.address'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+      $('#copy span').textContent='Email selected · Copy to clipboard'
+    }
+    clearTimeout(timer)
+    timer=setTimeout(()=>$('#copy span').textContent='Copy email',3000)
+  }
+  const form=$('form')
+  const action=form.querySelector('[type="submit"]')
+  const notice=form.querySelector('.form-note')
+  const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
+  const configured=local||new URL(form.action).origin!==location.origin&&location.protocol==='https:'
+  if(local){
+    // Preview submissions stay local even when a production endpoint was built into the HTML.
+    form.action='/api/inquiries'
+    notice.textContent='Local preview. Test inquiries are saved on this computer only.'
+  }else if(!configured){
+    action.firstChild.textContent='Create email draft '
+    notice.textContent='Opens your email app for you to review and send.'
+  }
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    if(action.disabled)return
+    const fields=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
+    const {name,email,type,message}=fields
+    if(!message){
+      notice.textContent='Please add a short project description.'
+      form.elements.message.focus()
+      return
+    }
+    if(!configured){
+      const subject=encodeURIComponent(type+' inquiry from '+name)
+      const body=encodeURIComponent(`Hi Usman,\n\n${message}\n\n${name}\n${email}`)
+      location.href='mailto:'+copy.dataset.email+'?subject='+subject+'&body='+body
+      return
+    }
+    action.disabled=true
+    form.setAttribute('aria-busy','true')
+    notice.dataset.state='sending'
+    notice.textContent=local?'Saving your test inquiry…':'Sending your inquiry…'
+    const controller=new AbortController()
+    const timeout=setTimeout(()=>controller.abort(),12000)
+    try{
+      const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(fields),credentials:'omit',redirect:'error',signal:controller.signal})
+      if(!response.ok||!(await response.json()).ok)throw Error()
+      form.reset()
+      if(selection)selection.selected=true
+      notice.dataset.state='success'
+      notice.textContent=local?'Test inquiry saved on this computer. No email was sent.':'Thanks for the details. I’ll reply by email.'
+    }catch{
+      notice.dataset.state='error'
+      notice.textContent='I couldn’t confirm receipt. Your brief is still here. Try again or use the direct email link.'
+    }finally{
+      clearTimeout(timeout)
+      action.disabled=false
+      form.removeAttribute('aria-busy')
+    }
   }
 }
-closeButton.addEventListener('click', exitProject)
-dialog.addEventListener('cancel', event => {
-  event.preventDefault()
-  exitProject()
-})
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) exitProject()
-})
-document.querySelector('#case-next').addEventListener('click', () => {
-  const next = projects[(projects.indexOf(currentProject) + 1) % projects.length]
-  history.replaceState(history.state, '', '#' + next.dataset.slug)
-  showProject(next)
-})
-window.addEventListener('popstate', syncProject)
-window.addEventListener('hashchange', syncProject)
-syncProject()
 
-const copyButton = document.querySelector('#copy-email')
-const feedback = document.querySelector('#copy-status')
-const email = document.querySelector('.email-row a')
-let resetFeedback
-copyButton.addEventListener('click', async () => {
-  let copied = false
-  try {
-    await navigator.clipboard.writeText(email.textContent.trim())
-    copied = true
-  } catch {
-    // File URLs and some browsers restrict Clipboard API access.
-    const range = document.createRange()
-    range.selectNodeContents(email)
-    const selection = window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    try { copied = document.execCommand('copy') } catch {}
-    if (copied) selection.removeAllRanges()
+const pointer=matchMedia('(hover:hover) and (pointer:fine)')
+for(const button of document.querySelectorAll('.btn')){
+  const reset=()=>{
+    button.style.removeProperty('--dx')
+    button.style.removeProperty('--dy')
   }
-  feedback.textContent = copied ? 'Email copied' : 'Select and copy the address above.'
-  const icon = copyButton.querySelector('use')
-  if (copied) icon.setAttribute('href', '#check')
-  clearTimeout(resetFeedback)
-  resetFeedback = setTimeout(() => {
-    icon.setAttribute('href', '#copy')
-    feedback.textContent = ''
-  }, 2800)
+  button.addEventListener('pointermove',event=>{
+    if(!motion.matches||!pointer.matches||event.pointerType==='touch')return
+    const bounds=button.getBoundingClientRect()
+    button.style.setProperty('--dx',((event.clientX-bounds.left)/bounds.width-.5)*10+'px')
+    button.style.setProperty('--dy',((event.clientY-bounds.top)/bounds.height-.5)*7+'px')
+  },{passive:true})
+  button.addEventListener('pointerleave',reset)
+  button.addEventListener('pointercancel',reset)
+  motion.addEventListener('change',reset)
+}
+
+// Keep the page in normal document flow. The large preview follows the chapter in view.
+const chapters=[...document.querySelectorAll('.chapter')]
+const frames=[...document.querySelectorAll('.frame')]
+const indicators=[...document.querySelectorAll('.sequence button')]
+const display=$('.display')
+const stills=[...document.querySelectorAll('.still,.cards .capture')]
+const inView=new Set()
+const footer=$('footer')
+
+if ('IntersectionObserver' in window) {
+  const watchImages=new IntersectionObserver(changes=>{
+    for(const e of changes) {
+      if(e.isIntersecting)inView.add(e.target)
+      else inView.delete(e.target)
+    }
+    scheduleScroll()
+  },{rootMargin:'80px'})
+  stills.forEach(el=>watchImages.observe(el))
+}
+indicators.forEach((button,i)=>{
+  button.onclick=()=>{
+    const bounds=chapters[i].getBoundingClientRect()
+    scrollTo({top:scrollY+bounds.top+bounds.height/2-innerHeight*.52-24,behavior:motion.matches?'smooth':'instant'})
+  }
 })
-document.querySelector('#year').textContent = new Date().getFullYear()
+
+// The artwork moves separately from the text so the reading position stays steady.
+for (const surface of document.querySelectorAll('.frames,.cards .capture,.still')){
+  function neutral(){
+    surface.style.removeProperty('--rx')
+    surface.style.removeProperty('--ry')
+    surface.style.removeProperty('--shine')
+  }
+  surface.addEventListener('pointermove',e=>{
+    if(!motion.matches||e.pointerType==='touch')return
+    const box=surface.getBoundingClientRect()
+    const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height
+    surface.style.setProperty('--ry',((x-.5)*13).toFixed(2)+'deg')
+    surface.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg')
+    surface.style.setProperty('--shine',(x*130-15).toFixed(1)+'%')
+  },{passive:true})
+  surface.addEventListener('pointerleave',neutral)
+  motion.addEventListener('change',neutral)
+}
+const hero=$('.hero')
+const desktop=matchMedia('(min-width:950px) and (min-height:620px)')
+const clamp=n=>Math.min(1,Math.max(0,n))
+let active=-1
+let scheduled=false
+const header=$('header')
+const intro=$('.intro,.case-scene')
+function syncScroll(){
+  scheduled=false
+  header.classList.toggle('pinned',scrollY>24)
+  if(!motion.matches)return
+  const extent=root.scrollHeight-innerHeight
+  root.style.setProperty('--read',extent?clamp(scrollY/extent):0)
+  if(intro)intro.style.setProperty('--intro-pan',clamp(scrollY/intro.offsetHeight))
+  if(footer){
+    const foot=footer.getBoundingClientRect()
+    if(foot.top<innerHeight)footer.style.setProperty('--distance',1-clamp((innerHeight-foot.top)/foot.height))
+  }
+  for(const still of inView){
+    const rect=still.getBoundingClientRect()
+    const offset=(rect.top+rect.height/2-innerHeight/2)/(innerHeight+rect.height)
+    still.style.setProperty('--skew',(offset*15).toFixed(2)+'deg')
+    still.style.setProperty('--travel',(offset*32).toFixed(2)+'px')
+  }
+  if(!hero)return
+  const bounds=hero.getBoundingClientRect()
+  hero.classList.toggle('past',bounds.bottom<0)
+  if(bounds.bottom>0)hero.style.setProperty('--drift',clamp(-bounds.top/bounds.height).toFixed(4))
+  if(!desktop.matches||!chapters.length)return
+  const rects=chapters.map(c=>c.getBoundingClientRect())
+  const center=innerHeight*.52+24
+  let next=rects.findIndex(r=>r.bottom>center)
+  if(next===-1)next=chapters.length-1
+  if(next!==active){
+    frames.forEach((frame,i)=>{
+      frame.classList.toggle('current',next===i)
+      frame.inert=next!==i
+      frame.classList.toggle('earlier',i<next)
+      indicators[i].classList.toggle('current',next===i)
+      indicators[i].setAttribute('aria-current',String(next===i))
+    })
+    display.dataset.slug=frames[next].dataset.slug
+    active=next
+  }
+  const current=rects[active]
+  const position=clamp((center-current.top)/current.height)
+  display.style.setProperty('--pan',(2*position-1).toFixed(3))
+  display.style.setProperty('--through',(position*100).toFixed(1)+'%')
+}
+function scheduleScroll(){
+  if(scheduled)return
+  scheduled=true
+  requestAnimationFrame(syncScroll)
+}
+let observer
+function initializeMotion(){
+  observer?.disconnect()
+  document.querySelectorAll('.reveal').forEach(node=>node.classList.remove('reveal','shown'))
+  root.classList.toggle('orchestrated',motion.matches)
+  syncScroll()
+  if(!motion.matches){
+    hero?.style.removeProperty('--drift')
+    intro?.style.removeProperty('--intro-pan')
+    return
+  }
+  if(!('IntersectionObserver' in window))return
+  observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue
+      entry.target.classList.add('shown')
+      observer.unobserve(entry.target)
+    }
+  },{rootMargin:'0px 0px -3% 0px'})
+  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.service,.timeline>div,.skills>div,.client-intro,.client-list,.offer-intro,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.intro-me .lead,.portrait')
+  elements.forEach(el=>{
+    const offset=el.closest('.stack')?[...el.parentElement.children].indexOf(el)*.055:
+      el.matches('.client-list li,.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:
+      el.closest('article:nth-child(even)')&&el.matches('.cover')&&innerWidth>740 ? .09 : 0
+    el.style.setProperty('--lag',offset+'s')
+    el.classList.add('reveal')
+    observer.observe(el)
+  })
+}
+initializeMotion()
+addEventListener('scroll',scheduleScroll,{passive:true})
+addEventListener('resize',scheduleScroll)
+addEventListener('pageshow',scheduleScroll)
+document.fonts?.ready.then(scheduleScroll)
+motion.addEventListener('change',initializeMotion)

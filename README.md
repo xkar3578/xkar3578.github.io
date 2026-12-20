@@ -1,62 +1,64 @@
-# Syed Usman Shah’s portfolio
+# Syed Usman Shah
 
-[Live portfolio](https://xkar3578.github.io/) · [Download CV (PDF)](https://xkar3578.github.io/Syed-Usman-Shah-CV.pdf) · [GitHub profile](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
+[Portfolio](https://xkar3578.github.io/) · [GitHub](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
 
-I’m a senior full-stack developer in Faisalabad, Pakistan. This site brings together 11 projects I’ve worked on across web, mobile and desktop. Each case study describes the parts I contributed, from resolving conflicting edits to managing speech playback on Linux and Windows.
+I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers 10 projects across web, mobile and desktop development.
 
-<a href="https://xkar3578.github.io/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/night.jpg">
-    <img width="100%" src="docs/day.jpg" alt="Portfolio home page with project navigation, CV download and a pixel-art mountain landscape">
-  </picture>
-</a>
-
-[Day screenshot](docs/day.jpg) · [Night screenshot](docs/night.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/night.jpg">
+  <img src="docs/day.jpg" width="100%" alt="The portfolio homepage with a metallic S above a mountain lake at dawn">
+</picture>
 
 ## Project guide
 
-The links open individual case studies. This repository contains the portfolio source and illustrations. Client code stays private.
-
 | Project | My contribution | Technologies |
 | --- | --- | --- |
-| [HyperSpin](https://xkar3578.github.io/#hyperspin) | Kept gallery covers in sync with published themes and improved game launching | Angular, Electron, ASP.NET Core |
-| [Fluuz](https://xkar3578.github.io/#fluuz) | Connected account reviews to the API and grouped transaction totals by currency | Next.js, React Native, ASP.NET Core, SQL Server |
-| [Mercado Express](https://xkar3578.github.io/#mercado-express) | Built related-product suggestions from the API to the mobile screen | React Native, React, ASP.NET Core, PostgreSQL |
-| [HyperTheme Designer](https://xkar3578.github.io/#hypertheme) | Worked on draft recovery, upload retries and animation timing | Angular, TypeScript, PixiJS |
-| [HyperList](https://xkar3578.github.io/#hyperlist) | Protected newer revisions from conflicting saves and tested the editor | Angular, ASP.NET Core, SQL Server, Redis, Playwright |
-| [POCO Dashboard](https://xkar3578.github.io/#poco) | Added building filters and improved cost reports, charts and exports | React, Vite, ApexCharts, ASP.NET Core |
-| [Buggernaut](https://xkar3578.github.io/#buggernaut) | Fixed video attachments in bug reports and restored notifications | Next.js, TypeScript, ASP.NET Core |
-| [HyperSpeech](https://xkar3578.github.io/#hyperspeech) | Built a plugin that announces game titles and stops speaking when the selection changes | C#, .NET, text-to-speech |
+| [HyperSpin](work/hyperspin.html) | Kept gallery covers in sync with published themes and improved game launching | Angular, Electron, ASP.NET Core |
+| [HyperHQ](work/hyperhq.html) | Improved the Wheel Manager, game filtering and theme assignment for collections | Angular, TypeScript, Electron |
+| [Fluuz](work/fluuz.html) | Connected account reviews to the API and grouped transaction totals by currency | Next.js, React Native, ASP.NET Core, SQL Server |
+| [Mercado Express](work/mercado-express.html) | Built related-product suggestions from the API to the mobile screen | React Native, React, ASP.NET Core, PostgreSQL |
+| [HyperTheme Designer](work/hypertheme.html) | Worked on draft recovery, upload retries and animation timing | Angular, TypeScript, PixiJS |
+| [HyperList](work/hyperlist.html) | Protected newer revisions from conflicting saves and tested the editor | Angular, ASP.NET Core, SQL Server, Redis, Playwright |
+| [POCO Dashboard](work/poco.html) | Added building filters and improved cost reports, charts and exports | React, Vite, ApexCharts, ASP.NET Core |
+| [Buggernaut](work/buggernaut.html) | Fixed video attachments in bug reports and restored notifications | Next.js, TypeScript, ASP.NET Core |
+| [HyperSpeech](work/hyperspeech.html) | Built a plugin that announces game titles and stops speaking when the selection changes | C#, .NET, text-to-speech |
 
-I also built test ordering and report screens for [CheckPup](https://xkar3578.github.io/#checkpup), collection and ownership dashboards for [Pengwyn BINC](https://xkar3578.github.io/#pengwyn), and staking and rewards interfaces for [Yeti Strong Club](https://xkar3578.github.io/#yeti-strong-club).
+I also built test ordering and report screens for [CheckPup](work/checkpup.html).
 
-## How the site works
+## Screenshots and demos
 
-The portfolio runs on **HTML, CSS and JavaScript** with no build step. Open [index.html](index.html) locally or run the following command from the repository root and visit [localhost](http://127.0.0.1:8000/).
+The homepage features five projects. Each of the 10 case studies explains the problem, the implementation and what changed for users. Three short recordings show local builds with sample data. Watch [HyperHQ’s Wheel Manager](assets/demos/hyperhq.mp4), [the HyperSpin game wheel](assets/demos/hyperspin.mp4) and [HyperTheme Designer’s animation preview](assets/demos/hypertheme.mp4).
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
+Each project has a gallery. The 24 screenshots include local applications and test views with sample data. HyperHQ opens on the Systems screen with Sega Genesis selected and the ROM covers visible. Collection rules and the Wheel Manager use example data. HyperSpin opens on the Atari 7800 system wheel, followed by the local game wheel renderer with sample titles and two search views. HyperTheme Designer shows editing, playback and the animation timeline. HyperSpeech shows the plugin configuration in the local HyperHQ settings component. Two public [CheckPup](https://checkpup.com/) pages show the product and ordering process.
 
-- [index.html](index.html) holds the project cards, case study templates and [developer toolkit](https://xkar3578.github.io/#toolkit), including how I use OpenAI Codex and Claude Code.
-- [style.css](style.css) defines the responsive layouts, day and night palettes, keyboard focus and reduced motion preferences.
-- [portfolio.js](portfolio.js) handles gallery navigation, theme storage and the project dialog. The URL fragment matches a card’s `data-slug`, so shared links open the right project without a server route.
+## Local preview
 
-## Browser tests
+Run `node _src/preview.cjs` from this folder with Node.js 20 or newer. Open [the local preview](http://127.0.0.1:43117/). The server binds to the loopback interface. Set `PORT` to change the port.
 
-The [Playwright tests](tests/portfolio.spec.js) check all 11 case study links, keyboard focus, theme persistence and the contents of both CV downloads at mobile and desktop widths. To run them with Node.js 20 or newer, start in the repository root.
+The project brief form posts to `/api/inquiries` on this computer. The preview saves test messages in `%LOCALAPPDATA%/PortfolioPreview/inbox/inquiries.jsonl` on Windows, or under the home directory if `LOCALAPPDATA` is unset. Set `INQUIRY_DIR` to use a different private folder outside the site. The preview sends no email. Opening [index.html](index.html) directly also works for browsing, with an email draft for inquiries.
 
-```sh
-cd tests
-npm ci
-npx playwright install chromium
-npm test
-```
+## Contact on a static host
 
-The tests open the local HTML by default. Set `PORTFOLIO_URL` to `https://xkar3578.github.io/` to check the deployed site.
+GitHub Pages serves the static files. The default public build offers an email draft and a direct email link. To enable direct submissions, host a separate HTTPS endpoint that accepts JSON fields `name`, `email`, `type` and `message`, and returns `{"ok":true}` after saving a message. Set `INQUIRY_ENDPOINT` to its full URL ending in `/api/inquiries` before rebuilding. Allow requests from the exact portfolio origin. If using the Node handler behind an HTTPS reverse proxy, set `INQUIRY_ORIGIN` to that origin, provide persistent storage, and arrange inbox monitoring or delivery.
 
-## Publishing
+## Services and clients
 
-GitHub Pages publishes the root of `main`. Keep existing project slugs stable because the CV and profile link to them. To replace the CV, keep [Syed-Usman-Shah-CV.pdf](Syed-Usman-Shah-CV.pdf) at the root and update the version query on both download links.
+The homepage and Services page list six offerings. Shopify and WordPress link to preselected project briefs until project examples are available. The clients section describes collaboration in the developer’s own words. It contains no attributed testimonials.
 
-The [fonts](assets/fonts) include DM Sans and Space Grotesk. The [icons](assets/icons) include work from Devicon and Lobe Icons. Their license notices are bundled with the assets. The project covers are original illustrations.
+## Editing
+
+- Edit [_src/projects.json](_src/projects.json) for project copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds case studies, video descriptions and the optional list of approved quotations. Each quote needs a `text` and a `credit` field.
+- To use a portrait in the introduction and About page, add `assets/usman.jpg` and rebuild. Both sections use the Copper monogram by default.
+- Edit [_src/build.cjs](_src/build.cjs) for shared layouts. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
+- [style.css](style.css) defines both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, the scrolling showcase, pointer effects and the project brief form.
+- [monogram.js](assets/monogram.js) builds the 3D ribbon and its reflective material in WebGL. It stops drawing offscreen. The homepage uses [the still image](assets/monogram.webp) if WebGL is unavailable or visitors prefer reduced motion.
+- The light and dark themes use matching sunrise and twilight landscapes. Project artwork responds to pointer movement and scroll position. The five controls beneath the desktop preview jump to specific projects.
+- Keep existing project slugs stable. The homepage forwards previous fragment links to the new project pages. The PDF at the site root remains available to external profiles through their existing direct links.
+
+## Tests
+
+Run `npm ci`, `npx playwright install chromium` and `npm test` in [tests](tests). Set `PORTFOLIO_URL` to a preview server URL to test it over HTTP. The default uses local HTML files.
+
+## Credits
+
+DM Sans and Space Grotesk are included in [fonts](assets/fonts). Devicon and Lobe Icons license notices are included in [icons](assets/icons). Shopify and WordPress symbols are from [Simple Icons](https://github.com/simple-icons/simple-icons) and remain trademarks of their respective owners.
