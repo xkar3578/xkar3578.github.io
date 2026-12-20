@@ -93,9 +93,9 @@ followLink();addEventListener('hashchange',followLink)`:''}</script>
 <link rel="preload" href="${prefix}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${prefix}style.css?v=home2">
 <link rel="stylesheet" href="${prefix}assets/sections.css?v=home3">
-<link rel="stylesheet" href="${prefix}assets/cursor.css">
+<link rel="stylesheet" href="${prefix}assets/cursor.css?v=fireflies">
 <script defer src="${prefix}portfolio.js?v=home2"></script>
-<script defer src="${prefix}assets/cursor.js"></script>
+<script defer src="${prefix}assets/cursor.js?v=fireflies"></script>
 ${file==='index'?'<script defer src="assets/monogram.js"></script>':''}
 </head>
 <body class="${active==='index'?'home':'page-'+active}">

@@ -33,7 +33,11 @@ const work = [
   ['hyperspin','Desktop game launcher'],['shine-in','Fashion storefront'],['fluuz','Payments dashboard'],
   ['spark-commerce','E-commerce academy'],['hyperhq','Game library manager'],['same-day-trainers','Footwear store']
 ]
-const outcomes = ['hypertheme','brightshelf-books','mercado-express','hyperlist']
+// Reserve each screenshot's aspect ratio so lazy loading can't move the controls under the mouse.
+const outcomes = [
+  ['hypertheme',1680,988],['brightshelf-books',1584,990],
+  ['mercado-express',1633,837],['hyperlist',1725,1070]
+]
 const wordmarks = {
   'shine-in':'Shine In', 'brightshelf-books':'BrightShelf <small>Books</small>', 'spark-commerce':'Spark <small>Commerce</small>',
   'same-day-trainers':'Same Day <small>Trainers</small>', 'next-day-needles':'Next Day <small>Needles</small>',
@@ -121,10 +125,10 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
     <div class="wrap">
       ${heading('Client projects','What changed for users')}
       <div class="outcomes" role="region" aria-roledescription="carousel" aria-label="Project outcomes">
-        <div aria-live="polite" aria-atomic="true">${outcomes.map((slug,i)=>{
+        <div aria-live="polite" aria-atomic="true">${outcomes.map(([slug,width,height],i)=>{
           const p=find(slug)
           return `<article class="outcome" role="group" aria-label="${i+1} of ${outcomes.length}">
-            <a class="outcome-image" data-slug="${slug}" href="work/${slug}.html"><img src="${pic(p)}" alt="${p.screen[0]}" loading="lazy"></a>
+            <a class="outcome-image" data-slug="${slug}" href="work/${slug}.html"><img src="${pic(p)}" alt="${p.screen[0]}" loading="lazy" style="width:100%;aspect-ratio:auto ${width}/${height}"></a>
             <div><p>${p.title}</p><h3>${cases[slug].title}</h3><p>${cases[slug].result}</p>
               ${textLink('work/'+slug+'.html','Read case study')}</div>
           </article>`

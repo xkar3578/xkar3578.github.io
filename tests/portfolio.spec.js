@@ -136,7 +136,29 @@ for(const p of projects){
    }
  })
 }
-test('Copper pointer follows the mouse and leaves system controls usable',async({page})=>{
+test('Fireflies trail the mouse, burst on click and fade completely at rest',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await page.setViewportSize({width:1024,height:750})
+ await page.goto(url('index.html'))
+ const layer=page.locator('.copper-cursor canvas.fireflies')
+ const lit=(x,y,w,h)=>layer.evaluate((canvas,box)=>{
+   const pixels=canvas.getContext('2d').getImageData(...box).data
+   return pixels.some((v,i)=>i%4===3 && v>10)
+ },[x,y,w,h])
+ await page.mouse.move(100,130)
+ await expect(layer).toBeVisible()
+ await page.mouse.move(270,130,{steps:6})
+ await expect.poll(()=>lit(108,93,135,75)).toBe(true)
+ await expect.poll(()=>lit(0,0,1024,750)).toBe(false)
+ await page.mouse.down()
+ await expect.poll(()=>lit(214,74,112,112)).toBe(true)
+ await page.mouse.up()
+ await expect.poll(()=>lit(0,0,1024,750)).toBe(false)
+ await page.setViewportSize({width:960,height:650})
+ await expect(layer).toHaveJSProperty('width',960)
+ await expect(layer).toHaveJSProperty('height',650)
+})
+test('Fireflies pointer follows the mouse and leaves system controls usable',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'})
  await page.goto(url('index.html'))
  const cursor=page.locator('.copper-cursor')
