@@ -17,7 +17,18 @@ function toggle(open) {
   menu.setAttribute('aria-expanded', String(open))
   $('#nav').classList.toggle('shown',open)
 }
-menu.onclick = () => toggle(menu.getAttribute('aria-expanded') === 'false')
+menu.onclick = event => {
+  const open=menu.getAttribute('aria-expanded')==='false'
+  toggle(open)
+  if(open && event.detail===0)$('#nav a').focus()
+}
+$('#nav').addEventListener('click',event=>{
+  if(event.target.closest('a'))toggle(false)
+})
+$('#nav').addEventListener('focusout',event=>{
+  if(event.relatedTarget && !$('#nav').contains(event.relatedTarget) && event.relatedTarget!==menu)toggle(false)
+})
+matchMedia('(max-width:960px)').addEventListener('change',()=>toggle(false))
 document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && $('#nav').classList.contains('shown')) {
     toggle(false)
@@ -69,6 +80,43 @@ siteButtons.forEach((button,i)=>{
     siteButtons[(i+(e.key==='ArrowUp'?-1:1)+siteButtons.length)%siteButtons.length].focus()
   }
 })
+
+const outcomes=$('.outcomes')
+if(outcomes){
+  const slides=[...outcomes.querySelectorAll('.outcome')]
+  const controls=outcomes.querySelector('.slide-controls')
+  const [prev,next]=controls.querySelectorAll('button')
+  let current=0
+  function selectSlide(index){
+    current=(index+slides.length)%slides.length
+    slides.forEach((slide,i)=>slide.hidden=i!==current)
+    controls.querySelector('span').textContent=String(current+1).padStart(2,'0')
+    controls.style.setProperty('--fraction',(current+1)/slides.length)
+  }
+  prev.onclick=()=>selectSlide(current-1)
+  next.onclick=()=>selectSlide(current+1)
+  outcomes.addEventListener('keydown',event=>{
+    if(!['ArrowRight','ArrowLeft'].includes(event.key))return
+    event.preventDefault()
+    const direction=event.key==='ArrowLeft'?-1:1
+    if(!controls.contains(event.target))(direction<0?prev:next).focus({preventScroll:true})
+    selectSlide(current+direction)
+  })
+  let touch
+  outcomes.addEventListener('touchstart',e=>{
+    touch=e.touches.length===1?e.touches[0]:null
+  },{passive:true})
+  outcomes.addEventListener('touchend',e=>{
+    if(!touch)return
+    const dx=e.changedTouches[0].clientX-touch.clientX
+    const dy=e.changedTouches[0].clientY-touch.clientY
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.8)selectSlide(current+(dx<0?1:-1))
+    touch=null
+  },{passive:true})
+  selectSlide(0)
+  controls.hidden=slides.length<2
+  if(!controls.hidden)outcomes.classList.add('interactive')
+}
 
 const expand=$('.enlarge')
 if(expand){
@@ -330,7 +378,7 @@ indicators.forEach((button,i)=>{
 })
 
 // The artwork moves separately from the text so the reading position stays steady.
-for (const surface of document.querySelectorAll('.frames,.cards .capture,.still')){
+for (const surface of document.querySelectorAll('.frames,.cards .capture,.still,.emblem')){
   function neutral(){
     surface.style.removeProperty('--rx')
     surface.style.removeProperty('--ry')
@@ -371,10 +419,11 @@ function syncScroll(){
     still.style.setProperty('--skew',(offset*15).toFixed(2)+'deg')
     still.style.setProperty('--travel',(offset*32).toFixed(2)+'px')
   }
-  if(!hero)return
-  const bounds=hero.getBoundingClientRect()
-  hero.classList.toggle('past',bounds.bottom<0)
-  if(bounds.bottom>0)hero.style.setProperty('--drift',clamp(-bounds.top/bounds.height).toFixed(4))
+  if(hero){
+    const bounds=hero.getBoundingClientRect()
+    hero.classList.toggle('past',bounds.bottom<0)
+    if(bounds.bottom>0)hero.style.setProperty('--drift',clamp(-bounds.top/bounds.height).toFixed(4))
+  }
   if(!desktop.matches||!chapters.length)return
   const rects=chapters.map(c=>c.getBoundingClientRect())
   const center=innerHeight*.52+24
@@ -420,9 +469,10 @@ function initializeMotion(){
       observer.unobserve(entry.target)
     }
   },{rootMargin:'0px 0px -3% 0px'})
-  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.site-stage,.service,.timeline>div,.skills>div,.client-intro,.client-list,.offer-intro,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.intro-me .lead,.portrait')
+  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.site-stage,.service,.timeline>div,.skills>div,.client-intro,.client-list,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.portrait,.profile-grid>*,.brief-banner,.pick,.emblem,.brand-wall,.reach,.milestones section')
   elements.forEach(el=>{
     const offset=el.closest('.stack')?[...el.parentElement.children].indexOf(el)*.055:
+      el.matches('.pick')&&innerWidth>900?[...el.parentElement.children].indexOf(el)%3*.07:
       el.matches('.client-list li,.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:
       el.closest('article:nth-child(even)')&&el.matches('.cover')&&innerWidth>740 ? .09 : 0
     el.style.setProperty('--lag',offset+'s')

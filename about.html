@@ -14,16 +14,19 @@
 <link rel="icon" href="assets/mark.svg">
 <script>try{if(localStorage.getItem('usman-mode')==='light')document.documentElement.dataset.mode='light'}catch{}</script>
 <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="style.css?v=home2">
+<link rel="stylesheet" href="assets/sections.css?v=home3">
+<link rel="stylesheet" href="assets/cursor.css">
+<script defer src="portfolio.js?v=home2"></script>
+<script defer src="assets/cursor.js"></script>
 
 </head>
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a><header>
  <div class="wrap bar"><a class="brand" href="index.html" aria-label="Syed Usman Shah, home"><img src="assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a>
- <nav id="nav" aria-label="Main"><a  href="index.html">Home</a><a  href="projects.html">Projects</a><a  href="services.html">Services</a><a aria-current="page" href="about.html">About</a><a  href="faq.html">FAQ</a></nav>
+ <nav id="nav" aria-label="Main"><a  href="index.html">Home</a><a aria-current="page" href="about.html">About</a><a  href="services.html">Services</a><a  href="projects.html">Projects</a><a  href="process.html">Process</a><a  href="clients.html">Clients</a><a  href="faq.html">FAQ</a><a  href="contact.html">Contact</a></nav>
  <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
- <a class="btn small" href="contact.html" >Let’s talk <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ <a class="btn small" href="contact.html">Let’s talk <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="i i-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
 <section class="intro"><div class="landscape" aria-hidden="true">
@@ -40,10 +43,11 @@
  <div><small>2022 — Present</small><h3>Senior Full-Stack Developer</h3><p>Web, mobile and desktop software for clients in the U.S.</p></div>
  <div><small>March 2021 — January 2025</small><h3>BS in Computer Science</h3><p>Riphah International University, Faisalabad</p></div>
 </div>
-</div><section class="wrap block process" id="process">
- <h2>How I work<span>.</span></h2>
- <ol><li><span aria-hidden="true">01</span><h3>Define the first milestone</h3><p>We walk through one task your users need to complete and agree on what a successful result looks like.</p></li><li><span aria-hidden="true">02</span><h3>Build a working version</h3><p>I connect the interface to the data and share a demo early, while the details are still easy to change.</p></li><li><span aria-hidden="true">03</span><h3>Test the difficult cases</h3><p>I check what happens with missing data, limited permissions and interrupted connections, then fix issues before release.</p></li><li><span aria-hidden="true">04</span><h3>Ship and hand over</h3><p>We review the finished feature together. I document how to run it, what changed and how to check it after release.</p></li></ol>
-</section>
+</div><section class="wrap block process flow" id="process">
+    <div class="section-title"><p class="over">How I work</p><h2>From first call to launch<span>.</span></h2></div>
+    <ol><li><span>01</span><svg class="i i-search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6"/></svg><h3>Discover</h3><p>We pick a task your users need to finish and agree on what success looks like.</p></li><li><span>02</span><svg class="i i-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><h3>Build</h3><p>I connect the interface to real data and share a working version for feedback.</p></li><li><span>03</span><svg class="i i-test" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM8 12l3 3 5-6"/></svg><h3>Test</h3><p>I check the details that can break a release, from a failed upload to two people saving at once.</p></li><li><span>04</span><svg class="i i-launch" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5c0 4-5 8-10 9l-4-4c1-5 5-10 9-10ZM7 10l-3 1-2 4 4-1m8 3-1 3-4 2 1-4m-5 0-2 3m13-12a1 1 0 1 0-2 0 1 1 0 1 0 2 0Z"/></svg><h3>Launch</h3><p>We review the release together. I document what changed and how to run it.</p></li></ol>
+    <a class="textlink" href="process.html">See the full process <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  </section>
 <div class="wrap block" id="toolkit"><p class="over">Tools & technologies</p><h2>My toolkit<span>.</span></h2>
 <div class="skills"><div><h3>Web & mobile</h3><p>Angular, React, Next.js, TypeScript, React Native, Expo</p></div><div><h3>Commerce & content</h3><p>Shopify, Liquid, WordPress, custom themes and reusable blocks</p></div><div><h3>Backend & data</h3><p>C#, ASP.NET Core, EF Core, SQL Server, PostgreSQL, Redis</p></div><div><h3>Desktop & testing</h3><p>Electron, PixiJS, Playwright, Git, GitHub</p></div><div><h3>Development workflow</h3><p>Git branches, code review and browser testing with Playwright</p></div><div><h3>AI coding tools</h3><p>OpenAI Codex and Claude Code for exploring code, drafting tests and reviewing changes.</p></div></div></div><div class="stack"><div class="wrap"><span><img src="assets/icons/angular.svg" height="31" width="31" alt="">Angular</span><span><img src="assets/icons/react.svg" height="31" width="31" alt="">React</span><span><img src="assets/icons/typescript.svg" height="31" width="31" alt="">TypeScript</span><span><img src="assets/icons/dotnet.svg" height="31" width="31" alt="">ASP.NET Core</span><span><img src="assets/icons/postgresql.svg" height="31" width="31" alt="">PostgreSQL</span><span><img src="assets/icons/shopify.svg" height="31" width="31" alt="">Shopify</span><span><img src="assets/icons/wordpress.svg" height="31" width="31" alt="">WordPress</span><span><img src="assets/icons/codex-color.svg" height="31" width="31" alt="">Codex</span><span><img src="assets/icons/claude-color.svg" height="31" width="31" alt="">Claude Code</span></div></div></main>
 <footer>
@@ -53,9 +57,15 @@
    <div class="starlight"><i></i><i></i><i></i></div>
   </div>
  <div class="end wrap"><div><p class="over">Get in touch</p><h2>Let’s work together<span>.</span></h2></div><a class="btn " href="contact.html">Start a conversation<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
- <div class="wrap foot"><a class="brand" href="index.html" aria-label="Syed Usman Shah, home"><img src="assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a><span>© 2026 Syed Usman Shah</span><div class="social">
+ <div class="wrap directory">
+  <div><a class="brand" href="index.html" aria-label="Syed Usman Shah, home"><img src="assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a><p>Full-stack development for online stores, business tools and apps.</p><div class="social">
   <a href="https://github.com/xkar3578" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="assets/icons/github.svg" alt="" width="22" height="22"></a>
   <a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm2 7v10h3V9zm1.5-4.8a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 0 0 0-3.56ZM10 9v10h3v-5.1c0-2.9 3.5-3.1 3.5 0V19h3v-6.3c0-4.5-4.9-4.9-6.5-2.4V9Z" fill-rule="evenodd"/></svg></a>
-  <a href="mailto:scar3578@gmail.com" aria-label="Email Usman" title="Email"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg></a></div><a class="toTop" aria-label="Back to top" href="#top"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a></div></footer>
+  <a href="mailto:scar3578@gmail.com" aria-label="Email Usman" title="Email"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg></a></div></div>
+  <div><h3>Quick links</h3><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="process.html">Process</a><a href="clients.html">Clients</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+  <div><h3><a href="services.html">Services</a></h3><a href="services.html#service-0">Web applications</a><a href="services.html#service-4">Shopify stores</a><a href="services.html#service-5">WordPress websites</a><a href="services.html#service-1">Mobile apps</a><a href="services.html#service-2">Backend & APIs</a><a href="services.html#service-3">Desktop software</a></div>
+  <div><h3>Get in touch</h3><p><svg class="i i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Faisalabad, Pakistan</p><a href="https://wa.me/923167403642" target="_blank" rel="noopener noreferrer" class="whatsapp" aria-label="Chat on WhatsApp at +92 316 7403642"><svg class="i i-whatsapp" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z"/></svg>+92 316 7403642</a><a href="mailto:scar3578@gmail.com"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>scar3578@gmail.com</a><a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" ><svg class="i i-chat" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Zm3 6h10M7 13h6"/></svg>LinkedIn</a></div>
+ </div>
+ <div class="wrap foot"><span>© 2026 Syed Usman Shah</span><a class="toTop" aria-label="Back to top" href="#top"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a></div></footer>
 </body>
 </html>

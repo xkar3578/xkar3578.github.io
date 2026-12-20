@@ -1,0 +1,93 @@
+/* Keep the system pointer until mouse tracking and both layers are ready. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  body.copper-active:not(:has(dialog[open])){
+    cursor:none;
+  }
+  body.copper-active:not(:has(dialog[open])) :is(a,button:enabled,summary){
+    cursor:none;
+  }
+  body.copper-active:not(:has(dialog[open])) .copper-cursor{
+    display:block;
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    contain:strict;
+    pointer-events:none;
+    user-select:none;
+    z-index:100;
+    color:var(--brand);
+  }
+}
+.copper-cursor .tip,.copper-cursor .orbit{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  will-change:transform;
+}
+.copper-cursor .orbit{
+  transition:transform .14s cubic-bezier(.16,.78,.32,1);
+}
+.copper-cursor svg{
+  max-width:none;
+  overflow:visible;
+}
+.copper-cursor .nib{
+  position:absolute;
+  left:-2px;
+  top:-2px;
+  filter:drop-shadow(0 2px 2px #0a11165c);
+  transform-origin:2px 2px;
+  transition:transform .18s var(--ease),opacity .1s;
+}
+.copper-cursor .orbit svg{
+  position:absolute;
+  left:-24px;
+  top:-24px;
+  width:48px;
+  height:48px;
+  transform:translate(9px,10px) rotate(12deg) scale(.89);
+  filter:drop-shadow(0 1px 1px #190e07ad);
+  transition:transform .42s var(--ease),color .2s;
+}
+.copper-cursor .glint{fill:var(--accent)}
+.copper-cursor[data-mode=link] .orbit svg{
+  transform:translate(8px,9px) rotate(124deg) scale(1.13);
+  color:var(--accent);
+}
+.copper-cursor[data-mode=link] .nib{transform:rotate(-8deg) scale(.88)}
+.copper-cursor .lens{
+  position:absolute;
+  top:-22px;
+  left:-22px;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:1px solid #fff0d4;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffdbac,#ff9a60 60%,#ef763b);
+  color:#241406;
+  box-shadow:0 0 0 1px #351c0f80,0 3px 15px #110a0640;
+  transform:scale(.35) rotate(-30deg);
+  opacity:0;
+  transition:transform .24s var(--ease),opacity .12s;
+}
+.copper-cursor .lens svg{width:22px;height:22px}
+.copper-cursor[data-mode=zoom] .open-project,
+.copper-cursor:not([data-mode=zoom]) .zoom-photo{display:none}
+.copper-cursor:is([data-mode=project],[data-mode=zoom]) .nib{
+  transform:scale(.2);
+  opacity:0;
+}
+.copper-cursor:is([data-mode=project],[data-mode=zoom]) .orbit svg{
+  transform:rotate(200deg) scale(1.48);
+}
+.copper-cursor:is([data-mode=project],[data-mode=zoom]) .lens{
+  opacity:1;
+  transform:scale(1);
+}
+.copper-cursor.pressed .orbit svg{transform:scale(.64)}
+.copper-cursor.pressed .tip :is(.nib,.lens){transform:scale(.8);transition-duration:.08s}
+@media print{.copper-cursor{display:none!important}}

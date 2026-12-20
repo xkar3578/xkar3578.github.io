@@ -1,16 +1,28 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const {projects, websites, services, faqs} = require('./content.cjs')
-const {cases, demos, testimonials} = require('./work.cjs')
+const {cases, demos} = require('./work.cjs')
 const root = path.dirname(__dirname)
 const github = 'https://github.com/xkar3578'
 const linkedin = 'https://www.linkedin.com/in/syed-usman-shah-4826a3286/'
 const email = 'scar3578@gmail.com'
+const whatsappNumber = '+92 316 7403642'
 const base = 'https://xkar3578.github.io/'
 const inbox = process.env.INQUIRY_ENDPOINT || 'https://formsubmit.co/ajax/'+email
 if(process.env.INQUIRY_ENDPOINT&&!/^https:\/\/[a-z0-9.-]+(:\d+)?\/api\/inquiries$/i.test(inbox))throw Error('Invalid INQUIRY_ENDPOINT')
-const sections = {index:'Home',projects:'Projects',services:'Services',about:'About',faq:'FAQ',contact:'Contact'}
+const sections = {index:'Home',about:'About',services:'Services',projects:'Projects',process:'Process',clients:'Clients',faq:'FAQ',contact:'Contact'}
 const paths = {
+  whatsapp:'M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6',
+  code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
+  check:'m5 12 4 4 10-10',
+  test:'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM8 12l3 3 5-6',
+  launch:'M15 4h5v5c0 4-5 8-10 9l-4-4c1-5 5-10 9-10ZM7 10l-3 1-2 4 4-1m8 3-1 3-4 2 1-4m-5 0-2 3m13-12a1 1 0 1 0-2 0 1 1 0 1 0 2 0Z',
+  layers:'m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+  chat:'M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Zm3 6h10M7 13h6',
+  book:'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15',
+  bolt:'m14 2-11 12h8l-1 8L21 9h-8z',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
   play:'M6 4l13 8-13 8z',
   up:'M5 19 19 5M5 5h14v14', right:'M3 12h18m-7-7 7 7-7 7',left:'M21 12H3m7 7-7-7 7-7',
   mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7',
@@ -29,6 +41,11 @@ const paths = {
 let prefix
 const icon = name => `<svg class="i i-${name}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
 const external = (href,txt,attr='') => `<a href="${href}" target="_blank" rel="noopener noreferrer" ${attr}>${txt}</a>`
+const whatsappLink = (compact=false) => external(
+  'https://wa.me/'+whatsappNumber.replace(/\D/g,''),
+  icon('whatsapp')+(compact ? whatsappNumber : `<span><small>Chat on WhatsApp</small>${whatsappNumber}</span>${icon('up')}`),
+  `class="whatsapp" aria-label="Chat on WhatsApp at ${whatsappNumber}"`
+)
 const brand = () => `<a class="brand" href="${prefix}index.html" aria-label="Syed Usman Shah, home"><img src="${prefix}assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a>`
 const social = () => `<div class="social">
   ${external(github,`<img src="${prefix}assets/icons/github.svg" alt="" width="22" height="22">`,'aria-label="GitHub" title="GitHub"')}
@@ -37,15 +54,21 @@ const social = () => `<div class="social">
 const link = (url,text,dir='up',cl='') => `<a class="btn ${cl}" href="${prefix}${url}">${text}${icon(dir)}</a>`
 const nav = active => `<a class="skip" href="#main">Skip to content</a><header>
  <div class="wrap bar">${brand()}
- <nav id="nav" aria-label="Main">${Object.entries(sections).filter(([k])=>k!=='contact').map(([k,label])=>`<a ${active===k?'aria-current="page"':''} href="${prefix}${k}.html">${label}</a>`).join('')}</nav>
+ <nav id="nav" aria-label="Main">${Object.entries(sections).map(([k,label])=>`<a ${active===k?'aria-current="page"':''} href="${prefix}${k}.html">${label}</a>`).join('')}</nav>
  <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme">${icon('sun')}${icon('moon')}</button>
- <a class="btn small" href="${prefix}contact.html" ${active==='contact'?'aria-current="page"':''}>Let’s talk ${icon('up')}</a>
+ <a class="btn small" href="${prefix}contact.html">Let’s talk ${icon('up')}</a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">${icon('menu')}${icon('x')}</button></div></div><div class="progress" aria-hidden="true"></div></header>`
 const footer = active => `<footer>
  ${panorama()}
- ${active==='contact'?'':`<div class="end wrap"><div><p class="over">Get in touch</p><h2>Let’s work together<span>.</span></h2></div>${link('contact.html','Start a conversation')}</div>`}
- <div class="wrap foot">${brand()}<span>© 2026 Syed Usman Shah</span>${social()}<a class="toTop" aria-label="Back to top" href="#top">${icon('top')}</a></div></footer>`
-const redirects = {...Object.fromEntries(projects.map(p=>[p.slug,'work/'+p.slug+'.html'])),projects:'projects.html',toolkit:'about.html#toolkit',about:'about.html',contact:'contact.html',services:'services.html',faq:'faq.html'}
+ ${active==='contact'||active==='index'?'':`<div class="end wrap"><div><p class="over">Get in touch</p><h2>Let’s work together<span>.</span></h2></div>${link('contact.html','Start a conversation')}</div>`}
+ <div class="wrap directory">
+  <div>${brand()}<p>Full-stack development for online stores, business tools and apps.</p>${social()}</div>
+  <div><h3>Quick links</h3>${Object.entries(sections).filter(([id])=>id!=='services').map(([id,label])=>`<a href="${prefix}${id}.html">${label}</a>`).join('')}</div>
+  <div><h3><a href="${prefix}services.html">Services</a></h3>${services.map(([name,key])=>`<a href="${prefix}services.html#service-${serviceId[key]}">${name}</a>`).join('')}</div>
+  <div><h3>Get in touch</h3><p>${icon('pin')}Faisalabad, Pakistan</p>${whatsappLink(true)}<a href="mailto:${email}">${icon('mail')}${email}</a>${external(linkedin,icon('chat')+'LinkedIn')}</div>
+ </div>
+ <div class="wrap foot"><span>© 2026 Syed Usman Shah</span><a class="toTop" aria-label="Back to top" href="#top">${icon('top')}</a></div></footer>`
+const redirects = {...Object.fromEntries(['fluuz','hyperhq','hyperspin','hypertheme','mercado-express'].map(id=>['featured-'+id,'clients.html#featured-'+id])),...Object.fromEntries(projects.map(p=>[p.slug,'work/'+p.slug+'.html'])),projects:'projects.html',toolkit:'about.html#toolkit',about:'about.html',contact:'contact.html',services:'services.html',faq:'faq.html'}
 function write(file,title,desc,body,active=file){
   prefix=file.includes('/')?'../':''
   const pageTitle = (file==='index'?'Syed Usman Shah · Senior Full-Stack Developer':title+' · Syed Usman Shah')
@@ -68,8 +91,11 @@ const routes=${JSON.stringify(redirects)}
 function followLink(){const key=location.hash.slice(1);if(Object.hasOwn(routes,key))location.replace(routes[key])}
 followLink();addEventListener('hashchange',followLink)`:''}</script>
 <link rel="preload" href="${prefix}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}style.css">
-<script defer src="${prefix}portfolio.js${file==='contact'?'?v=contact2':''}"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=home2">
+<link rel="stylesheet" href="${prefix}assets/sections.css?v=home3">
+<link rel="stylesheet" href="${prefix}assets/cursor.css">
+<script defer src="${prefix}portfolio.js?v=home2"></script>
+<script defer src="${prefix}assets/cursor.js"></script>
 ${file==='index'?'<script defer src="assets/monogram.js"></script>':''}
 </head>
 <body class="${active==='index'?'home':'page-'+active}">
@@ -123,19 +149,13 @@ const artwork = `<div class="art" aria-hidden="true">
   <div class="slabs"><div class="float"><canvas class="sculpture" width="640" height="640"></canvas><img src="assets/monogram.webp" fetchpriority="high" alt="" width="850" height="850"></div></div>
 </div>`
 const serviceId = {browser:0,mobile:1,server:2,desktop:3,shop:4,wordpress:5}
-const serviceList = full => `<div class="services">${services.map(([name,symbol,text,tools,examples])=>{
+const serviceList = () => `<div class="services">${services.map(([name,symbol,text,tools,examples])=>{
   const id = 'service-'+serviceId[symbol]
   const links = examples.map(slug=>`<a href="work/${slug}.html">${projects.find(p=>p.slug===slug).title}${icon('up')}</a>`).join('')
-  const inquiry = `<a href="contact.html?service=${symbol}">Discuss a ${symbol==='shop'?'Shopify':'WordPress'} project${icon('up')}</a>`
-  const content = `<p>${text}</p><div class="examples">${links}</div>${['shop','wordpress'].includes(symbol)?`<div class="examples brief">${inquiry}</div>`:''}`
-  const label = `<span class="svc-icon">${icon(symbol)}</span><span class="svc-name"><strong>${name}</strong><small>${tools}</small></span>`
-  return full ? `<article class="service" data-offer="${symbol}" id="${id}"><div class="svc-icon">${icon(symbol)}</div><div class="svc-name"><h3>${name}</h3><small>${tools}</small></div><div>${content}</div></article>` :
-    `<details class="service" data-offer="${symbol}" name="offer"><summary>${label}<span class="toggle">${icon('plus')}</span></summary><div class="offer-info">${content}</div></details>`
+  const inquiry = `<a href="contact.html?service=${symbol}">Discuss ${symbol==='shop'?'a Shopify project':symbol==='wordpress'?'a WordPress project':'this service'}${icon('up')}</a>`
+  return `<article class="service" data-offer="${symbol}" id="${id}"><div class="svc-icon">${icon(symbol)}</div><div class="svc-name"><h3>${name}</h3><small>${tools}</small></div><div><p>${text}</p><div class="examples">${links}</div><div class="examples brief">${inquiry}</div></div></article>${symbol==='browser'?home.webDetails():''}`
 }).join('')}</div>`
-const clients = () => testimonials.length ? `<section class="wrap block quotes" id="clients">
- <h2>Words from founders<span>.</span></h2>
- ${testimonials.map(({text,credit})=>`<figure><blockquote>“${text}”</blockquote><figcaption>${credit}</figcaption></figure>`).join('')}
-</section>` : `<section class="clients wrap block" id="clients">
+const clients = () => `<section class="clients wrap block" id="clients">
  <div class="client-intro"><h2>Working with founders<span>.</span></h2>
  <p class="lead">I work directly with founders in the U.S. We use written updates and working demos to make decisions across time zones.</p>
  <a class="textlink" href="contact.html">Discuss a project ${icon('right')}</a></div>
@@ -149,20 +169,7 @@ const timeline = () => `<div class="timeline">
 const portrait = () => fs.existsSync(path.join(root,'assets/usman.jpg'))
  ? '<img class="portrait" src="assets/usman.jpg" alt="Syed Usman Shah" loading="lazy">'
  : '<img class="signature" src="assets/mark.svg" width="56" height="52" alt="">'
-const about = () => `<section class="wrap block intro-me">
- <div>${portrait()}<h2>Hi, I’m Usman<span>.</span></h2>
- <p class="lead">I’m based in Faisalabad, Pakistan. My favorite engineering questions start with “what if?” What if two people save the same draft, or a designer loses their connection halfway through an upload?</p>
- <a class="textlink" href="about.html">More about me ${icon('right')}</a></div>
- ${timeline()}</section>`
-const approach = () => `<section class="wrap block process" id="process">
- <h2>How I work<span>.</span></h2>
- <ol>${[
- ['Define the first milestone','We walk through one task your users need to complete and agree on what a successful result looks like.'],
- ['Build a working version','I connect the interface to the data and share a demo early, while the details are still easy to change.'],
- ['Test the difficult cases','I check what happens with missing data, limited permissions and interrupted connections, then fix issues before release.'],
- ['Ship and hand over','We review the finished feature together. I document how to run it, what changed and how to check it after release.']
- ].map(([title,copy],i)=>`<li><span aria-hidden="true">0${i+1}</span><h3>${title}</h3><p>${copy}</p></li>`).join('')}</ol>
-</section>`
+const home = require('./home.cjs')({icon,link,external,email,linkedin,whatsappLink,portrait,pic,stack,serviceId})
 const questions = (list,open=false)=>list.map(([q,a],i)=>`<details name="faq" ${open&&!i?'open':''}><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')
 const quickFaqs=()=>`<section class="wrap block home-faq"><div><h2>Before we start<span>.</span></h2>
  <a class="textlink" href="faq.html">All questions ${icon('right')}</a></div>
@@ -212,26 +219,38 @@ write('index','','Syed Usman Shah, senior full-stack developer in Faisalabad. Ex
  <div class="buttons">${link('#work','View projects','right')}${link('#offer','What I offer','right','outline')}</div>
  <div class="meta">${social()}<span class="place">${icon('pin')}Faisalabad, Pakistan</span></div></div>
  ${artwork}</div>
- <a href="#work" class="descend" aria-label="Scroll to selected work">${icon('top')}</a>
+ <a href="#introduction" class="descend" aria-label="Scroll to about me">${icon('top')}</a>
 </section>
-${stack()}
-<section class="wrap block featured" id="work"><div class="row"><div><h2>Selected work<span>.</span></h2></div>
-<a class="textlink" href="projects.html">All ${projects.length} projects ${icon('right')}</a></div>
-${showcase()}</section>
+${home.about()}
+${home.approach()}
+${home.selected()}
+${home.offers()}
+${home.stories()}
+${home.brands()}
+${quickFaqs()}
+${home.getInTouch()}`)
+
+write('process','Process','How I plan, build, test and deliver websites and software, and what you receive at each step.',()=>`
+${intro('Process','How we’ll work together','You’ll see a working version early and know what to expect at each stage. Here’s how I take a project from an idea to a release.')}
+${home.processDetails()}
+<div class="wrap more"><a class="textlink" href="faq.html">Read the FAQ ${icon('right')}</a></div>`)
+
+write('clients','Clients','Explore my work with founders, including storefronts, web apps and desktop software.',()=>`
+${intro('Clients','Client work','I work with founders and product teams on everything from a first storefront to a new feature in an established app.')}
+${clients()}
 ${webShowcase()}
-<section class="wrap block split" id="offer"><div class="offer-intro"><h2>What I offer<span>.</span></h2>
-<p class="lead">A new storefront, a custom app, or a feature your team needs help shipping.</p>
-${link('services.html','All services','right','outline')}</div>${serviceList(false)}</section>
-${about()}${approach()}${clients()}${quickFaqs()}`)
+<section class="wrap block featured" id="work"><div class="row"><h2>Inside the apps<span>.</span></h2>
+<a class="textlink" href="projects.html">All ${projects.length} projects ${icon('right')}</a></div>
+${showcase()}</section>`)
 
 write('projects','Projects','Explore Shopify stores, WordPress websites, React projects and web, mobile and desktop applications by Syed Usman Shah.',()=>`
 ${intro('Portfolio','My projects','Explore the seven websites I built independently, from fashion storefronts to an e-commerce academy, alongside my work on web, mobile and desktop apps.')}
-<div class="wrap archive" id="websites"><div class="filters" role="group" aria-label="Filter projects">${['All','Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs'].map((t,i)=>`<button type="button" aria-pressed="${!i}" data-filter="${t}">${t}</button>`).join('')}<span role="status">${projects.length} projects</span></div>
+<div class="wrap archive" id="websites"><div class="filters" role="group" aria-label="Filter projects">${['All','Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs'].map((t,i)=>`<button type="button" aria-pressed="${!i}" data-filter="${t}"${t!=='Websites'?' id="'+t.toLowerCase()+'"':''}>${t}</button>`).join('')}<span role="status">${projects.length} projects</span></div>
 <div class="cards">${projects.map((p,i)=>card(p,i<2)).join('')}</div></div>`)
 
 write('services','Services','Custom apps, Shopify storefronts, WordPress websites and backend development by Syed Usman Shah.',()=>`
 ${intro('Services','What I offer','I can launch your store, build a business website or join your team to ship the next feature in an existing app.')}
-<section class="wrap detail-services">${serviceList(true)}</section>
+<section class="wrap detail-services">${serviceList()}</section>
 <div class="wrap more"><a class="textlink" href="faq.html">Questions about working together? ${icon('right')}</a></div>`)
 
 write('about','About','My background, engineering work since 2022 and toolkit, including Codex and Claude Code.',()=>`
@@ -242,7 +261,7 @@ ${intro('About me','Syed Usman Shah','I’m a senior full-stack developer based 
   <p>Those questions shaped my work on <a href="work/hypertheme.html">HyperTheme Designer</a> and <a href="work/hyperlist.html">HyperList</a>. I also developed <a href="projects.html#websites">seven websites independently</a>, including two Shopify stores, four WooCommerce stores and a React site for an e-commerce academy.</p>
   ${link('projects.html','See my work','right','outline')}</div>
   ${timeline()}
-</div>${approach()}
+</div>${home.approach()}
 <div class="wrap block" id="toolkit"><p class="over">Tools & technologies</p><h2>My toolkit<span>.</span></h2>
 <div class="skills">${[['Web & mobile','Angular, React, Next.js, TypeScript, React Native, Expo'],['Commerce & content','Shopify, Liquid, WordPress, custom themes and reusable blocks'],['Backend & data','C#, ASP.NET Core, EF Core, SQL Server, PostgreSQL, Redis'],['Desktop & testing','Electron, PixiJS, Playwright, Git, GitHub'],['Development workflow','Git branches, code review and browser testing with Playwright'],['AI coding tools','OpenAI Codex and Claude Code for exploring code, drafting tests and reviewing changes.']].map(([key,value])=>`<div><h3>${key}</h3><p>${value}</p></div>`).join('')}</div></div>${stack()}`)
 write('faq','Frequently asked questions','How I approach new projects, remote collaboration, estimates and AI-assisted development.',()=>`
@@ -253,7 +272,7 @@ ${intro('Contact','Let’s talk','Tell me what you’re building, where you need
 <div class="wrap contact">
  <div><p class="over">Direct email</p><a class="address" href="mailto:${email}">${email}${icon('up')}</a>
  <button id="copy" data-email="${email}">${icon('copy')}<span aria-live="polite">Copy email</span></button>
- <div class="channels">${external(linkedin,'LinkedIn '+icon('up'))}${external(github,'GitHub '+icon('up'))}</div>
+ <div class="channels">${whatsappLink()}${external(linkedin,'LinkedIn '+icon('up'))}${external(github,'GitHub '+icon('up'))}</div>
  <p class="place">${icon('pin')} Faisalabad, Pakistan · UTC+5</p></div>
  <form action="${inbox}" method="post">
  <h2>Project brief<span>.</span></h2>

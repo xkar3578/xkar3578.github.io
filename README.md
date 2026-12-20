@@ -34,7 +34,7 @@ I also built test ordering and report screens for [CheckPup](work/checkpup.html)
 
 ## Screenshots and demos
 
-The homepage features five applications and four [website previews](index.html#websites). The seven website galleries include desktop and mobile screenshots, plus four additional catalog and service views. Each case study links to the live site.
+The homepage features six [selected projects](index.html#work) and a [directory of seven brands](index.html#websites). The [Clients page](clients.html) pairs five application demos and case studies with four [interactive website previews](clients.html#websites). The seven website galleries include desktop and mobile screenshots, plus four additional catalog and service views. Each case study links to the live site.
 
 Three short recordings show local builds with sample data. Watch [HyperHQ’s Wheel Manager](assets/demos/hyperhq.mp4), [the HyperSpin game wheel](assets/demos/hyperspin.mp4) and [HyperTheme Designer’s animation preview](assets/demos/hypertheme.mp4).
 
@@ -56,17 +56,20 @@ To use a separate backend, set `INQUIRY_ENDPOINT` to an HTTPS URL ending in `/ap
 
 ## Services and clients
 
-The homepage and Services page list six offerings. Shopify and WordPress include examples and links to preselected project briefs. The clients section describes collaboration in the developer’s own words. It contains no attributed testimonials.
+The homepage highlights Angular, React, Shopify and WordPress with links into [Services](services.html). All six services include examples and links to preselected project briefs. The technology counts come from the project data. A single project can use more than one technology.
+
+The [Process page](process.html) describes what happens at each milestone. The homepage carousel pairs screenshots with documented project outcomes. The [Clients page](clients.html) describes collaboration in my own words.
 
 ## Editing
 
-- Edit [_src/websites.json](_src/websites.json) for the seven websites, their links, screenshots and CV summaries. The first four appear on the homepage.
+- Edit [_src/websites.json](_src/websites.json) for the seven websites, their links, screenshots and CV summaries. The first four appear in the interactive preview on the Clients page.
 - Edit [_src/projects.json](_src/projects.json) for application copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds application case studies, video descriptions and the optional list of approved quotations. Each quote needs a `text` and a `credit` field.
 - To use a portrait in the introduction and About page, add `assets/usman.jpg` and rebuild. Both sections use the Copper monogram by default.
-- Edit [_src/build.cjs](_src/build.cjs) for shared layouts. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
-- [style.css](style.css) defines both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, the scrolling showcase, pointer effects and the project brief form.
+- Edit [_src/build.cjs](_src/build.cjs) for shared layouts and [_src/home.cjs](_src/home.cjs) for homepage sections, project selections, platform details and the process. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
+- [style.css](style.css) and [assets/sections.css](assets/sections.css) define both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, the outcome carousel, the scrolling showcase, pointer effects and the project brief form.
 - [monogram.js](assets/monogram.js) builds the 3D ribbon and its reflective material in WebGL. It stops drawing offscreen. The homepage uses [the still image](assets/monogram.webp) if WebGL is unavailable or visitors prefer reduced motion.
-- The light and dark themes use matching sunrise and twilight landscapes. Project artwork responds to pointer movement and scroll position. The five controls beneath the desktop preview jump to specific projects.
+- [cursor.js](assets/cursor.js) and [cursor.css](assets/cursor.css) draw the copper pointer on desktop. Its arc follows the pointer, and project previews and expandable screenshots have distinct indicators. Touch, reduced motion, forced colors, editable fields and dialogs use the system cursor.
+- The light and dark themes use matching sunrise and twilight landscapes. Project artwork responds to pointer movement and scroll position. On the Clients page, the five controls beneath the desktop preview jump to specific projects.
 - Keep existing project slugs stable. The homepage forwards previous fragment links to the new project pages. The PDF at the site root remains available to external profiles through their existing direct links.
 
 ## Tests

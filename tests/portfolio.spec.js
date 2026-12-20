@@ -7,7 +7,7 @@ const root = path.resolve(__dirname,'..')
 const base = new URL(process.env.PORTFOLIO_URL || pathToFileURL(path.join(root,'index.html')))
 const url = file => new URL(file,base).href
 const local=['localhost','127.0.0.1','[::1]'].includes(base.hostname)
-const routes = ['index','projects','services','about','faq','contact',...projects.map(p=>'work/'+p.slug)]
+const routes = ['index','about','services','projects','process','clients','faq','contact',...projects.map(p=>'work/'+p.slug)]
 test.use({launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}})
 test('All pages have valid local links and no visible résumé links',()=>{
  expect(projects).toHaveLength(17)
@@ -79,7 +79,7 @@ test('Filters, theme and mobile menu',async({page})=>{
  await expect(page.locator('[data-filter="All"]')).toHaveAttribute('aria-pressed','true')
 })
 test('Website previews, filters and links stay in sync',async({page})=>{
- await page.goto(url('index.html#websites'))
+ await page.goto(url('clients.html#websites'))
  await page.evaluate(()=>document.fonts.ready)
  await expect.poll(()=>page.locator('.sites').evaluate(el=>Math.abs(el.getBoundingClientRect().top-106))).toBeLessThan(45)
  await expect(page.locator('.site-list button')).toHaveCount(4)
@@ -136,11 +136,65 @@ for(const p of projects){
    }
  })
 }
+test('Copper pointer follows the mouse and leaves system controls usable',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await page.goto(url('index.html'))
+ const cursor=page.locator('.copper-cursor')
+ await page.mouse.move(84,143)
+ await expect(cursor).toBeVisible()
+ await expect(cursor).toHaveAttribute('data-mode','default')
+ await expect(cursor).toHaveCSS('pointer-events','none')
+ await expect(page.locator('body')).toHaveCSS('cursor','none')
+ await expect(cursor.locator('.tip')).toHaveCSS('transform','matrix(1, 0, 0, 1, 84, 143)')
+ await page.locator('.theme').hover()
+ await expect(cursor).toHaveAttribute('data-mode','link')
+ await page.mouse.down()
+ await expect(cursor).toHaveClass(/pressed/)
+ await page.mouse.up()
+ await expect(cursor).not.toHaveClass(/pressed/)
+ await expect(page.locator('html')).toHaveAttribute('data-mode','light')
+ await page.locator('.pick-image').first().hover()
+ await expect(cursor).toHaveAttribute('data-mode','project')
+ await page.locator('.pick-image').first().click()
+ await expect(page).toHaveURL(url('work/hyperspin.html'))
+ await page.locator('.enlarge').hover()
+ await expect(cursor).toHaveAttribute('data-mode','zoom')
+ await page.locator('.enlarge').click()
+ await expect(cursor).toBeHidden()
+ await expect(page.locator('dialog img')).toHaveCSS('cursor','zoom-in')
+ await page.keyboard.press('Escape')
+ await page.goto(url('contact.html'))
+ await page.locator('.address').hover()
+ await expect(cursor).toBeVisible()
+ await page.locator('input[name=name]').hover()
+ await expect(cursor).toBeHidden()
+ await expect(page.locator('input[name=name]')).toHaveCSS('cursor','text')
+ await page.locator('.theme').hover()
+ await page.keyboard.press('Tab')
+ await expect(cursor).toBeHidden()
+ await page.mouse.move(80,200)
+ await expect(cursor).toBeVisible()
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await expect(cursor).toHaveCount(0)
+ await expect(page.locator('.theme')).toHaveCSS('cursor','pointer')
+ await page.emulateMedia({reducedMotion:'no-preference',forcedColors:'active'})
+ await expect(cursor).toHaveCount(0)
+})
+test('Touch devices keep native links without a mouse overlay',async({browser})=>{
+ const mobile=await browser.newPage({hasTouch:true,viewport:{width:390,height:844}})
+ try{
+   await mobile.goto(url('index.html'))
+   await mobile.locator('.menu').tap()
+   await expect(mobile.locator('#nav')).toBeVisible()
+   await expect(mobile.locator('.copper-cursor')).toHaveCount(0)
+ }finally{await mobile.close()}
+})
 test('Intro, scroll showcase and reduced motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'})
  await page.setViewportSize({width:1366,height:850})
  await page.goto(url('index.html'))
  await expect(page.locator('.float')).toHaveCSS('animation-name','assemble')
+ await page.goto(url('clients.html'))
  await expect(page.locator('.display')).toBeVisible()
  await expect(page.locator('.chapter')).toHaveCount(5)
  for(let i=0;i<5;i++){
@@ -151,10 +205,37 @@ test('Intro, scroll showcase and reduced motion',async({page})=>{
    await expect(chapter.locator('.pitch')).toHaveClass(/shown/)
  }
  await page.emulateMedia({reducedMotion:'reduce'})
- await expect(page.locator('.float')).toHaveCSS('animation-name','none')
+ await expect(page.locator('.frame').first()).toBeHidden()
  await expect(page.locator('.display')).toBeHidden()
  await expect(page.locator('.still').first()).toBeVisible()
  await expect(page.locator('.pitch').first()).toHaveCSS('opacity','1')
+})
+test('WhatsApp links show the contact number and open the same chat on mobile and desktop',async({page,context})=>{
+ const chat='https://wa.me/923167403642'
+ await context.route('https://wa.me/**',route=>route.fulfill({status:200,body:'WhatsApp link test'}))
+ await page.emulateMedia({reducedMotion:'reduce'})
+ for(const width of [320,1366]){
+   await page.setViewportSize({width,height:840})
+   for(const file of ['index.html','contact.html','work/hyperhq.html']){
+     await page.goto(url(file))
+     const links=page.locator('a.whatsapp')
+     await expect(links).toHaveCount(file.startsWith('work/')?1:2)
+     await expect(page.locator('footer .whatsapp')).toHaveCount(1)
+     for(const item of await links.all()){
+       await expect(item).toBeVisible()
+       await expect(item).toContainText('+92 316 7403642')
+       await expect(item).toHaveAttribute('href',chat)
+       expect(await item.evaluate(a=>a.scrollWidth<=a.clientWidth+1)).toBeTruthy()
+     }
+     if(file==='contact.html'){
+       const popup=page.waitForEvent('popup')
+       await page.locator('.channels .whatsapp').click()
+       const tab=await popup
+       await expect(tab).toHaveURL(chat)
+       await tab.close()
+     }
+   }
+ }
 })
 test('FAQ and contact options',async({page})=>{
  await page.goto(url('faq.html'))
@@ -243,6 +324,10 @@ test('Homepage order and demo dialogs',async({page})=>{
  const order=await page.locator('main > *').evaluateAll(items=>items.map(item=>item.id||item.className))
  expect(order.indexOf('work')).toBeLessThan(order.indexOf('offer'))
  await expect(page.locator('.process li')).toHaveCount(4)
+ await expect(page.locator('.pick')).toHaveCount(6)
+ await expect(page.locator('.brand-wall a')).toHaveCount(7)
+ await page.locator('.brand-work .textlink').click()
+ await expect(page).toHaveURL(url('clients.html'))
  await expect(page.locator('.watch')).toHaveCount(3)
  for (const link of await page.locator('.watch').all()){
    await link.click()
@@ -253,26 +338,91 @@ test('Homepage order and demo dialogs',async({page})=>{
    await expect(link).toBeFocused()
  }
 })
-test('What I offer connects Shopify and WordPress services to the right brief', async ({page})=>{
- await page.goto(url('index.html#offer'))
- await expect(page.locator('.split summary')).toHaveCount(6)
+test('Service rows open the right detail and preselect the project brief', async ({page})=>{
+ await page.goto(url('clients.html'))
  await expect(page.locator('.client-list')).toContainText('Chris Jackson')
  await expect(page.locator('.client-list')).toContainText('Yassar')
- for(const [name,key] of [['Shopify stores','shop'],['WordPress websites','wordpress']]){
-   const detail=page.locator('.split details').filter({hasText:name})
-   await detail.locator('summary').click()
-   await expect(detail.locator('p')).toBeVisible()
-   await expect(page.locator('.split details[open]')).toHaveCount(1)
-   const examples=websites.filter(p=>p.tags[0]===name.split(' ')[0])
-   await expect(detail.locator('.examples:not(.brief) a')).toHaveCount(examples.length)
-   await detail.locator('.brief a').click()
-   await expect(page.locator('select')).toHaveValue(name)
-   await page.goto(url('services.html'))
-   const item=page.locator('.service').filter({hasText:name})
-   await expect(item.locator('.brief a')).toHaveAttribute('href','contact.html?service='+key)
-   for(const p of examples)await expect(item.locator('a[href="work/'+p.slug+'.html"]')).toHaveCount(1)
+ for(const [platform,section,name,key] of [['angular','angular','Web applications','browser'],['react','react','Web applications','browser'],['shopify','service-4','Shopify stores','shop'],['wordpress','service-5','WordPress websites','wordpress']]){
    await page.goto(url('index.html#offer'))
+   await expect(page.locator('.platform')).toHaveCount(4)
+   await page.locator('.platform.'+platform+' .btn').click()
+   await expect(page).toHaveURL(url('services.html#'+section))
+   const item=page.locator('#'+section)
+   await expect(item).toBeInViewport()
+   const examples=websites.filter(p=>p.tags[0].toLowerCase()===platform)
+   if(key!=='browser')for(const p of examples)await expect(item.locator('a[href="work/'+p.slug+'.html"]')).toHaveCount(1)
+   await item.locator('a[href="contact.html?service='+key+'"]').click()
+   await expect(page.locator('select')).toHaveValue(name)
  }
+})
+for(const width of [390,1024,1440])test('The header navigates between standalone pages at '+width,async({page})=>{
+ await page.setViewportSize({width,height:740})
+ await page.goto(url('index.html'))
+ for(const id of routes.slice(0,8)){
+   if(width<=960)await page.locator('.menu').click()
+   await page.locator('#nav a[href="'+id+'.html"]').click()
+   await expect(page).toHaveURL(url(id+'.html'))
+   await expect(page.locator('#nav [aria-current=page]')).toHaveAttribute('href',id+'.html')
+   if(width<=960)await expect(page.locator('#nav')).toBeHidden()
+ }
+ await page.goto(url('work/hyperhq.html'))
+ if(width<=960)await page.locator('.menu').click()
+ await page.locator('#nav a[href="../index.html"]').click()
+ await expect(page).toHaveURL(url('index.html'))
+})
+test('Header links fit and the mobile keyboard menu closes on leaving',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto(url('index.html'))
+ for(const width of [320,390,740,960,961,1024,1150,1231,1366]){
+   await page.setViewportSize({width,height:700})
+   const fit=await page.locator('.bar').evaluate(el=>{
+     const parts=[...el.children].filter(c=>c.offsetHeight>0).map(c=>c.getBoundingClientRect())
+     return parts.every((r,i)=>r.left>=0 && r.right<=innerWidth && (!i||parts[i-1].right<=r.left))
+   })
+   expect(fit,'Header at '+width).toBeTruthy()
+ }
+ await page.setViewportSize({width:375,height:420})
+ await page.locator('.menu').press('Enter')
+ await expect(page.locator('#nav a').first()).toBeFocused()
+ await page.locator('#nav a').last().press('Tab')
+ await expect(page.locator('#nav')).toBeHidden()
+})
+test('The brand counts link to the right work',async({page})=>{
+ for(const [i,slug,count] of [[0,'shopify',2],[1,'wordpress',4],[2,'spark-commerce',1]]){
+   await page.goto(url('index.html#websites'))
+   const link=page.locator('.brand-stats a').nth(i)
+   await expect(link.locator('strong')).toHaveText(String(count))
+   await link.click()
+   if(count===1)await expect(page).toHaveURL(url('work/'+slug+'.html'))
+   else {
+     await expect(page).toHaveURL(url('projects.html#'+slug))
+     await expect(page.locator('.cards article:visible')).toHaveCount(count)
+   }
+ }
+})
+for(const width of [390,1280])test('Project outcomes and controls stay aligned at '+width,async({page})=>{
+ await page.setViewportSize({width,height:844})
+ await page.goto(url('index.html#clients'))
+ const current=page.locator('.outcome:visible')
+ const next=page.getByRole('button',{name:'Next project'})
+ const prev=page.getByRole('button',{name:'Previous project'})
+ await page.evaluate(()=>document.fonts.ready)
+ const track=page.locator('.outcomes')
+ const height=await track.evaluate(el=>el.offsetHeight)
+ for(const slug of ['hypertheme','brightshelf-books','mercado-express','hyperlist']){
+   await expect(current).toHaveCount(1)
+   expect(await track.evaluate(el=>el.offsetHeight)).toBe(height)
+   for(const a of await current.locator('a').all())await expect(a).toHaveAttribute('href','work/'+slug+'.html')
+   await next.click()
+ }
+ await expect(current).toContainText('HyperTheme Designer')
+ await prev.click()
+ await expect(current).toContainText('HyperList')
+ await page.keyboard.press('ArrowRight')
+ await expect(current).toContainText('HyperTheme Designer')
+ await page.keyboard.press('ArrowLeft')
+ await current.locator('.textlink').click()
+ await expect(page).toHaveURL(url('work/hyperlist.html'))
 })
 test('Covers, labels and gallery counts match for HyperHQ and HyperSpin', async ({page})=>{
  for(const [slug,label,count] of [['hyperhq','Systems & ROMs',3],['hyperspin','System wheel',4]]){
@@ -301,12 +451,13 @@ test('Landscape themes and static fallback keep the hero readable without motion
  await page.locator('.buttons [href="#offer"]').click()
  await expect(page.locator('header')).toHaveClass(/pinned/)
  await expect(page.locator('#offer h2')).toBeInViewport()
- await expect(page.locator('.still').first()).toBeVisible()
+ await expect(page.locator('.float')).toHaveCSS('animation-name','none')
+ await expect(page.locator('.pick').first()).toBeVisible()
 })
 test('Scrolling and selecting a preview keep its link and controls in sync',async ({page})=>{
  test.setTimeout(60000)
  await page.setViewportSize({width:1320,height:850})
- await page.goto(url('index.html'))
+ await page.goto(url('clients.html'))
  await page.locator('#featured-hyperhq').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
  await page.emulateMedia({reducedMotion:'no-preference'})
  await expect(page.locator('.display')).toBeVisible()
