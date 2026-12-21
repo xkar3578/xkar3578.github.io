@@ -1,6 +1,6 @@
 # Syed Usman Shah
 
-[Portfolio](https://xkar3578.github.io/) · [GitHub](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
+[Portfolio](https://syedusmanshah.netlify.app/) · [GitHub](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
 
 I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers 17 projects, including [seven websites I built independently](projects.html#websites).
 
@@ -48,7 +48,7 @@ The project brief form posts to `/api/inquiries` on this computer. The preview s
 
 ## Contact on a static host
 
-The [contact page](https://xkar3578.github.io/contact.html) submits through [FormSubmit](https://formsubmit.co/documentation) over HTTPS. Visitors stay on the page. The subject includes the selected service and the reply address belongs to the visitor. The form clears only after the service confirms acceptance. FormSubmit retains submissions for 30 days. No Gmail credentials are required.
+The [contact page](https://syedusmanshah.netlify.app/contact.html) submits through [FormSubmit](https://formsubmit.co/documentation) over HTTPS. Visitors stay on the page. The subject includes the selected service and the reply address belongs to the visitor. The form clears only after the service confirms acceptance. FormSubmit retains submissions for 30 days. No Gmail credentials are required.
 
 If the destination address or site origin changes, submit a test inquiry and activate the new pairing through the recipient’s inbox. Keep activation links out of source control. The automated tests intercept delivery requests.
 
