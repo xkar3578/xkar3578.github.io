@@ -12,6 +12,8 @@ const inbox = process.env.INQUIRY_ENDPOINT || 'https://formsubmit.co/ajax/'+emai
 if(process.env.INQUIRY_ENDPOINT&&!/^https:\/\/[a-z0-9.-]+(:\d+)?\/api\/inquiries$/i.test(inbox))throw Error('Invalid INQUIRY_ENDPOINT')
 const sections = {index:'Home',about:'About',services:'Services',projects:'Projects',process:'Process',faq:'FAQ',contact:'Contact'}
 const paths = {
+  terminal:'m4 6 6 6-6 6m9 0h7',
+  spin:'M4 10a8.1 8.1 0 1 1 1 7M4 4v6h6',
   whatsapp:'M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z',
   search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6',
   code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
@@ -55,7 +57,8 @@ const link = (url,text,dir='up',cl='') => `<a class="btn ${cl}" href="${prefix}$
 const nav = active => `<a class="skip" href="#main">Skip to content</a><header>
  <div class="wrap bar">${brand()}
  <nav id="nav" aria-label="Main">${Object.entries(sections).map(([k,label])=>`<a ${active===k?'aria-current="page"':''} href="${prefix}${k}.html">${label}</a>`).join('')}</nav>
- <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme">${icon('sun')}${icon('moon')}</button>
+ <div class="actions"><button class="terminal-open" hidden aria-label="Open portfolio terminal" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Open terminal (Ctrl or Command + K)">${icon('terminal')}<kbd>Ctrl K</kbd></button>
+ <button class="theme" aria-label="Use light mode" title="Change color theme">${icon('sun')}${icon('moon')}</button>
  <a class="btn small" href="${prefix}contact.html">Let’s talk ${icon('up')}</a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">${icon('menu')}${icon('x')}</button></div></div><div class="progress" aria-hidden="true"></div></header>`
 const footer = active => `<footer>
@@ -91,16 +94,20 @@ const routes=${JSON.stringify(redirects)}
 function followLink(){const key=location.hash.slice(1);if(Object.hasOwn(routes,key))location.replace(routes[key])}
 followLink();addEventListener('hashchange',followLink)`:''}</script>
 <link rel="preload" href="${prefix}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}style.css?v=terminal1">
-<link rel="stylesheet" href="${prefix}assets/sections.css?v=terminal1">
-<link rel="stylesheet" href="${prefix}assets/cursor.css?v=fireflies">
-<script defer src="${prefix}portfolio.js?v=terminal1"></script>
-<script defer src="${prefix}assets/cursor.js?v=fireflies"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=copper2">
+<link rel="stylesheet" href="${prefix}assets/sections.css?v=toolkit3">
+<link rel="stylesheet" href="${prefix}assets/interactive.css?v=toolkit3">
+<link rel="stylesheet" href="${prefix}assets/cursor.css?v=trails1">
+<script defer src="${prefix}portfolio.js?v=copper2"></script>
+<script defer src="${prefix}assets/terminal.js?v=copper2"></script>
+${file==='index'?'<script defer src="assets/monogram.js?v=copper2"></script><script defer src="assets/showcase.js?v=toolkit3"></script>':''}
+<script defer src="${prefix}assets/cursor.js?v=trails1"></script>
 </head>
 <body class="${active==='index'?'home':'page-'+active}">
 ${nav(active)}
 <main id="main">${body()}</main>
 ${footer(active)}
+<script type="application/json" id="catalog">${JSON.stringify(projects.map(({slug,title,stack})=>({slug,title,stack}))).replaceAll('<','\\u003c')}</script>
 </body>
 </html>`
   fs.writeFileSync(path.join(root,file+'.html'),html+'\n')
@@ -154,7 +161,7 @@ const timeline = () => `<div class="timeline">
 const portrait = () => fs.existsSync(path.join(root,'assets/usman.jpg'))
  ? '<img class="portrait" src="assets/usman.jpg" alt="Syed Usman Shah" loading="lazy">'
  : '<img class="signature" src="assets/mark.svg" width="56" height="52" alt="">'
-const home = require('./home.cjs')({icon,link,external,email,linkedin,whatsappLink,portrait,pic,stack,serviceId})
+const home = require('./home.cjs')({icon,link,external,email,linkedin,whatsappLink,portrait,pic,logos,serviceId,tags})
 const questions = (list,open=false)=>list.map(([q,a],i)=>`<details name="faq" ${open&&!i?'open':''}><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')
 const quickFaqs=()=>`<section class="wrap block home-faq"><div><h2>Before we start<span>.</span></h2>
  <a class="textlink" href="faq.html">All questions ${icon('right')}</a></div>
@@ -169,6 +176,13 @@ write('index','','Syed Usman Shah, senior full-stack developer with 6+ years of 
  <p class="lead">I have 6+ years of experience building web and mobile apps, online stores and dashboards.</p>
  <div class="buttons">${link('#work','View projects','right')}${link('#offer','What I offer','right','outline')}</div>
  <div class="meta">${social()}<span class="place">${icon('pin')}Faisalabad, Pakistan</span></div></div>
+ <div class="signature-art">
+   <div class="sculpture-space"><div class="copper-seal" aria-hidden="true">
+     <img src="assets/monogram.webp" alt="" width="640" height="640" decoding="async">
+     <canvas class="sculpture" width="640" height="640"></canvas>
+   </div></div>
+   <button class="spin-seal" hidden>${icon('spin')} <span>Spin the S</span></button>
+ </div>
  </div>
  <a href="#introduction" class="descend" aria-label="Scroll to about me">${icon('top')}</a>
 </section>
@@ -232,9 +246,18 @@ function screenshot(p){
  const labels=[first,...more.filter((_,i)=>i%2===0)]
  const alts=[p.screen[0],...more.filter((_,i)=>i%2===1)]
  const full='../'+pic(p)
- return `<div class="gallery${p.website?' site-gallery':''}"><div class="views" role="group" aria-label="Screenshots">
- ${labels.map((name,index)=>`<a href="${index?full.replace('.webp','-'+(index+1)+'.webp'):full}" data-alt="${alts[index]}" aria-current="${!index}">${name}</a>`).join('')}</div>
- <figure><a href="${full}" class="enlarge" aria-label="Enlarge ${p.title} screenshot"><img src="${full}" alt="${p.screen[0]}" fetchpriority="high"><span>${icon('expand')}</span></a>
+ return `<div class="gallery${p.website?' site-gallery':''}"><div class="views" ${p.website?'id="compare" ':''}role="group" aria-label="Screenshots">
+ ${labels.map((name,index)=>`<a href="${index?full.replace('.webp','-'+(index+1)+'.webp'):full}" data-alt="${alts[index]}" aria-current="${!index}">${name}</a>`).join('')}
+ ${p.website?'<button class="compare-open" aria-pressed="false" hidden>Compare</button>':''}</div>
+${p.website?`<div class="comparison" hidden>
+   <div class="split"><img src="${full}" alt="${alts[0]}" loading="lazy">
+     <div class="split-phone"><img loading="lazy" src="${full.replace('.webp','-2.webp')}" alt="${alts[1]}"></div>
+     <span class="divider" aria-hidden="true">${icon('left')}${icon('right')}</span>
+     <input type="range" min="0" max="100" value="60" aria-label="Desktop and mobile comparison">
+   </div>
+   <div class="split-labels"><span>Desktop</span><span>Drag to compare</span><span>Mobile</span></div>
+ </div>`:''}
+ <figure><a href="${full}" class="enlarge" style="--case-image:case-${p.slug}" aria-label="Enlarge ${p.title} screenshot"><img src="${full}" alt="${p.screen[0]}" fetchpriority="high"><span>${icon('expand')}</span></a>
  <figcaption><span class="shot-caption">${p.screen[1]}</span><span class="position" aria-live="polite">1 / ${labels.length}</span></figcaption></figure></div>`
 }
 projects.forEach((p,i)=>write('work/'+p.slug,p.title,p.summary,()=>{

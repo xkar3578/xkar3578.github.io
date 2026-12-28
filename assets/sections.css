@@ -77,12 +77,6 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .brief-banner p{color:var(--sub);margin-top:10px}
 .brief-banner>div:last-child{display:flex;gap:12px;flex-wrap:wrap}
 .brief-banner .btn,.offers .btn{min-height:49px;padding-inline:21px;gap:12px;font-size:15px}
-.home-stack{border-top:1px solid var(--line);padding-block:clamp(42px,4vw,64px)}
-.home-stack h2{text-align:center;font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--sub);margin-bottom:24px}
-.home-stack .stack{background:none;border:0}
-.home-stack .stack .wrap{min-height:0;padding:0;justify-content:center;flex-wrap:wrap;gap:10px}
-.home-stack .stack span{padding:10px 16px;border-radius:32px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);font-size:15px;letter-spacing:-.03em;color:var(--fg)}
-.home-stack .stack img{width:20px;height:20px}
 .flow{border-bottom:1px solid var(--line);text-align:center}
 .flow ol{gap:16px;text-align:left;margin:50px 0 34px}
 .flow li{border:1px solid var(--line);padding:32px 24px 26px;background:linear-gradient(135deg,var(--panel),transparent);border-radius:16px}
@@ -142,8 +136,8 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .web-specialties a{display:inline-flex;align-items:center;font-size:15px;gap:8px;margin:22px 18px 0 0}
 .web-specialties a:last-child{color:var(--accent)}
 
-/* Each slide shows the original screen and its documented outcome. */
-.reach{margin-bottom:var(--gap);grid-template-columns:1.05fr .95fr;padding:clamp(32px,5vw,72px);gap:9%}
+/* Keep the contact options alongside their introduction on wide screens. */
+.reach{display:grid;align-items:center;margin-bottom:var(--gap);grid-template-columns:1.05fr .95fr;padding:clamp(32px,5vw,72px);gap:9%}
 .reach .place{display:flex;font-size:15px;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .ways{display:grid;gap:12px}
 .ways a{display:flex;align-items:center;gap:16px;padding:17px 20px;border-radius:14px;font-size:18px;letter-spacing:-.02em;font-weight:640}
@@ -197,6 +191,9 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .ways a:not(.btn)>.i:last-child{width:30px;height:30px;padding:7px}
   .ways a:not(.btn)>.i:first-child{width:32px;height:32px;padding:7px}
 }
+@media (max-width:840px){
+  .reach{grid-template-columns:1fr;gap:24px}
+}
 @media (max-width:740px){
   .home{--gap:62px}
   .home :is(.block,.reach) h2,.page-about .flow h2{font-size:clamp(32px,7.8vw,42px)}
@@ -212,9 +209,6 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .figures p .i{display:none}
   .brief-banner{padding:32px 19px;gap:18px}
   .brief-banner>div:last-child{width:100%}
-  .home-stack .stack span{font-size:14px;padding:8px 12px}
-  .home-stack .stack img{width:18px;height:18px}
-  .home-stack .stack .wrap{gap:8px}
   .flow ol{gap:28px 16px;margin-top:38px}
   .flow li{padding:26px 20px}
   .flow li h3{margin:18px 0 10px}
@@ -231,7 +225,7 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .pick h3{font-size:20px}
   .pick .i{width:31px;height:31px;padding:7px}
   .offers .lead,.other-offers p,.reach>div>p{font-size:16px}
-  .platform,.platform:nth-child(even),.reach{grid-template-columns:1fr;gap:24px}
+  .platform,.platform:nth-child(even){grid-template-columns:1fr;gap:24px}
   .platform:nth-child(even) .emblem{order:0}
   .emblem{aspect-ratio:1.42;width:100%}
   .emblem img{width:29%}
@@ -276,9 +270,81 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .directory>div>a:not(.brand){font-size:13px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .expertise.shown li span::after{animation:beam .94s var(--ease) .15s backwards}
   .pick-image img,.emblem img{transition:transform .64s var(--ease)}
   .pick:is(:hover,:focus-visible) img{transform:scale(1.055)}
   .emblem:is(:focus-visible,:hover) img{transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.08)}
-  .reveal:focus-within{opacity:1;animation:none}
+}
+
+/* The settled layout is also the default for print, reduced motion and no JS. */
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-reveal]{
+    --lift:clamp(24px,4.8vh,48px);
+    --settle:cubic-bezier(.2,.75,.22,1);
+    --open:cubic-bezier(.26,.68,.19,1);
+  }
+  [data-reveal=waiting]:not(:focus-within,:target){opacity:0}
+  [data-reveal=in]{animation:section-in .88s var(--settle) var(--lag) backwards}
+
+  /* Bring the heading up through its baseline after the copper rules extend. */
+  .section-title[data-reveal=in]{animation:illuminate .54s ease-out backwards}
+  .section-title[data-reveal=in] .over::before,
+  .section-title[data-reveal=in] .over::after{animation:beam .7s var(--open) backwards}
+  .section-title[data-reveal=in] h2,
+  .figures [data-reveal=in] strong,
+  .home-faq [data-reveal=in] h2{
+    animation:line-reveal .92s var(--settle) calc(var(--lag) + 65ms) backwards
+  }
+  .expertise[data-reveal=in] li span::after{animation:beam .92s var(--open) calc(var(--lag) + .18s + var(--beat,0s)) backwards}
+  .expertise li:nth-child(2){--beat:.08s}
+  .expertise li:nth-child(3){--beat:.16s}
+  .expertise li:nth-child(4){--beat:.24s}
+  .expertise li:nth-child(5){--beat:.32s}
+  .flow li[data-reveal=in]>.i,.service[data-reveal=in]>.svc-icon,
+  .emblem[data-reveal=in] img{animation:icon-in .84s var(--settle) calc(var(--lag) + .1s) backwards}
+  .stack [data-reveal=in],details[data-reveal=in],.ways [data-reveal=in]{
+    --lift:19px;
+    animation-duration:.68s
+  }
+  .flow li[data-reveal=in],.pick[data-reveal=in],.cards [data-reveal=in]{
+    animation-name:panel-in;
+    animation-duration:.96s
+  }
+
+  /* A single copper scan travels down each selected screenshot. */
+  .pick[data-reveal=in] .pick-image::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(var(--brand),var(--panel) 2px);
+    animation:scan .9s var(--open) calc(var(--lag) + 65ms) backwards;
+    translate:0 101%
+  }
+  .pick[data-reveal=in] .pick-image img{animation:resolve-shot 1.22s var(--settle) var(--lag) backwards}
+  .pick[data-reveal=in]>div:last-child{--lift:18px;animation:section-in .68s var(--settle) calc(var(--lag) + .2s) backwards}
+  .cards [data-reveal=in] .cover,.story figure[data-reveal=in]{animation:open-shot .92s var(--open) var(--lag) backwards}
+  @media(min-width:741px){
+    .platform>.emblem,.platform:nth-child(even)>div{--slide:-36px}
+    .platform>div,.platform:nth-child(even)>.emblem{--slide:36px}
+    .platform>[data-reveal=in]{--lift:22px;animation-duration:1s}
+  }
+}
+@keyframes section-in{
+  from{opacity:0;translate:var(--slide,0px) var(--lift)}
+  to{opacity:1;translate:0 0}
+}
+@keyframes line-reveal{
+  from{translate:0 .8em;clip-path:inset(0 -5% 100%);opacity:0}
+  to{translate:0 0;clip-path:inset(-12% -5% -15%);opacity:1}
+}
+@keyframes panel-in{
+  from{opacity:0;translate:0 var(--lift);scale:.958}
+  to{opacity:1;translate:0 0;scale:1}
+}
+@keyframes icon-in{
+  from{opacity:0;scale:.76;rotate:-7deg}
+  to{opacity:1;scale:1;rotate:0deg}
+}
+@keyframes scan{from{translate:0 0}to{translate:0 101%}}
+@keyframes resolve-shot{from{scale:1.12}to{scale:1}}
+@keyframes open-shot{
+  from{opacity:0;clip-path:inset(0 0 85% round 18px)}
+  to{opacity:1;clip-path:inset(0 0 0 round 18px)}
 }

@@ -6,7 +6,7 @@ I’m a senior full-stack developer in Faisalabad, Pakistan, with 6+ years of ex
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/night.jpg">
-  <img src="docs/day.jpg" width="100%" alt="Portfolio homepage for Syed Usman Shah with a close-up of TypeScript code">
+  <img src="docs/day.jpg" width="100%" alt="Syed Usman Shah’s homepage with a reflective copper S over TypeScript code">
 </picture>
 
 ## Project guide
@@ -66,8 +66,13 @@ The [Process page](process.html) describes what happens at each milestone.
 - To use a portrait in the introduction and About page, add `assets/usman.jpg` and rebuild. Both sections use the Copper monogram by default.
 - Edit [_src/build.cjs](_src/build.cjs) for shared layouts and [_src/home.cjs](_src/home.cjs) for homepage sections, project selections, platform details and the process. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
 - [style.css](style.css) and [assets/sections.css](assets/sections.css) define both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, pointer effects and the project brief form.
-- [cursor.js](assets/cursor.js) and [cursor.css](assets/cursor.css) draw the Fireflies pointer on desktop. The star tracks the mouse directly. Copper sparks follow it, links brighten the star and clicks send out a short burst. Touch, reduced motion, forced colors, editable fields and dialogs keep the system cursor.
-- The background uses a close-up of a code editor in [terminal.webp](assets/terminal.webp). Project artwork responds to pointer movement and scroll position.
+- [cursor.js](assets/cursor.js) and [cursor.css](assets/cursor.css) add two fine copper trails behind the normal mouse pointer. They fade when the pointer stops and stay out of the way on form controls and dialogs. Touch, reduced motion and forced colors disable the effect.
+- The homepage layers the [3D copper S](assets/monogram.js) over [terminal.webp](assets/terminal.webp). The S tracks the pointer, spins on click and shrinks into the navigation as you scroll. It uses [a still image](assets/monogram.webp) when WebGL is unavailable or reduced motion is on.
+- In the [toolkit](index.html#tools), select a technology or use the arrow keys to see related projects. The names, counts, thumbnails and case study links come from the project data. Edit the short descriptions in [_src/home.cjs](_src/home.cjs). The [interaction code](assets/showcase.js) also handles the project deck.
+- Visitors can swipe the deck or use its arrow buttons. The seven website galleries include a draggable desktop and phone comparison. Append `#compare` to a website case study link to open that view directly.
+- Open the [portfolio terminal](assets/terminal.js) from the header or with Ctrl+K or Command+K. Try `projects Angular`, `skills` or `contact`. It searches the built-in project data locally. It has no shell access and discards command history on page navigation.
+- The interactive sections share [interactive.css](assets/interactive.css).
+- Scroll reveals use IntersectionObserver in [portfolio.js](portfolio.js). The animation styles live in [assets/sections.css](assets/sections.css). Cards in the same row appear in sequence, and scrolling a section completely below the viewport prepares it to play again. Keyboard focus and reduced motion skip the entrance.
 - Keep existing project slugs stable. The homepage forwards previous fragment links to the new project pages. The PDF at the site root remains available to external profiles through their existing direct links.
 
 ## Tests

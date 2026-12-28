@@ -72,6 +72,29 @@ if(expand){
   close.append($('.i-x').cloneNode(true))
   const img=expand.querySelector('img').cloneNode()
   const views=[...document.querySelectorAll('.views a')]
+  const compare=$('.compare-open')
+  if(compare){
+    const split=$('.comparison')
+    const slider=split.querySelector('input')
+    const setSplit=()=>{
+      split.style.setProperty('--split',slider.value+'%')
+      slider.setAttribute('aria-valuetext',slider.value+'% desktop, '+(100-slider.value)+'% mobile')
+    }
+    slider.addEventListener('input',setSplit)
+    setSplit()
+    compare.hidden=false
+    compare.onclick=()=>{
+      if(!split.hidden){
+        views[0].click()
+        return
+      }
+      compare.setAttribute('aria-pressed','true')
+      for(const view of views)view.setAttribute('aria-current','false')
+      split.hidden=false
+      expand.closest('figure').hidden=true
+      slider.focus({preventScroll:true})
+    }
+  }
   const controls=document.createElement('div')
   controls.className='gallery-controls'
   const status=document.createElement('span')
@@ -91,6 +114,12 @@ if(expand){
     view.onclick=event=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey)return
       event.preventDefault()
+      if(compare){
+        if(location.hash==='#compare')history.replaceState(null,'',location.pathname+location.search)
+        compare.setAttribute('aria-pressed','false')
+        $('.comparison').hidden=true
+        expand.closest('figure').hidden=false
+      }
       for(const tab of views)tab.setAttribute('aria-current',String(tab===view))
       expand.href=view.href
       status.textContent=caption(view)
@@ -109,6 +138,13 @@ if(expand){
       }
       expand.setAttribute('aria-label','Enlarge '+view.textContent+' screenshot')
     }
+  }
+  if(compare){
+    const openComparison=()=>{
+      if(location.hash==='#compare'&&$('.comparison').hidden)compare.click()
+    }
+    openComparison()
+    addEventListener('hashchange',openComparison)
   }
   let startX, startY
   function startGesture(event){
@@ -287,11 +323,14 @@ for(const button of document.querySelectorAll('.btn')){
   button.addEventListener('pointermove',event=>{
     if(!motion.matches||!pointer.matches||event.pointerType==='touch')return
     const bounds=button.getBoundingClientRect()
-    button.style.setProperty('--dx',((event.clientX-bounds.left)/bounds.width-.5)*10+'px')
-    button.style.setProperty('--dy',((event.clientY-bounds.top)/bounds.height-.5)*7+'px')
+    const x=(event.clientX-bounds.left)/bounds.width-.5
+    const y=(event.clientY-bounds.top)/bounds.height-.5
+    button.style.setProperty('--dx',x*Math.min(17,bounds.width*.1)+'px')
+    button.style.setProperty('--dy',y*10+'px')
   },{passive:true})
   button.addEventListener('pointerleave',reset)
   button.addEventListener('pointercancel',reset)
+  button.addEventListener('blur',reset)
   motion.addEventListener('change',reset)
 }
 
@@ -331,13 +370,14 @@ const hero=$('.hero')
 const clamp=n=>Math.min(1,Math.max(0,n))
 let scheduled=false
 const header=$('header')
+const progress=$('.progress')
 const intro=$('.intro,.case-scene')
 function syncScroll(){
   scheduled=false
   header.classList.toggle('pinned',scrollY>24)
   if(!motion.matches)return
   const extent=root.scrollHeight-innerHeight
-  root.style.setProperty('--read',extent?clamp(scrollY/extent):0)
+  progress.style.setProperty('--read',extent?clamp(scrollY/extent):0)
   if(intro)intro.style.setProperty('--intro-pan',clamp(scrollY/intro.offsetHeight))
   if(footer){
     const foot=footer.getBoundingClientRect()
@@ -360,11 +400,45 @@ function scheduleScroll(){
   scheduled=true
   requestAnimationFrame(syncScroll)
 }
-let observer
+// Keep the hero's load sequence separate. Each entry below is a single
+// reading unit, so a long section never finishes before its last row appears.
+const revealTargets = document.querySelectorAll([
+  '.section-title', '.profile-grid article', '.figures > *', '.brief-banner',
+  '.orbits', '.tool-info', '.project-deck', '.deck-info', '.stack span', '.flow li', '.flow > .textlink',
+  '.picks .row > .textlink', '.pick', '.offers > .lead', '.platform > *',
+  '.other-offers', '.home-faq > div:first-child', 'details',
+  '.reach > div:first-child > p', '.ways > a', '.directory > div', '.end',
+  '.bio > div:first-child', '.timeline > div', '#toolkit > h2', '#toolkit > .over',
+  '.skills > div', '.milestones section', '.service', '.web-specialties section',
+  '.more', '.cards > article', '.contact > *', '.story figure',
+  '.casecopy > div', '.casecopy aside', '.next'
+].join(','))
+const entrances = []
+function revealRows(entries){
+  // Use the actual row positions, including after filtering and on narrow screens.
+  const rows = new Map()
+  for(const {target, isIntersecting, boundingClientRect:box} of entries){
+    if(!isIntersecting || target.dataset.reveal !== 'waiting') continue
+    if(box.top < innerHeight * .25 || target.matches(':focus-within, :target')){
+      // Page jumps and keyboard navigation should show their destination immediately.
+      delete target.dataset.reveal
+      continue
+    }
+    const parent = target.parentElement
+    const last = rows.get(parent)
+    const index = last && Math.abs(last.top - box.top) < 8 ? last.index + 1 : 0
+    rows.set(parent,{top:box.top,index})
+    const stagger = target.matches('.stack span') ? 38 : 105
+    target.style.setProperty('--lag',Math.min(index * stagger, 315)+'ms')
+    target.dataset.reveal = 'in'
+  }
+}
 function initializeMotion(){
-  observer?.disconnect()
-  document.querySelectorAll('.reveal').forEach(node=>node.classList.remove('reveal','shown'))
-  root.classList.toggle('orchestrated',motion.matches)
+  for(const observer of entrances.splice(0)) observer.disconnect()
+  for(const el of revealTargets){
+    delete el.dataset.reveal
+    el.style.removeProperty('--lag')
+  }
   syncScroll()
   if(!motion.matches){
     hero?.style.removeProperty('--drift')
@@ -372,24 +446,30 @@ function initializeMotion(){
     return
   }
   if(!('IntersectionObserver' in window))return
-  observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue
-      entry.target.classList.add('shown')
-      observer.unobserve(entry.target)
+  // A small inset makes the entrance visible. A wider reset zone prevents
+  // flicker when a touch scroll bounces or pauses near the bottom edge.
+  const enter = new IntersectionObserver(revealRows,{rootMargin:'0px 0px -60px'})
+  const reset = new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting,boundingClientRect:box} of entries){
+      if(isIntersecting || target.matches(':focus-within')) continue
+      if(box.top >= innerHeight || !box.height) target.dataset.reveal = 'waiting'
+      else delete target.dataset.reveal
     }
-  },{rootMargin:'0px 0px -3% 0px'})
-  const elements=document.querySelectorAll('.stack span,.cover,.service,.timeline>div,.skills>div,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.portrait,.profile-grid>*,.brief-banner,.pick,.emblem,.reach,.milestones section')
-  elements.forEach(el=>{
-    const offset=el.closest('.stack')?[...el.parentElement.children].indexOf(el)*.055:
-      el.matches('.pick')&&innerWidth>900?[...el.parentElement.children].indexOf(el)%3*.07:
-      el.matches('.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:
-      el.closest('article:nth-child(even)')&&el.matches('.cover')&&innerWidth>740 ? .09 : 0
-    el.style.setProperty('--lag',offset+'s')
-    el.classList.add('reveal')
-    observer.observe(el)
-  })
+  },{rootMargin:'0px 0px 100px'})
+  entrances.push(enter,reset)
+  const pending = [...revealTargets].filter(el=>el.getBoundingClientRect().top >= innerHeight - 60)
+  for(const el of pending) el.dataset.reveal = 'waiting'
+  for(const el of revealTargets){
+    enter.observe(el)
+    reset.observe(el)
+  }
 }
+document.addEventListener('focusin',event=>{
+  const item=event.target.closest('[data-reveal]')
+  // Keyboard focus must be visible immediately. Canceling a moving button's
+  // animation on mouse focus can shift it out from under the pending click.
+  if(item && (item.dataset.reveal==='waiting' || event.target.matches(':focus-visible')))delete item.dataset.reveal
+})
 initializeMotion()
 addEventListener('scroll',scheduleScroll,{passive:true})
 addEventListener('resize',scheduleScroll)

@@ -14,17 +14,21 @@
 <link rel="icon" href="../assets/mark.svg">
 <script>try{if(localStorage.getItem('usman-mode')==='light')document.documentElement.dataset.mode='light'}catch{}</script>
 <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=terminal1">
-<link rel="stylesheet" href="../assets/sections.css?v=terminal1">
-<link rel="stylesheet" href="../assets/cursor.css?v=fireflies">
-<script defer src="../portfolio.js?v=terminal1"></script>
-<script defer src="../assets/cursor.js?v=fireflies"></script>
+<link rel="stylesheet" href="../style.css?v=copper2">
+<link rel="stylesheet" href="../assets/sections.css?v=toolkit3">
+<link rel="stylesheet" href="../assets/interactive.css?v=toolkit3">
+<link rel="stylesheet" href="../assets/cursor.css?v=trails1">
+<script defer src="../portfolio.js?v=copper2"></script>
+<script defer src="../assets/terminal.js?v=copper2"></script>
+
+<script defer src="../assets/cursor.js?v=trails1"></script>
 </head>
 <body class="page-projects">
 <a class="skip" href="#main">Skip to content</a><header>
  <div class="wrap bar"><a class="brand" href="../index.html" aria-label="Syed Usman Shah, home"><img src="../assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a>
  <nav id="nav" aria-label="Main"><a  href="../index.html">Home</a><a  href="../about.html">About</a><a  href="../services.html">Services</a><a aria-current="page" href="../projects.html">Projects</a><a  href="../process.html">Process</a><a  href="../faq.html">FAQ</a><a  href="../contact.html">Contact</a></nav>
- <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+ <div class="actions"><button class="terminal-open" hidden aria-label="Open portfolio terminal" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Open terminal (Ctrl or Command + K)"><svg class="i i-terminal" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg><kbd>Ctrl K</kbd></button>
+ <button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
  <a class="btn small" href="../contact.html">Let’s talk <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="i i-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main"><div class="wrap story">
@@ -33,8 +37,10 @@
  <div class="casehead"><div><p class="over">Property analytics</p><h1>POCO Dashboard<span>.</span></h1><p class="lead">A property dashboard for comparing building costs, occupied space, vacancies and parking.</p></div>
  <div class="project-actions"></div></div>
  <div class="gallery"><div class="views" role="group" aria-label="Screenshots">
- <a href="../assets/screens/poco.webp" data-alt="POCO building dashboard with property and floor area reports" aria-current="true">Dashboard</a><a href="../assets/screens/poco-2.webp" data-alt="POCO floor occupancy chart with vacant and occupied areas" aria-current="false">Stack plan</a></div>
- <figure><a href="../assets/screens/poco.webp" class="enlarge" aria-label="Enlarge POCO Dashboard screenshot"><img src="../assets/screens/poco.webp" alt="POCO building dashboard with property and floor area reports" fetchpriority="high"><span><svg class="i i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+ <a href="../assets/screens/poco.webp" data-alt="POCO building dashboard with property and floor area reports" aria-current="true">Dashboard</a><a href="../assets/screens/poco-2.webp" data-alt="POCO floor occupancy chart with vacant and occupied areas" aria-current="false">Stack plan</a>
+ </div>
+
+ <figure><a href="../assets/screens/poco.webp" class="enlarge" style="--case-image:case-poco" aria-label="Enlarge POCO Dashboard screenshot"><img src="../assets/screens/poco.webp" alt="POCO building dashboard with property and floor area reports" fetchpriority="high"><span><svg class="i i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
  <figcaption><span class="shot-caption">Local POCO dashboard with sample building data</span><span class="position" aria-live="polite">1 / 2</span></figcaption></figure></div>
  <section class="casecopy"><div><p class="over">My contribution</p>
  <h2>Comparing buildings on the same terms</h2><p>Property managers need charts, tables and downloaded reports to reflect the same building selection, from occupancy through to costs.</p>
@@ -55,5 +61,6 @@
   <div><h3>Get in touch</h3><p><svg class="i i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Faisalabad, Pakistan</p><a href="https://wa.me/923167403642" target="_blank" rel="noopener noreferrer" class="whatsapp" aria-label="Chat on WhatsApp at +92 316 7403642"><svg class="i i-whatsapp" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z"/></svg>+92 316 7403642</a><a href="mailto:scar3578@gmail.com"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>scar3578@gmail.com</a><a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" ><svg class="i i-chat" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Zm3 6h10M7 13h6"/></svg>LinkedIn</a></div>
  </div>
  <div class="wrap foot"><span>© 2026 Syed Usman Shah</span><a class="toTop" aria-label="Back to top" href="#top"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a></div></footer>
+<script type="application/json" id="catalog">[{"slug":"hyperspin","title":"HyperSpin","stack":["Angular","ASP.NET Core","Electron","TypeScript"]},{"slug":"hyperhq","title":"HyperHQ","stack":["Angular","TypeScript","Electron"]},{"slug":"shine-in","title":"Shine In","stack":["Shopify"]},{"slug":"spark-commerce","title":"Spark Commerce","stack":["React","JavaScript"]},{"slug":"fluuz","title":"Fluuz","stack":["Next.js","React Native","ASP.NET Core","React","TypeScript","Expo","EF Core","SQL Server"]},{"slug":"mercado-express","title":"Mercado Express","stack":["React Native","React","ASP.NET Core","Expo modules","Redux","Vite","PostgreSQL"]},{"slug":"brightshelf-books","title":"BrightShelf Books","stack":["Shopify"]},{"slug":"same-day-trainers","title":"Same Day Trainers","stack":["WordPress","WooCommerce","Divi"]},{"slug":"hypertheme","title":"HyperTheme Designer","stack":["Angular","TypeScript","PixiJS"]},{"slug":"poco","title":"POCO Dashboard","stack":["React","ApexCharts","ASP.NET Core","Vite"]},{"slug":"tested-peptides","title":"Tested Peptides","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"next-day-needles","title":"Next Day Needles","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"buggernaut","title":"Buggernaut","stack":["Next.js","TypeScript","ASP.NET Core"]},{"slug":"hyperspeech","title":"HyperSpeech","stack":["C#",".NET","Text-to-speech","Windows","Linux"]},{"slug":"sila-pharma","title":"Sila Pharma","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"checkpup","title":"CheckPup","stack":["Test ordering","Reports","API integration"]}]</script>
 </body>
 </html>

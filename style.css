@@ -384,8 +384,6 @@ dialog img{touch-action:pinch-zoom pan-x pan-y}
 @keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes line-in{from{transform:translateY(120%) rotate(3deg)}to{transform:none}}
 @keyframes beam{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes pulse-in{0%{opacity:0;scale:.36}65%{opacity:1;scale:1.1}100%{opacity:1;scale:1}}
-@keyframes photo-in{from{clip-path:inset(0 0 100% 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
 @keyframes focus-in{from{opacity:.15;filter:blur(6px);transform:scale(1.025)}to{opacity:1;filter:none;transform:none}}
 @keyframes rise-shot{from{transform:perspective(780px) translateY(18px) rotateX(6deg) scale(.93)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -402,24 +400,15 @@ dialog img{touch-action:pinch-zoom pan-x pan-y}
  .menu[aria-expanded=true]~nav,nav.shown{animation:arrive .4s var(--ease) both}
  .enlarge img.swapping,dialog[open] img,.card.appear img{animation:focus-in .43s var(--ease) both}
  dialog[open]{animation:rise-shot .38s var(--ease) both}
- .reveal:not(.shown){opacity:0}
- .reveal.shown{animation:arrive .78s var(--ease) var(--lag,0s) backwards}
- .reveal.shown:is(.cover,.gallery){animation:photo-in .9s var(--ease) var(--lag,0s) backwards}
- .reveal.shown:is(.cover) img{animation:rise-shot 1.04s var(--ease) var(--lag,0s) backwards}
- .detail-services .service.reveal.shown .svc-icon{animation:pulse-in .7s var(--ease) var(--lag,0s) backwards}
- .end.reveal.shown h2{animation:arrive 1.05s var(--ease) .09s backwards}
-
  .story figure .enlarge{overflow:hidden}
  .enlarge:hover>span{background:var(--active)}
  .stack span{transition:color .3s ease}
- .stack .reveal.shown{animation:stack-in .85s var(--ease) var(--lag,0s) backwards}
  .stack span:hover{color:var(--fg)}
 }
 @media(prefers-reduced-motion:reduce){
  .progress{display:none}
- .reveal{opacity:1}
 }
-@media print{.progress,.actions{display:none!important}.reveal{opacity:1!important;animation:none!important}}
+@media print{.progress,.actions{display:none!important}}
 
 dialog[open]{margin:auto;overflow:auto;max-width:94vw;max-height:90dvh;overscroll-behavior:contain}
 dialog>img:not(.zoom){max-width:94vw;max-height:calc(90dvh - 56px)}
@@ -452,13 +441,8 @@ dialog>button{z-index:2}
 .descend .i{transform:rotate(180deg)}
 @media(max-width:740px){.descend{display:none}}
 @keyframes down{0%,100%{translate:0 -3px}50%{translate:0 4px}}
-@keyframes stack-in{from{opacity:0;transform:perspective(550px) translateY(36px) rotateX(-85deg)}to{opacity:1;transform:none}}
-@keyframes title-in{from{clip-path:inset(0 0 96%);transform:translateY(22px)}to{clip-path:inset(0 0 -6%);transform:none}}
-@keyframes service-in{from{opacity:0;transform:translate3d(0,28px,0) rotateX(-16deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  .descend .i{animation:down 2s ease-in-out infinite}
- .block h2.reveal.shown{animation:title-in .94s var(--ease) backwards}
- .service.reveal.shown{animation:service-in .86s var(--ease) var(--lag,0s) backwards}
  .detail-services .svc-icon{transition:transform .48s var(--ease)}
  .detail-services .service:hover .svc-icon{transform:perspective(240px) rotateY(-22deg) rotateZ(-7deg) scale(1.14)}
  .capture{perspective:960px}

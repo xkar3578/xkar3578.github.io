@@ -29,10 +29,10 @@ const platforms = [
     features:['WooCommerce','Mobile navigation','Product catalogs','Divi and Elementor']}
 ]
 const work = [
-  ['hyperspin','Desktop game launcher'],['shine-in','Fashion storefront'],['fluuz','Payments dashboard'],
-  ['spark-commerce','E-commerce academy'],['hyperhq','Game library manager'],['same-day-trainers','Footwear store']
+  ['hyperspin','Desktop game launcher'],['shine-in','Fashion storefront'],['hypertheme','Visual theme editor'],
+  ['mercado-express','Grocery shopping app'],['hyperhq','Game library manager'],['poco','Property analytics']
 ]
-module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,stack,serviceId})=>{
+module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,logos,serviceId,tags})=>{
   const textLink=(href,title)=>`<a class="textlink" href="${href}">${title} ${icon('right')}</a>`
   const heading=(label,title)=>`<div class="section-title"><p class="over">${label}</p><h2>${title}${title.endsWith('?')?'':'<span>.</span>'}</h2></div>`
   const expertise=[['dotnet','ASP.NET Core'],['angular','Angular'],['react','React'],['wordpress','WordPress'],['shopify','Shopify']]
@@ -62,7 +62,83 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
       <div>${link('services.html','Explore services','right','outline')}${link('contact.html','Start a project')}</div>
     </div>
   </section>
-  <section class="home-stack" aria-label="Technology and tools"><h2>Tools I work with</h2>${stack()}</section>`
+  ${toolkit()}`
+
+  const toolkit=()=>{
+    const tech=logos.filter(([,name])=>projects.some(p=>p.stack.includes(name)))
+    const tools=logos.filter(logo=>!tech.includes(logo))
+    const notes={
+      angular:'I built features for browsing game libraries and keeping theme edits safe when a connection drops.',
+      react:'I build React dashboards for reviewing payments, managing inventory and comparing building costs.',
+      typescript:'I use TypeScript to keep data consistent across APIs, desktop apps and dashboards.',
+      dotnet:'I build APIs for tasks like calculating totals by currency and filtering reports across buildings.',
+      postgresql:'Mercado Express uses PostgreSQL behind its shopping app and store dashboard.',
+      shopify:'I built stores where shoppers can browse clothing by collection and books by subject.',
+      wordpress:'I use WordPress and WooCommerce to build searchable stores with mobile navigation and product filters.'
+    }
+    const toolPanel=([file,name])=>{
+      const matches=projects.filter(p=>p.stack.includes(name))
+      return `<div class="tool-group" id="tool-${file}">
+        <div class="tool-name"><h3>${name}</h3><span>${matches.length} ${matches.length===1?'project':'projects'}</span></div>
+        <p>${notes[file]}</p>
+        <div class="tool-examples ${matches.length>3?'compact':matches.length===1?'single':''}">
+          ${matches.map(p=>`<a href="work/${p.slug}.html" aria-label="${p.title} case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="${pic(p)}" alt=""></span>
+            <span class="tool-link">${p.title}${icon('up')}</span>
+          </a>`).join('')}
+        </div>
+      </div>`
+    }
+    return `<section class="home-stack" id="tools" aria-label="Technology and tools">
+      <div class="wrap system">
+        ${heading('My toolkit','Tools I work with')}
+        <div class="orbits" role="group" aria-label="Choose a technology">
+          <div class="tool-map">
+            <svg class="orbit-path" viewBox="0 0 600 512" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbit-gold" x1="0" y1="0" x2=".3" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".28"/>
+                  <stop offset=".4" stop-color="currentColor" stop-opacity=".55"/>
+                  <stop offset=".74" stop-color="currentColor" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".87"/>
+                </linearGradient>
+                <radialGradient id="orbit-light">
+                  <stop stop-color="currentColor" stop-opacity=".68"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(300 244)">
+                <ellipse rx="268" ry="226" stroke="currentColor" stroke-opacity=".26" stroke-dasharray="1 8"/>
+                <ellipse rx="244" ry="205" stroke="url(#orbit-gold)" stroke-width="1.2"/>
+                <ellipse rx="202" ry="168" stroke="currentColor" stroke-opacity=".36" stroke-dasharray="2 7"/>
+                <g stroke="currentColor" stroke-opacity=".4" stroke-dasharray=".08 .92">
+                  <ellipse rx="215" ry="181" pathLength="96" stroke-width="3"/>
+                  <ellipse rx="219" ry="185" pathLength="24" stroke-width="7" stroke-dasharray=".018 .982"/>
+                </g>
+                <path d="M-244 0a244 205 0 1 1 488 0a244 205 0 1 1-488 0" pathLength="100" class="orbit-light" stroke="currentColor" stroke-linecap="round" stroke-dasharray=".2 32 1 16 .2 50.6" stroke-width="3"/>
+              </g>
+              <g transform="translate(300 310)">
+                <ellipse rx="144" ry="35" fill="url(#orbit-light)" opacity=".47"/>
+                <ellipse rx="111" ry="24" stroke="url(#orbit-gold)" stroke-opacity=".62"/>
+                <ellipse rx="91" ry="19" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse rx="77" ry="14" stroke="currentColor" stroke-opacity=".45"/>
+                <ellipse rx="52" ry="8" fill="url(#orbit-light)"/>
+              </g>
+            </svg>
+            <div class="orbit-glow" aria-hidden="true"></div>
+            ${tech.map(([file,name],i)=>`<button type="button" aria-label="${name}" aria-pressed="${!i}" aria-controls="tool-${file}">
+              <img src="assets/icons/${file}.svg" width="48" height="48" alt=""><span>${name}</span>
+            </button>`).join('')}
+          </div>
+          <p class="tool-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l13 5-5.7 2.3L13 21zM4 4l1.5 1.5M10 2v2M2 10h2M4 16l1.5-1.5M14.5 5.5 16 4"/></svg>Select a technology to see related projects</p>
+        </div>
+        <div class="tool-info">
+          <div class="tool-controls" hidden><button type="button" aria-label="Previous technology">${icon('left')}</button><button type="button" aria-label="Next technology">${icon('right')}</button></div>
+          <div aria-live="polite" aria-atomic="true">${tech.map(toolPanel).join('')}</div>
+          <a href="about.html#toolkit" class="tool-footer"><span>AI coding tools</span>${tools.map(([file,name])=>`<strong><img alt="" width="21" height="21" src="assets/icons/${file}.svg">${name}</strong>`).join('')}${icon('up')}</a>
+        </div>
+      </div>
+    </section>`
+  }
 
   const approach=()=>`<section class="wrap block process flow" id="process">
     ${heading('How I work','From first call to launch')}
@@ -74,11 +150,26 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
     <div><p>${detail}</p><p><strong>What you get</strong> ${result}</p></div>
   </section>`).join('')}</div>`
 
+  const features=['same-day-trainers','spark-commerce','fluuz'].map(find)
+  const deck=()=>`<div class="showcase" role="region" aria-label="Featured projects" aria-roledescription="carousel">
+    <div class="project-deck">
+      <div class="sheets">${features.map((p,i)=>`<a href="work/${p.slug}.html" class="sheet" data-layer="${i}" data-slug="${p.slug}" style="--case-image:case-${p.slug}" aria-label="View ${p.title} case study">
+        <img loading="lazy" draggable="false" alt="${p.screen[0]}" src="${pic(p)}">
+      </a>`).join('')}</div>
+    </div>
+    <div class="deck-info"><div aria-live="polite" aria-atomic="true">${features.map(p=>`<article class="deck-copy">
+        <h3>${p.title}</h3><p>${p.summary}</p>${tags(p.tags)}
+        ${textLink('work/'+p.slug+'.html','View case study')}
+      </article>`).join('')}</div>
+      <div class="deck-pager" hidden><button aria-label="Previous project">${icon('left')}</button><span><b>01</b> / 0${features.length}</span><button aria-label="Next project">${icon('right')}</button></div>
+    </div>
+  </div>`
   const selected=()=>`<section class="wrap block picks" id="work">
     <div class="row">${heading('Selected work','Apps and storefronts')}${textLink('projects.html','All '+projects.length+' projects')}</div>
+    ${deck()}
     <div class="pick-grid">${work.map(([slug,label])=>{
       const p=find(slug)
-      return `<a class="pick" data-slug="${slug}" href="work/${slug}.html">
+      return `<a class="pick" data-slug="${slug}" style="--case-image:case-${slug}" href="work/${slug}.html">
         <div class="pick-image"><img src="${pic(p)}" alt="${p.screen[0]}" loading="lazy" decoding="async"><span>${p.tags[0]}</span></div>
         <div><div><h3>${p.title}</h3><p>${label}</p></div>${icon('up')}</div>
       </a>`

@@ -1,33 +1,16 @@
-// Fireflies. Move the star at pointer speed and animate only the light it leaves behind.
+// Standalone trail. The browser controls the pointer, including hover and text selection.
 (() => {
   const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
   const native = 'input, textarea, select, label, [contenteditable], :disabled, video, iframe, dialog'
-  const previews = '.pick-image, .card .capture, .site-preview, .shot, .emblem, .outcome-image'
-  const star = 'M0-1.25C.12-.29 .2-.14 1 0C.2.14 .12.29 0 1.25C-.12.29-.2.14-1 0C-.2-.14-.12-.29 0-1.25Z'
-  const cursor = document.createElement('div')
-  cursor.hidden = true
-  cursor.className = 'copper-cursor'
-  cursor.setAttribute('aria-hidden','true')
-  cursor.innerHTML = `
-    <canvas class="fireflies"></canvas>
-    <div class="tip">
-      <svg viewBox="-18 -18 36 36" width="36" height="36">
-        <path d="${star}" transform="scale(13)" fill="#1c130e"/>
-        <path d="${star}" transform="scale(11)" fill="var(--spark)"/>
-        <path d="${star}" transform="scale(7)" fill="#fff9e6"/>
-        <path d="${star}" transform="translate(10 -9) rotate(17) scale(3.7)" fill="var(--glint)"/>
-        <path d="${star}" transform="translate(-11 8) scale(4)" fill="var(--spark)" class="hover-star"/>
-      </svg>
-    </div>`
-  const tip = cursor.querySelector('.tip')
-  const canvas = cursor.querySelector('canvas')
+  const canvas = document.createElement('canvas')
+  canvas.className = 'silk-trail'
+  canvas.setAttribute('aria-hidden','true')
   const ctx = canvas.getContext('2d')
-  if (!ctx || !window.Path2D) return
-  const sparkle = new Path2D(star)
-  const lifetime = 660
-  const sparks = []
-  let previous, burst, frame, listeners, active = false
-  let serial = 0
+  if (!ctx) return
+  const lifetime = 370
+  const reach = 275
+  const thread = []
+  let frame, listeners
 
   function resize() {
     // Bound the backing store on large or high-density screens.
@@ -37,152 +20,105 @@
     ctx.setTransform(ratio,0,0,ratio,0,0)
   }
 
-  function glint(x,y,radius,angle,color,opacity) {
-    ctx.save()
-    ctx.translate(x,y)
-    ctx.rotate(angle)
-    ctx.scale(radius,radius)
-    ctx.fillStyle = color
-    ctx.globalAlpha = opacity
-    ctx.fill(sparkle)
-    ctx.restore()
+  function trail(x,y) {
+    const time = performance.now()
+    const last = thread.at(-1)
+    if (last) {
+      const dx=x-last.x, dy=y-last.y
+      const distance=Math.hypot(dx,dy)
+      if (distance < 1) return
+      // Keep a short, even curve on both high-polling mice and fast swipes.
+      const count = Math.min(64,Math.ceil(distance/5))
+      for (let i=1;i<=count;i++) {
+        const u=i/count
+        thread.push({
+          x:last.x+dx*u, y:last.y+dy*u,
+          time:time-(1-u)*Math.min(40,time-last.time),
+          length:last.length+distance*u
+        })
+      }
+      while (thread[0].length < last.length+distance-reach) thread.shift()
+      if (!frame) frame = requestAnimationFrame(draw)
+    } else {
+      thread.push({x,y,time,length:0})
+    }
+  }
+
+  function stroke(x,y,endX,endY,color,width,alpha) {
+    ctx.globalAlpha = alpha
+    ctx.strokeStyle = color
+    ctx.lineWidth = width
+    ctx.beginPath()
+    ctx.moveTo(x,y)
+    ctx.lineTo(endX,endY)
+    ctx.stroke()
   }
 
   function draw(time) {
     frame = 0
     ctx.clearRect(0,0,innerWidth,innerHeight)
     const day = document.documentElement.dataset.mode === 'light'
-    const hot = day ? '#ae4617' : '#ff9559'
-    const soft = day ? '#603320' : '#ffcf99'
-    const glow = day ? '#a13e14' : '#ff7842'
-    while (sparks.length && time-sparks[0].born >= lifetime) sparks.shift()
-    for (const spark of sparks) {
-      const age = Math.max(0,(time-spark.born)/lifetime)
-      const opacity = 1-age
-      const x = spark.x + spark.dx*age
-      const y = spark.y + spark.dy*age - 18*age*age
-      const r = .6 + 2*opacity
-      const color = spark.id%4 === 0 ? soft : hot
-      const halo = ctx.createRadialGradient(x,y,0,x,y,r*3.8)
-      halo.addColorStop(0,glow)
-      halo.addColorStop(1,glow+'00')
-      ctx.globalAlpha = .42*opacity
-      ctx.fillStyle = halo
-      ctx.fillRect(x-r*4,y-r*4,r*8,r*8)
-      if (spark.id%4 === 1) {
-        glint(x,y,r*2.5,.3*Math.sin(spark.id),color,opacity)
-      } else {
-        ctx.globalAlpha = opacity
-        ctx.fillStyle = color
-        ctx.beginPath()
-        ctx.arc(x,y,r*.72,0,Math.PI*2)
-        ctx.fill()
+    const copper = day ? '#a23c12' : '#ff915a'
+    const gold = day ? '#713519' : '#ffdb9d'
+    ctx.lineCap = 'round'
+    while (thread.length>1 && time-thread[0].time>=lifetime) thread.shift()
+    const head = thread.at(-1)
+    if (thread.length>1) {
+      const length = head.length-thread[0].length
+      const strength = Math.min(1,length/55)
+      let leftX=head.x, leftY=head.y, rightX=head.x, rightY=head.y
+      for (let i=thread.length-2;i>=0;i--) {
+        const p=thread[i], next=thread[i+1], prev=thread[i-1] || p
+        const u=(head.length-p.length)/length
+        const fade=strength*(1-u)*(1-Math.max(0,time-p.time)/lifetime)
+        // Offset both threads across the local direction of travel, like a folded ribbon.
+        const angle=Math.atan2(next.y-prev.y,next.x-prev.x)
+        const spread=strength*6.8*Math.sin(Math.PI*u)*Math.cos(5.8*u)
+        const dx=spread*Math.sin(angle), dy=-spread*Math.cos(angle)
+        const width=.55+1.9*fade
+        stroke(leftX,leftY,p.x+dx,p.y+dy,copper,3.5*width,.16*fade)
+        stroke(leftX,leftY,p.x+dx,p.y+dy,copper,width,fade)
+        stroke(rightX,rightY,p.x-dx,p.y-dy,gold,.72*width,.94*fade)
+        leftX=p.x+dx
+        leftY=p.y+dy
+        rightX=p.x-dx
+        rightY=p.y-dy
       }
     }
-    if (burst) {
-      const t = Math.max(0,(time-burst.born)/440)
-      if (t >= 1) burst = null
-      else {
-        const radius = 9+32*(1-(1-t)**3)
-        for (const scale of [1,.75]) {
-          ctx.globalAlpha = (1-t)*scale
-          ctx.strokeStyle = scale === 1 ? hot : soft
-          ctx.lineWidth = scale === 1 ? 1.8 : 1
-          ctx.beginPath()
-          ctx.arc(burst.x,burst.y,radius*scale,0,Math.PI*2)
-          ctx.stroke()
-        }
-        for (let i=0;i<9;i++) {
-          const a = Math.PI*2*i/9+.3
-          const d = radius*(1+(i%3)*.25)
-          glint(burst.x+d*Math.cos(a),burst.y+d*Math.sin(a),4,a,hot,1-t)
-        }
-      }
-    }
-    if (sparks.length || burst) frame = requestAnimationFrame(draw)
+    if (thread.length>1) frame = requestAnimationFrame(draw)
   }
 
-  function trail(x,y) {
-    const now = performance.now()
-    if (previous) {
-      const dx = x-previous.x, dy = y-previous.y
-      const distance = Math.hypot(dx,dy)
-      if (distance < 2) return
-      // Interpolate rapid movements and limit emission on high-polling mice.
-      const elapsed = now-previous.time
-      if (elapsed < 15 && distance < 10) return
-      const count = Math.min(8,Math.ceil(distance/13))
-      for (let i=1;i<=count;i++) {
-        const u = i/count
-        const id = serial++
-        sparks.push({
-          id, x:previous.x+dx*u, y:previous.y+dy*u,
-          dx:21*Math.cos(id*1.31), dy:24*Math.sin(id*3.47),
-          born:now-(1-u)*Math.min(32,elapsed)
-        })
-      }
-      if (sparks.length > 42) sparks.splice(0,sparks.length-42)
-      if (!frame) frame = requestAnimationFrame(draw)
-    }
-    previous = {x,y,time:now}
-  }
-
-  function hide() {
-    if (!active) return
-    active = false
-    document.body.classList.remove('copper-active')
-    cursor.classList.remove('pressed')
+  function clear() {
+    if (!thread.length) return
     cancelAnimationFrame(frame)
     frame = 0
-    previous = burst = null
-    sparks.length = 0
+    thread.length = 0
     ctx.clearRect(0,0,innerWidth,innerHeight)
   }
 
   function update(event) {
-    const {target,clientX:x,clientY:y} = event
-    if (event.pointerType !== 'mouse' || !(target instanceof Element) ||
-        target.closest(native) || document.querySelector('dialog[open]')) return hide()
-    const mode = target.closest('.enlarge') ? 'zoom' :
-      target.closest(previews) ? 'project' :
-      target.closest('a, button, summary') ? 'link' : 'default'
-    if (cursor.dataset.mode !== mode) cursor.dataset.mode = mode
-    tip.style.transform = 'translate3d('+x+'px,'+y+'px,0)'
-    if (!active) {
-      active = true
-      document.body.classList.add('copper-active')
-    }
-    trail(x,y)
+    if (event.pointerType !== 'mouse' || !(event.target instanceof Element) ||
+        event.target.closest(native) || document.querySelector('dialog[open]')) return clear()
+    trail(event.clientX,event.clientY)
   }
 
   function configure() {
-    hide()
+    clear()
     listeners?.abort()
     if (!enabled.matches) {
-      cursor.remove()
+      canvas.remove()
       canvas.width = canvas.height = 0
       return
     }
-    document.body.append(cursor)
+    document.body.append(canvas)
     resize()
     listeners = new AbortController()
     const options = {passive:true, signal:listeners.signal}
     addEventListener('resize',resize,options)
     addEventListener('pointermove',update,options)
-    // Scrolling may move a new link under a stationary mouse.
-    addEventListener('pointerover',event=>{if(active)update(event)},options)
-    addEventListener('pointerout',event=>{if(!event.relatedTarget)hide()},options)
-    addEventListener('pointerdown',event=>{
-      if (event.pointerType !== 'mouse' || event.button !== 0) return hide()
-      if (!active) return
-      cursor.classList.add('pressed')
-      burst = {x:event.clientX,y:event.clientY,born:performance.now()}
-      if (!frame) frame = requestAnimationFrame(draw)
-    },options)
-    addEventListener('pointerup',()=>cursor.classList.remove('pressed'),options)
-    addEventListener('keydown',event=>{if(event.key==='Tab')hide()},options)
-    for (const type of ['pointercancel','blur','dragstart','pagehide']) addEventListener(type,hide,options)
-    document.addEventListener('visibilitychange',hide,options)
+    addEventListener('pointerout',event=>{if(!event.relatedTarget)clear()},options)
+    for (const type of ['pointercancel','blur','dragstart','pagehide','keydown']) addEventListener(type,clear,options)
+    document.addEventListener('visibilitychange',clear,options)
   }
   enabled.addEventListener('change',configure)
   configure()

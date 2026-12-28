@@ -17,17 +17,21 @@ const routes={"featured-fluuz":"work/fluuz.html","featured-hyperhq":"work/hyperh
 function followLink(){const key=location.hash.slice(1);if(Object.hasOwn(routes,key))location.replace(routes[key])}
 followLink();addEventListener('hashchange',followLink)</script>
 <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=terminal1">
-<link rel="stylesheet" href="assets/sections.css?v=terminal1">
-<link rel="stylesheet" href="assets/cursor.css?v=fireflies">
-<script defer src="portfolio.js?v=terminal1"></script>
-<script defer src="assets/cursor.js?v=fireflies"></script>
+<link rel="stylesheet" href="style.css?v=copper2">
+<link rel="stylesheet" href="assets/sections.css?v=toolkit3">
+<link rel="stylesheet" href="assets/interactive.css?v=toolkit3">
+<link rel="stylesheet" href="assets/cursor.css?v=trails1">
+<script defer src="portfolio.js?v=copper2"></script>
+<script defer src="assets/terminal.js?v=copper2"></script>
+<script defer src="assets/monogram.js?v=copper2"></script><script defer src="assets/showcase.js?v=toolkit3"></script>
+<script defer src="assets/cursor.js?v=trails1"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a><header>
  <div class="wrap bar"><a class="brand" href="index.html" aria-label="Syed Usman Shah, home"><img src="assets/mark.svg" width="45" height="42" alt=""><span>Usman Shah</span></a>
  <nav id="nav" aria-label="Main"><a aria-current="page" href="index.html">Home</a><a  href="about.html">About</a><a  href="services.html">Services</a><a  href="projects.html">Projects</a><a  href="process.html">Process</a><a  href="faq.html">FAQ</a><a  href="contact.html">Contact</a></nav>
- <div class="actions"><button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+ <div class="actions"><button class="terminal-open" hidden aria-label="Open portfolio terminal" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Open terminal (Ctrl or Command + K)"><svg class="i i-terminal" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg><kbd>Ctrl K</kbd></button>
+ <button class="theme" aria-label="Use light mode" title="Change color theme"><svg class="i i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="i i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
  <a class="btn small" href="contact.html">Let’s talk <svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="i i-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
@@ -43,6 +47,13 @@ followLink();addEventListener('hashchange',followLink)</script>
   <a href="https://github.com/xkar3578" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="assets/icons/github.svg" alt="" width="22" height="22"></a>
   <a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm2 7v10h3V9zm1.5-4.8a1.78 1.78 0 1 0 0 3.56 1.78 1.78 0 0 0 0-3.56ZM10 9v10h3v-5.1c0-2.9 3.5-3.1 3.5 0V19h3v-6.3c0-4.5-4.9-4.9-6.5-2.4V9Z" fill-rule="evenodd"/></svg></a>
   <a href="mailto:scar3578@gmail.com" aria-label="Email Usman" title="Email"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg></a></div><span class="place"><svg class="i i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Faisalabad, Pakistan</span></div></div>
+ <div class="signature-art">
+   <div class="sculpture-space"><div class="copper-seal" aria-hidden="true">
+     <img src="assets/monogram.webp" alt="" width="640" height="640" decoding="async">
+     <canvas class="sculpture" width="640" height="640"></canvas>
+   </div></div>
+   <button class="spin-seal" hidden><svg class="i i-spin" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.1 8.1 0 1 1 1 7M4 4v6h6"/></svg> <span>Spin the S</span></button>
+ </div>
  </div>
  <a href="#introduction" class="descend" aria-label="Scroll to about me"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
 </section>
@@ -70,7 +81,181 @@ followLink();addEventListener('hashchange',followLink)</script>
       <div><a class="btn outline" href="services.html">Explore services<svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a class="btn " href="contact.html">Start a project<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
     </div>
   </section>
-  <section class="home-stack" aria-label="Technology and tools"><h2>Tools I work with</h2><div class="stack"><div class="wrap"><span><img src="assets/icons/angular.svg" height="31" width="31" alt="">Angular</span><span><img src="assets/icons/react.svg" height="31" width="31" alt="">React</span><span><img src="assets/icons/typescript.svg" height="31" width="31" alt="">TypeScript</span><span><img src="assets/icons/dotnet.svg" height="31" width="31" alt="">ASP.NET Core</span><span><img src="assets/icons/postgresql.svg" height="31" width="31" alt="">PostgreSQL</span><span><img src="assets/icons/shopify.svg" height="31" width="31" alt="">Shopify</span><span><img src="assets/icons/wordpress.svg" height="31" width="31" alt="">WordPress</span><span><img src="assets/icons/codex-color.svg" height="31" width="31" alt="">Codex</span><span><img src="assets/icons/claude-color.svg" height="31" width="31" alt="">Claude Code</span></div></div></section>
+  <section class="home-stack" id="tools" aria-label="Technology and tools">
+      <div class="wrap system">
+        <div class="section-title"><p class="over">My toolkit</p><h2>Tools I work with<span>.</span></h2></div>
+        <div class="orbits" role="group" aria-label="Choose a technology">
+          <div class="tool-map">
+            <svg class="orbit-path" viewBox="0 0 600 512" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbit-gold" x1="0" y1="0" x2=".3" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".28"/>
+                  <stop offset=".4" stop-color="currentColor" stop-opacity=".55"/>
+                  <stop offset=".74" stop-color="currentColor" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".87"/>
+                </linearGradient>
+                <radialGradient id="orbit-light">
+                  <stop stop-color="currentColor" stop-opacity=".68"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(300 244)">
+                <ellipse rx="268" ry="226" stroke="currentColor" stroke-opacity=".26" stroke-dasharray="1 8"/>
+                <ellipse rx="244" ry="205" stroke="url(#orbit-gold)" stroke-width="1.2"/>
+                <ellipse rx="202" ry="168" stroke="currentColor" stroke-opacity=".36" stroke-dasharray="2 7"/>
+                <g stroke="currentColor" stroke-opacity=".4" stroke-dasharray=".08 .92">
+                  <ellipse rx="215" ry="181" pathLength="96" stroke-width="3"/>
+                  <ellipse rx="219" ry="185" pathLength="24" stroke-width="7" stroke-dasharray=".018 .982"/>
+                </g>
+                <path d="M-244 0a244 205 0 1 1 488 0a244 205 0 1 1-488 0" pathLength="100" class="orbit-light" stroke="currentColor" stroke-linecap="round" stroke-dasharray=".2 32 1 16 .2 50.6" stroke-width="3"/>
+              </g>
+              <g transform="translate(300 310)">
+                <ellipse rx="144" ry="35" fill="url(#orbit-light)" opacity=".47"/>
+                <ellipse rx="111" ry="24" stroke="url(#orbit-gold)" stroke-opacity=".62"/>
+                <ellipse rx="91" ry="19" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse rx="77" ry="14" stroke="currentColor" stroke-opacity=".45"/>
+                <ellipse rx="52" ry="8" fill="url(#orbit-light)"/>
+              </g>
+            </svg>
+            <div class="orbit-glow" aria-hidden="true"></div>
+            <button type="button" aria-label="Angular" aria-pressed="true" aria-controls="tool-angular">
+              <img src="assets/icons/angular.svg" width="48" height="48" alt=""><span>Angular</span>
+            </button><button type="button" aria-label="React" aria-pressed="false" aria-controls="tool-react">
+              <img src="assets/icons/react.svg" width="48" height="48" alt=""><span>React</span>
+            </button><button type="button" aria-label="TypeScript" aria-pressed="false" aria-controls="tool-typescript">
+              <img src="assets/icons/typescript.svg" width="48" height="48" alt=""><span>TypeScript</span>
+            </button><button type="button" aria-label="ASP.NET Core" aria-pressed="false" aria-controls="tool-dotnet">
+              <img src="assets/icons/dotnet.svg" width="48" height="48" alt=""><span>ASP.NET Core</span>
+            </button><button type="button" aria-label="PostgreSQL" aria-pressed="false" aria-controls="tool-postgresql">
+              <img src="assets/icons/postgresql.svg" width="48" height="48" alt=""><span>PostgreSQL</span>
+            </button><button type="button" aria-label="Shopify" aria-pressed="false" aria-controls="tool-shopify">
+              <img src="assets/icons/shopify.svg" width="48" height="48" alt=""><span>Shopify</span>
+            </button><button type="button" aria-label="WordPress" aria-pressed="false" aria-controls="tool-wordpress">
+              <img src="assets/icons/wordpress.svg" width="48" height="48" alt=""><span>WordPress</span>
+            </button>
+          </div>
+          <p class="tool-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l13 5-5.7 2.3L13 21zM4 4l1.5 1.5M10 2v2M2 10h2M4 16l1.5-1.5M14.5 5.5 16 4"/></svg>Select a technology to see related projects</p>
+        </div>
+        <div class="tool-info">
+          <div class="tool-controls" hidden><button type="button" aria-label="Previous technology"><svg class="i i-left" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></svg></button><button type="button" aria-label="Next technology"><svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+          <div aria-live="polite" aria-atomic="true"><div class="tool-group" id="tool-angular">
+        <div class="tool-name"><h3>Angular</h3><span>3 projects</span></div>
+        <p>I built features for browsing game libraries and keeping theme edits safe when a connection drops.</p>
+        <div class="tool-examples ">
+          <a href="work/hyperspin.html" aria-label="HyperSpin case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hyperspin.webp" alt=""></span>
+            <span class="tool-link">HyperSpin<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/hyperhq.html" aria-label="HyperHQ case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hyperhq.webp" alt=""></span>
+            <span class="tool-link">HyperHQ<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/hypertheme.html" aria-label="HyperTheme Designer case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hypertheme.webp" alt=""></span>
+            <span class="tool-link">HyperTheme Designer<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-react">
+        <div class="tool-name"><h3>React</h3><span>4 projects</span></div>
+        <p>I build React dashboards for reviewing payments, managing inventory and comparing building costs.</p>
+        <div class="tool-examples compact">
+          <a href="work/spark-commerce.html" aria-label="Spark Commerce case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/spark-commerce.webp" alt=""></span>
+            <span class="tool-link">Spark Commerce<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/fluuz.html" aria-label="Fluuz case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/fluuz.webp" alt=""></span>
+            <span class="tool-link">Fluuz<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/mercado-express.html" aria-label="Mercado Express case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/mercado-express.webp" alt=""></span>
+            <span class="tool-link">Mercado Express<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/poco.html" aria-label="POCO Dashboard case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/poco.webp" alt=""></span>
+            <span class="tool-link">POCO Dashboard<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-typescript">
+        <div class="tool-name"><h3>TypeScript</h3><span>5 projects</span></div>
+        <p>I use TypeScript to keep data consistent across APIs, desktop apps and dashboards.</p>
+        <div class="tool-examples compact">
+          <a href="work/hyperspin.html" aria-label="HyperSpin case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hyperspin.webp" alt=""></span>
+            <span class="tool-link">HyperSpin<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/hyperhq.html" aria-label="HyperHQ case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hyperhq.webp" alt=""></span>
+            <span class="tool-link">HyperHQ<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/fluuz.html" aria-label="Fluuz case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/fluuz.webp" alt=""></span>
+            <span class="tool-link">Fluuz<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/hypertheme.html" aria-label="HyperTheme Designer case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hypertheme.webp" alt=""></span>
+            <span class="tool-link">HyperTheme Designer<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/buggernaut.html" aria-label="Buggernaut case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/buggernaut.webp" alt=""></span>
+            <span class="tool-link">Buggernaut<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-dotnet">
+        <div class="tool-name"><h3>ASP.NET Core</h3><span>5 projects</span></div>
+        <p>I build APIs for tasks like calculating totals by currency and filtering reports across buildings.</p>
+        <div class="tool-examples compact">
+          <a href="work/hyperspin.html" aria-label="HyperSpin case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/hyperspin.webp" alt=""></span>
+            <span class="tool-link">HyperSpin<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/fluuz.html" aria-label="Fluuz case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/fluuz.webp" alt=""></span>
+            <span class="tool-link">Fluuz<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/mercado-express.html" aria-label="Mercado Express case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/mercado-express.webp" alt=""></span>
+            <span class="tool-link">Mercado Express<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/poco.html" aria-label="POCO Dashboard case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/poco.webp" alt=""></span>
+            <span class="tool-link">POCO Dashboard<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/buggernaut.html" aria-label="Buggernaut case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/buggernaut.webp" alt=""></span>
+            <span class="tool-link">Buggernaut<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-postgresql">
+        <div class="tool-name"><h3>PostgreSQL</h3><span>1 project</span></div>
+        <p>Mercado Express uses PostgreSQL behind its shopping app and store dashboard.</p>
+        <div class="tool-examples single">
+          <a href="work/mercado-express.html" aria-label="Mercado Express case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/mercado-express.webp" alt=""></span>
+            <span class="tool-link">Mercado Express<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-shopify">
+        <div class="tool-name"><h3>Shopify</h3><span>2 projects</span></div>
+        <p>I built stores where shoppers can browse clothing by collection and books by subject.</p>
+        <div class="tool-examples ">
+          <a href="work/shine-in.html" aria-label="Shine In case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/shine-in.webp" alt=""></span>
+            <span class="tool-link">Shine In<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/brightshelf-books.html" aria-label="BrightShelf Books case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/brightshelf-books.webp" alt=""></span>
+            <span class="tool-link">BrightShelf Books<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div><div class="tool-group" id="tool-wordpress">
+        <div class="tool-name"><h3>WordPress</h3><span>4 projects</span></div>
+        <p>I use WordPress and WooCommerce to build searchable stores with mobile navigation and product filters.</p>
+        <div class="tool-examples compact">
+          <a href="work/same-day-trainers.html" aria-label="Same Day Trainers case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/same-day-trainers.webp" alt=""></span>
+            <span class="tool-link">Same Day Trainers<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/tested-peptides.html" aria-label="Tested Peptides case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/tested-peptides.webp" alt=""></span>
+            <span class="tool-link">Tested Peptides<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/next-day-needles.html" aria-label="Next Day Needles case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/next-day-needles.webp" alt=""></span>
+            <span class="tool-link">Next Day Needles<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a><a href="work/sila-pharma.html" aria-label="Sila Pharma case study">
+            <span class="tool-shot"><img loading="lazy" decoding="async" width="160" height="100" src="assets/screens/sila-pharma.webp" alt=""></span>
+            <span class="tool-link">Sila Pharma<svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          </a>
+        </div>
+      </div></div>
+          <a href="about.html#toolkit" class="tool-footer"><span>AI coding tools</span><strong><img alt="" width="21" height="21" src="assets/icons/codex-color.svg">Codex</strong><strong><img alt="" width="21" height="21" src="assets/icons/claude-color.svg">Claude Code</strong><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+      </div>
+    </section>
 <section class="wrap block process flow" id="process">
     <div class="section-title"><p class="over">How I work</p><h2>From first call to launch<span>.</span></h2></div>
     <ol><li><span>01</span><svg class="i i-search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6"/></svg><h3>Discover</h3><p>We pick a task your users need to finish and agree on what success looks like.</p></li><li><span>02</span><svg class="i i-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><h3>Build</h3><p>I connect the interface to real data and share a working version for feedback.</p></li><li><span>03</span><svg class="i i-test" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM8 12l3 3 5-6"/></svg><h3>Test</h3><p>I check the details that can break a release, from a failed upload to two people saving at once.</p></li><li><span>04</span><svg class="i i-launch" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h5v5c0 4-5 8-10 9l-4-4c1-5 5-10 9-10ZM7 10l-3 1-2 4 4-1m8 3-1 3-4 2 1-4m-5 0-2 3m13-12a1 1 0 1 0-2 0 1 1 0 1 0 2 0Z"/></svg><h3>Launch</h3><p>We review the release together. I document what changed and how to run it.</p></li></ol>
@@ -78,24 +263,47 @@ followLink();addEventListener('hashchange',followLink)</script>
   </section>
 <section class="wrap block picks" id="work">
     <div class="row"><div class="section-title"><p class="over">Selected work</p><h2>Apps and storefronts<span>.</span></h2></div><a class="textlink" href="projects.html">All 16 projects <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
-    <div class="pick-grid"><a class="pick" data-slug="hyperspin" href="work/hyperspin.html">
+    <div class="showcase" role="region" aria-label="Featured projects" aria-roledescription="carousel">
+    <div class="project-deck">
+      <div class="sheets"><a href="work/same-day-trainers.html" class="sheet" data-layer="0" data-slug="same-day-trainers" style="--case-image:case-same-day-trainers" aria-label="View Same Day Trainers case study">
+        <img loading="lazy" draggable="false" alt="Footwear banner and store navigation by brand and department" src="assets/screens/same-day-trainers.webp">
+      </a><a href="work/spark-commerce.html" class="sheet" data-layer="1" data-slug="spark-commerce" style="--case-image:case-spark-commerce" aria-label="View Spark Commerce case study">
+        <img loading="lazy" draggable="false" alt="Training and agency homepage with a diagram of selling platforms" src="assets/screens/spark-commerce.webp">
+      </a><a href="work/fluuz.html" class="sheet" data-layer="2" data-slug="fluuz" style="--case-image:case-fluuz" aria-label="View Fluuz case study">
+        <img loading="lazy" draggable="false" alt="Fluuz account dashboard and transaction charts" src="assets/screens/fluuz.webp">
+      </a></div>
+    </div>
+    <div class="deck-info"><div aria-live="polite" aria-atomic="true"><article class="deck-copy">
+        <h3>Same Day Trainers</h3><p>A UK footwear store with brand navigation, product search and delivery promotions.</p><ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>Divi</li></ul>
+        <a class="textlink" href="work/same-day-trainers.html">View case study <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </article><article class="deck-copy">
+        <h3>Spark Commerce</h3><p>A React website for people who want to learn online selling or hire an agency to manage their store.</p><ul class="tags"><li>React</li><li>JavaScript</li></ul>
+        <a class="textlink" href="work/spark-commerce.html">View case study <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </article><article class="deck-copy">
+        <h3>Fluuz</h3><p>A payments platform for onboarding customers, reviewing accounts and tracking transactions.</p><ul class="tags"><li>Next.js</li><li>React Native</li><li>ASP.NET Core</li></ul>
+        <a class="textlink" href="work/fluuz.html">View case study <svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </article></div>
+      <div class="deck-pager" hidden><button aria-label="Previous project"><svg class="i i-left" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></svg></button><span><b>01</b> / 03</span><button aria-label="Next project"><svg class="i i-right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+    <div class="pick-grid"><a class="pick" data-slug="hyperspin" style="--case-image:case-hyperspin" href="work/hyperspin.html">
         <div class="pick-image"><img src="assets/screens/hyperspin.webp" alt="HyperSpin’s system selection wheel over an arcade theme" loading="lazy" decoding="async"><span>Angular</span></div>
         <div><div><h3>HyperSpin</h3><p>Desktop game launcher</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      </a><a class="pick" data-slug="shine-in" href="work/shine-in.html">
+      </a><a class="pick" data-slug="shine-in" style="--case-image:case-shine-in" href="work/shine-in.html">
         <div class="pick-image"><img src="assets/screens/shine-in.webp" alt="Seasonal campaign with a link to shop the collection" loading="lazy" decoding="async"><span>Shopify</span></div>
         <div><div><h3>Shine In</h3><p>Fashion storefront</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      </a><a class="pick" data-slug="fluuz" href="work/fluuz.html">
-        <div class="pick-image"><img src="assets/screens/fluuz.webp" alt="Fluuz account dashboard and transaction charts" loading="lazy" decoding="async"><span>Next.js</span></div>
-        <div><div><h3>Fluuz</h3><p>Payments dashboard</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      </a><a class="pick" data-slug="spark-commerce" href="work/spark-commerce.html">
-        <div class="pick-image"><img src="assets/screens/spark-commerce.webp" alt="Training and agency homepage with a diagram of selling platforms" loading="lazy" decoding="async"><span>React</span></div>
-        <div><div><h3>Spark Commerce</h3><p>E-commerce academy</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      </a><a class="pick" data-slug="hyperhq" href="work/hyperhq.html">
+      </a><a class="pick" data-slug="hypertheme" style="--case-image:case-hypertheme" href="work/hypertheme.html">
+        <div class="pick-image"><img src="assets/screens/hypertheme.webp" alt="HyperTheme Designer with a selected layer and two animation tracks" loading="lazy" decoding="async"><span>Angular</span></div>
+        <div><div><h3>HyperTheme Designer</h3><p>Visual theme editor</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+      </a><a class="pick" data-slug="mercado-express" style="--case-image:case-mercado-express" href="work/mercado-express.html">
+        <div class="pick-image"><img src="assets/screens/mercado-express.webp" alt="Store inventory with sample products in the Mercado Express admin panel" loading="lazy" decoding="async"><span>React Native</span></div>
+        <div><div><h3>Mercado Express</h3><p>Grocery shopping app</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+      </a><a class="pick" data-slug="hyperhq" style="--case-image:case-hyperhq" href="work/hyperhq.html">
         <div class="pick-image"><img src="assets/screens/hyperhq.webp" alt="HyperHQ Systems with Sega Genesis selected and ROMs displayed as game boxes" loading="lazy" decoding="async"><span>Angular</span></div>
         <div><div><h3>HyperHQ</h3><p>Game library manager</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      </a><a class="pick" data-slug="same-day-trainers" href="work/same-day-trainers.html">
-        <div class="pick-image"><img src="assets/screens/same-day-trainers.webp" alt="Footwear banner and store navigation by brand and department" loading="lazy" decoding="async"><span>WordPress</span></div>
-        <div><div><h3>Same Day Trainers</h3><p>Footwear store</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+      </a><a class="pick" data-slug="poco" style="--case-image:case-poco" href="work/poco.html">
+        <div class="pick-image"><img src="assets/screens/poco.webp" alt="POCO building dashboard with property and floor area reports" loading="lazy" decoding="async"><span>React</span></div>
+        <div><div><h3>POCO Dashboard</h3><p>Property analytics</p></div><svg class="i i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
       </a></div>
   </section>
 <section class="wrap block offers" id="offer">
@@ -172,5 +380,6 @@ followLink();addEventListener('hashchange',followLink)</script>
   <div><h3>Get in touch</h3><p><svg class="i i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Faisalabad, Pakistan</p><a href="https://wa.me/923167403642" target="_blank" rel="noopener noreferrer" class="whatsapp" aria-label="Chat on WhatsApp at +92 316 7403642"><svg class="i i-whatsapp" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z"/></svg>+92 316 7403642</a><a href="mailto:scar3578@gmail.com"><svg class="i i-mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>scar3578@gmail.com</a><a href="https://www.linkedin.com/in/syed-usman-shah-4826a3286/" target="_blank" rel="noopener noreferrer" ><svg class="i i-chat" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Zm3 6h10M7 13h6"/></svg>LinkedIn</a></div>
  </div>
  <div class="wrap foot"><span>© 2026 Syed Usman Shah</span><a class="toTop" aria-label="Back to top" href="#top"><svg class="i i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a></div></footer>
+<script type="application/json" id="catalog">[{"slug":"hyperspin","title":"HyperSpin","stack":["Angular","ASP.NET Core","Electron","TypeScript"]},{"slug":"hyperhq","title":"HyperHQ","stack":["Angular","TypeScript","Electron"]},{"slug":"shine-in","title":"Shine In","stack":["Shopify"]},{"slug":"spark-commerce","title":"Spark Commerce","stack":["React","JavaScript"]},{"slug":"fluuz","title":"Fluuz","stack":["Next.js","React Native","ASP.NET Core","React","TypeScript","Expo","EF Core","SQL Server"]},{"slug":"mercado-express","title":"Mercado Express","stack":["React Native","React","ASP.NET Core","Expo modules","Redux","Vite","PostgreSQL"]},{"slug":"brightshelf-books","title":"BrightShelf Books","stack":["Shopify"]},{"slug":"same-day-trainers","title":"Same Day Trainers","stack":["WordPress","WooCommerce","Divi"]},{"slug":"hypertheme","title":"HyperTheme Designer","stack":["Angular","TypeScript","PixiJS"]},{"slug":"poco","title":"POCO Dashboard","stack":["React","ApexCharts","ASP.NET Core","Vite"]},{"slug":"tested-peptides","title":"Tested Peptides","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"next-day-needles","title":"Next Day Needles","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"buggernaut","title":"Buggernaut","stack":["Next.js","TypeScript","ASP.NET Core"]},{"slug":"hyperspeech","title":"HyperSpeech","stack":["C#",".NET","Text-to-speech","Windows","Linux"]},{"slug":"sila-pharma","title":"Sila Pharma","stack":["WordPress","WooCommerce","Elementor","WoodMart"]},{"slug":"checkpup","title":"CheckPup","stack":["Test ordering","Reports","API integration"]}]</script>
 </body>
 </html>

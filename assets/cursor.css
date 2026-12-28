@@ -1,58 +1,10 @@
-/* Hide the native cursor only after a mouse move with the star ready to draw. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  body.copper-active:not(:has(dialog[open])),
-  body.copper-active:not(:has(dialog[open])) :is(a,button:enabled,summary){
-    cursor:none;
-  }
-  body.copper-active:not(:has(dialog[open])) .copper-cursor{
-    display:block;
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    contain:strict;
-    pointer-events:none;
-    user-select:none;
-    z-index:100;
-    --spark:#ff9559;
-    --glint:#ffcf99;
-    --halo:#ff784280;
-  }
-  html[data-mode=light] body.copper-active:not(:has(dialog[open])) .copper-cursor{
-    --spark:#ae4617;
-    --glint:#603320;
-    --halo:#a13e1480;
-  }
-}
-.copper-cursor .fireflies{
-  position:absolute;
+.silk-trail {
+  position:fixed;
   inset:0;
   width:100%;
   height:100%;
+  z-index:100;
+  pointer-events:none;
+  user-select:none;
 }
-.copper-cursor .tip{
-  position:absolute;
-  top:0;
-  left:0;
-  width:0;
-  height:0;
-  will-change:transform;
-}
-.copper-cursor .tip::before{
-  content:"";
-  position:absolute;
-  inset:-28px;
-  background:radial-gradient(closest-side,var(--halo),transparent);
-}
-.copper-cursor svg{
-  position:absolute;
-  left:-18px;
-  top:-18px;
-  max-width:none;
-  overflow:visible;
-  transition:transform .18s var(--ease);
-}
-.copper-cursor .hover-star{opacity:0;transition:opacity .14s}
-.copper-cursor:not([data-mode=default]) .hover-star{opacity:1}
-.copper-cursor:not([data-mode=default]) svg{transform:scale(1.21)}
-.copper-cursor.pressed .tip svg{transform:scale(.79);transition-duration:.08s}
-@media print{.copper-cursor{display:none!important}}
+@media print { .silk-trail { display:none } }
