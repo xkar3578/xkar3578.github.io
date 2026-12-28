@@ -6,6 +6,8 @@ const root = path.dirname(__dirname)
 const dist = path.join(root, 'dist')
 const origin = new URL(process.env.URL || 'https://syedusmanshah.netlify.app').origin
 
+// Start with empty generated output so removed pages and assets stay removed.
+fs.rmSync(dist, {recursive:true, force:true})
 fs.mkdirSync(path.join(dist, 'work'), {recursive:true})
 for (const name of ['assets', 'portfolio.js', 'style.css', 'Syed-Usman-Shah-CV.pdf']) {
   fs.cpSync(path.join(root, name), path.join(dist, name), {recursive:true})
