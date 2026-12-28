@@ -10,7 +10,7 @@ const whatsappNumber = '+92 316 7403642'
 const base = 'https://xkar3578.github.io/'
 const inbox = process.env.INQUIRY_ENDPOINT || 'https://formsubmit.co/ajax/'+email
 if(process.env.INQUIRY_ENDPOINT&&!/^https:\/\/[a-z0-9.-]+(:\d+)?\/api\/inquiries$/i.test(inbox))throw Error('Invalid INQUIRY_ENDPOINT')
-const sections = {index:'Home',about:'About',services:'Services',projects:'Projects',process:'Process',clients:'Clients',faq:'FAQ',contact:'Contact'}
+const sections = {index:'Home',about:'About',services:'Services',projects:'Projects',process:'Process',faq:'FAQ',contact:'Contact'}
 const paths = {
   whatsapp:'M4 17a9.6 9.6 0 1 1 3.6 3.5L2 22zM8 7c-1.8 1.3-1.1 3.8.6 6.1 1.9 2.4 5.5 4.5 7.6 3.1l.9-1.6-3-1.5-1.1 1.1a8 8 0 0 1-3.4-3.5l1-1.2L9.3 7z',
   search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6',
@@ -59,7 +59,7 @@ const nav = active => `<a class="skip" href="#main">Skip to content</a><header>
  <a class="btn small" href="${prefix}contact.html">Let’s talk ${icon('up')}</a>
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">${icon('menu')}${icon('x')}</button></div></div><div class="progress" aria-hidden="true"></div></header>`
 const footer = active => `<footer>
- ${panorama()}
+ ${backdrop()}
  ${active==='contact'||active==='index'?'':`<div class="end wrap"><div><p class="over">Get in touch</p><h2>Let’s work together<span>.</span></h2></div>${link('contact.html','Start a conversation')}</div>`}
  <div class="wrap directory">
   <div>${brand()}<p>Full-stack development for online stores, business tools and apps.</p>${social()}</div>
@@ -68,7 +68,7 @@ const footer = active => `<footer>
   <div><h3>Get in touch</h3><p>${icon('pin')}Faisalabad, Pakistan</p>${whatsappLink(true)}<a href="mailto:${email}">${icon('mail')}${email}</a>${external(linkedin,icon('chat')+'LinkedIn')}</div>
  </div>
  <div class="wrap foot"><span>© 2026 Syed Usman Shah</span><a class="toTop" aria-label="Back to top" href="#top">${icon('top')}</a></div></footer>`
-const redirects = {...Object.fromEntries(['fluuz','hyperhq','hyperspin','hypertheme','mercado-express'].map(id=>['featured-'+id,'clients.html#featured-'+id])),...Object.fromEntries(projects.map(p=>[p.slug,'work/'+p.slug+'.html'])),projects:'projects.html',toolkit:'about.html#toolkit',about:'about.html',contact:'contact.html',services:'services.html',faq:'faq.html'}
+const redirects = {...Object.fromEntries(['fluuz','hyperhq','hyperspin','hypertheme','mercado-express'].map(id=>['featured-'+id,'work/'+id+'.html'])),...Object.fromEntries(projects.map(p=>[p.slug,'work/'+p.slug+'.html'])),projects:'projects.html',toolkit:'about.html#toolkit',about:'about.html',contact:'contact.html',services:'services.html',faq:'faq.html'}
 function write(file,title,desc,body,active=file){
   prefix=file.includes('/')?'../':''
   const pageTitle = (file==='index'?'Syed Usman Shah · Senior Full-Stack Developer':title+' · Syed Usman Shah')
@@ -91,12 +91,11 @@ const routes=${JSON.stringify(redirects)}
 function followLink(){const key=location.hash.slice(1);if(Object.hasOwn(routes,key))location.replace(routes[key])}
 followLink();addEventListener('hashchange',followLink)`:''}</script>
 <link rel="preload" href="${prefix}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}style.css?v=home2">
-<link rel="stylesheet" href="${prefix}assets/sections.css?v=home3">
+<link rel="stylesheet" href="${prefix}style.css?v=terminal1">
+<link rel="stylesheet" href="${prefix}assets/sections.css?v=terminal1">
 <link rel="stylesheet" href="${prefix}assets/cursor.css?v=fireflies">
-<script defer src="${prefix}portfolio.js?v=home2"></script>
+<script defer src="${prefix}portfolio.js?v=terminal1"></script>
 <script defer src="${prefix}assets/cursor.js?v=fireflies"></script>
-${file==='index'?'<script defer src="assets/monogram.js"></script>':''}
 </head>
 <body class="${active==='index'?'home':'page-'+active}">
 ${nav(active)}
@@ -109,7 +108,7 @@ ${footer(active)}
 
 const logos = [['angular','Angular'],['react','React'],['typescript','TypeScript'],['dotnet','ASP.NET Core'],['postgresql','PostgreSQL'],['shopify','Shopify'],['wordpress','WordPress'],['codex-color','Codex'],['claude-color','Claude Code']]
 const stack = () => `<div class="stack"><div class="wrap">${logos.map(([file,label])=>`<span><img src="assets/icons/${file}.svg" height="31" width="31" alt="">${label}</span>`).join('')}</div></div>`
-const intro = (name,title,lead) => `<section class="intro">${panorama()}<div class="wrap"><p class="over">${name}</p><h1>${title}<span>.</span></h1><p class="lead">${lead}</p></div></section>`
+const intro = (name,title,lead) => `<section class="intro">${backdrop()}<div class="wrap"><p class="over">${name}</p><h1>${title}<span>.</span></h1><p class="lead">${lead}</p></div></section>`
 const tags = items => `<ul class="tags">${items.map(t=>`<li>${t}</li>`).join('')}</ul>`
 const demo = p => demos[p.slug] ? `<a class="watch" href="${prefix}assets/demos/${p.slug}.mp4" data-demo="${p.title}" data-description="${demos[p.slug]}" aria-label="Watch ${p.title} demo">${icon('play')}Watch demo</a>` : ''
 const pic = p => `assets/screens/${p.slug}.webp`
@@ -119,7 +118,7 @@ const views = {
  hypertheme:['Animation timeline','Playback','HyperTheme’s live playback preview for a sample arcade theme','Layer editor','Editing an arcade layer and opacity settings in HyperTheme Designer'],
  buggernaut:['Reports','Submission form','Creating a report with steps to reproduce an issue'],
  checkpup:['Homepage','Test kit','The public CheckPup dog wellness test kit page'],
- hyperlist:['ROM review','Collection defaults','Choosing default themes for game collections'],
+
  hyperspeech:['Announcements','Voice controls','HyperSpeech controls for voice depth, effects, speed and volume'],
  fluuz:['Dashboard','Account review','Fluuz bank account review with sample account statuses'],
  'mercado-express':['Inventory','Product editor','Editing an inventory item in Mercado Express'],
@@ -138,16 +137,9 @@ const card = (p,priority=false) => `<article data-categories="${p.types.join(' '
 <div class="cover capture" data-slug="${p.slug}">${p.website?devices(p,priority):`<img src="${pic(p)}" ${priority?'':'loading="lazy"'} alt="${p.screen[0]}">`}<span class="count">${(views[p.slug].length+1)/2} screens</span></div>
 <div class="card-title"><h3>${p.title}</h3>${icon('up')}</div>
 <p>${p.summary}</p>${tags(p.tags)}</a></article>`
-function panorama() {
-  return `<div class="landscape" aria-hidden="true">
-   <img class="sky night" src="${prefix}assets/twilight.webp" alt="" width="1923" height="818" fetchpriority="high">
-   <img class="sky day" src="${prefix}assets/dawn.webp" alt="" width="1923" height="818" fetchpriority="low">
-   <div class="starlight"><i></i><i></i><i></i></div>
-  </div>`
+function backdrop() {
+  return `<div class="backdrop" aria-hidden="true"><img src="${prefix}assets/terminal.webp" width="1774" height="887" alt="" fetchpriority="high"></div>`
 }
-const artwork = `<div class="art" aria-hidden="true">
-  <div class="slabs"><div class="float"><canvas class="sculpture" width="640" height="640"></canvas><img src="assets/monogram.webp" fetchpriority="high" alt="" width="850" height="850"></div></div>
-</div>`
 const serviceId = {browser:0,mobile:1,server:2,desktop:3,shop:4,wordpress:5}
 const serviceList = () => `<div class="services">${services.map(([name,symbol,text,tools,examples])=>{
   const id = 'service-'+serviceId[symbol]
@@ -155,15 +147,8 @@ const serviceList = () => `<div class="services">${services.map(([name,symbol,te
   const inquiry = `<a href="contact.html?service=${symbol}">Discuss ${symbol==='shop'?'a Shopify project':symbol==='wordpress'?'a WordPress project':'this service'}${icon('up')}</a>`
   return `<article class="service" data-offer="${symbol}" id="${id}"><div class="svc-icon">${icon(symbol)}</div><div class="svc-name"><h3>${name}</h3><small>${tools}</small></div><div><p>${text}</p><div class="examples">${links}</div><div class="examples brief">${inquiry}</div></div></article>${symbol==='browser'?home.webDetails():''}`
 }).join('')}</div>`
-const clients = () => `<section class="clients wrap block" id="clients">
- <div class="client-intro"><h2>Working with founders<span>.</span></h2>
- <p class="lead">I work directly with founders in the U.S. We use written updates and working demos to make decisions across time zones.</p>
- <a class="textlink" href="contact.html">Discuss a project ${icon('right')}</a></div>
- <div class="client-list"><h3>Clients I’ve worked with</h3>
- <ul><li><span aria-hidden="true">CJ</span>Chris Jackson</li><li><span aria-hidden="true">Y</span>Yassar</li></ul></div>
-</section>`
 const timeline = () => `<div class="timeline">
- <div><small>2022 — Present</small><h3>Senior Full-Stack Developer</h3><p>Web, mobile and desktop software for clients in the U.S.</p></div>
+ <div><small>6+ years of experience</small><h3>Senior Full-Stack Developer</h3><p>I build web, mobile and desktop software for product teams.</p></div>
  <div><small>March 2021 — January 2025</small><h3>BS in Computer Science</h3><p>Riphah International University, Faisalabad</p></div>
 </div>`
 const portrait = () => fs.existsSync(path.join(root,'assets/usman.jpg'))
@@ -174,59 +159,23 @@ const questions = (list,open=false)=>list.map(([q,a],i)=>`<details name="faq" ${
 const quickFaqs=()=>`<section class="wrap block home-faq"><div><h2>Before we start<span>.</span></h2>
  <a class="textlink" href="faq.html">All questions ${icon('right')}</a></div>
  <div>${questions([faqs[0],faqs[2],faqs[3],faqs[4]])}</div></section>`
-const featured = [
- ['fluuz','I connected bank account approvals to the payments API and grouped transactions by currency so reviewers can see each balance separately.'],
- ['hyperhq','I helped players organize games from Steam and local files in one collection, with controls for their menus and artwork.'],
- ['hyperspin','I fixed missing search results and improved how players browse previews and launch games on Windows and Linux.'],
- ['hypertheme','I helped creators keep editing offline. When the connection returns, the editor resumes uploads in order and flags conflicting edits.'],
- ['mercado-express','I built inventory and basket tools for store managers, then connected product recommendations to the mobile shopping app.']
-].map(([slug,copy])=>({ ...projects.find(p=>p.slug===slug),copy }))
-const webPicks = websites.slice(0,4)
-const webShowcase = () => `<section class="wrap block sites" id="websites">
- <div class="row"><h2>Websites &amp; stores<span>.</span></h2>
- <a class="textlink" href="projects.html#websites">All ${websites.length} websites ${icon('right')}</a></div>
- <div class="site-tour">
-  <div class="site-stage">
-   ${webPicks.map((p,i)=>`<a class="site-preview" data-slug="${p.slug}" href="work/${p.slug}.html" aria-label="View ${p.title} case study" ${i?'hidden':''}>${devices(p)}</a>`).join('')}
-  </div>
-  <div class="site-list">${webPicks.map((p,i)=>`<div class="site-item">
-   <button type="button" aria-pressed="${!i}" aria-label="Preview ${p.title}"><span>${p.title}</span><small>${p.tags[0]==='WordPress'?'WooCommerce':p.tags[0]}</small></button>
-   <a href="work/${p.slug}.html" aria-label="Open ${p.title} case study">${icon('up')}</a>
-  </div>`).join('')}</div>
- </div>
-</section>`
-const showcase = () => `<div class="showcase">
- <div class="display" data-slug="${featured[0].slug}">
-  <div class="frames">${featured.map((p,i)=>`<div class="frame ${!i?'current':''}" data-slug="${p.slug}"><a class="shot" href="work/${p.slug}.html" aria-label="View ${p.title}"><img src="${pic(p)}" alt="" loading="lazy" decoding="async"></a></div>`).join('')}</div>
-  <div class="sequence" role="group" aria-label="Featured projects">${featured.map((p,i)=>`<button class="${i?'':'current'}" type="button" aria-label="Show ${p.title}" aria-current="${i===0}" data-slug="${p.slug}"></button>`).join('')}</div>
- </div>
- <div class="chapters">
- ${featured.map((p,i)=>`<article class="chapter" data-slug="${p.slug}" id="featured-${p.slug}">
- <div class="still" data-slug="${p.slug}"><img src="${pic(p)}" loading="lazy" alt="${p.screen[0]}"></div>
- <div class="pitch"><p class="kind">${p.sector}</p>
- <h3>${p.title}</h3><p class="desc">${p.copy}</p>
- ${tags(p.tags)}<div class="project-actions">${link('work/'+p.slug+'.html','Case study','up','outline')}${demo(p)}</div></div></article>`).join('')}
- </div>
-</div>`
-write('index','','Syed Usman Shah, senior full-stack developer in Faisalabad. Explore web, mobile and desktop projects. Services include Shopify and WordPress development.',()=>`
+write('index','','Syed Usman Shah, senior full-stack developer with 6+ years of experience. Explore web, mobile and desktop projects. Services include Shopify and WordPress development.',()=>`
 <section class="hero">
- ${panorama()}
+ ${backdrop()}
  <div class="wrap stage">
  <div class="greeting">
  <p class="hello"><span></span>Senior Full-Stack Developer</p>
  <h1 aria-label="Syed Usman Shah"><span class="line"><b>Syed Usman</b></span> <span class="line"><b>Shah<span>.</span></b></span></h1>
- <p class="lead">I build online stores, customer apps and the dashboards your team runs every day.</p>
+ <p class="lead">I have 6+ years of experience building web and mobile apps, online stores and dashboards.</p>
  <div class="buttons">${link('#work','View projects','right')}${link('#offer','What I offer','right','outline')}</div>
  <div class="meta">${social()}<span class="place">${icon('pin')}Faisalabad, Pakistan</span></div></div>
- ${artwork}</div>
+ </div>
  <a href="#introduction" class="descend" aria-label="Scroll to about me">${icon('top')}</a>
 </section>
 ${home.about()}
 ${home.approach()}
 ${home.selected()}
 ${home.offers()}
-${home.stories()}
-${home.brands()}
 ${quickFaqs()}
 ${home.getInTouch()}`)
 
@@ -234,14 +183,6 @@ write('process','Process','How I plan, build, test and deliver websites and soft
 ${intro('Process','How we’ll work together','You’ll see a working version early and know what to expect at each stage. Here’s how I take a project from an idea to a release.')}
 ${home.processDetails()}
 <div class="wrap more"><a class="textlink" href="faq.html">Read the FAQ ${icon('right')}</a></div>`)
-
-write('clients','Clients','Explore my work with founders, including storefronts, web apps and desktop software.',()=>`
-${intro('Clients','Client work','I work with founders and product teams on everything from a first storefront to a new feature in an established app.')}
-${clients()}
-${webShowcase()}
-<section class="wrap block featured" id="work"><div class="row"><h2>Inside the apps<span>.</span></h2>
-<a class="textlink" href="projects.html">All ${projects.length} projects ${icon('right')}</a></div>
-${showcase()}</section>`)
 
 write('projects','Projects','Explore Shopify stores, WordPress websites, React projects and web, mobile and desktop applications by Syed Usman Shah.',()=>`
 ${intro('Portfolio','My projects','Explore the seven websites I built independently, from fashion storefronts to an e-commerce academy, alongside my work on web, mobile and desktop apps.')}
@@ -253,12 +194,12 @@ ${intro('Services','What I offer','I can launch your store, build a business web
 <section class="wrap detail-services">${serviceList()}</section>
 <div class="wrap more"><a class="textlink" href="faq.html">Questions about working together? ${icon('right')}</a></div>`)
 
-write('about','About','My background, engineering work since 2022 and toolkit, including Codex and Claude Code.',()=>`
-${intro('About me','Syed Usman Shah','I’m a senior full-stack developer based in Faisalabad, Pakistan. I’ve been building software professionally since 2022.')}
+write('about','About','Full-stack developer with 6+ years of experience building applications and online stores. Explore my work and development tools.',()=>`
+${intro('About me','Syed Usman Shah','I’m a senior full-stack developer based in Faisalabad, Pakistan. I build web, mobile and desktop applications, from the first API endpoint to the final screen.')}
 <div class="wrap bio" id="approach">
   <div>${portrait()}<h2>What I look for<span>.</span></h2>
-  <p>I like projects where the hard part is easy to miss. What happens to an unsaved theme if the internet drops? What if two people edit the same game collection at once?</p>
-  <p>Those questions shaped my work on <a href="work/hypertheme.html">HyperTheme Designer</a> and <a href="work/hyperlist.html">HyperList</a>. I also developed <a href="projects.html#websites">seven websites independently</a>, including two Shopify stores, four WooCommerce stores and a React site for an e-commerce academy.</p>
+  <p>I like projects where the hard part is easy to miss. What happens to an unsaved theme if the internet drops? How does a player find a game if a search result ranks below zero?</p>
+  <p>Those questions shaped my work on <a href="work/hypertheme.html">HyperTheme Designer</a> and <a href="work/hyperspin.html">HyperSpin</a>. I also developed <a href="projects.html#websites">seven websites independently</a>, including two Shopify stores, four WooCommerce stores and a React site for an e-commerce academy.</p>
   ${link('projects.html','See my work','right','outline')}</div>
   ${timeline()}
 </div>${home.approach()}
@@ -300,7 +241,7 @@ projects.forEach((p,i)=>write('work/'+p.slug,p.title,p.summary,()=>{
  const next=projects[(i+1)%projects.length]
 
  return `<div class="wrap story">
- <div class="case-scene" aria-hidden="true">${panorama()}</div>
+ <div class="case-scene" aria-hidden="true">${backdrop()}</div>
  <a class="back" href="../projects.html">${icon('left')} All projects</a>
  <div class="casehead"><div><p class="over">${p.sector}</p><h1>${p.title}<span>.</span></h1><p class="lead">${p.summary}</p></div>
  <div class="project-actions">${demo(p)}${p.url?external(p.url,(p.slug==='hypertheme'?'View documentation':'Visit website')+icon('up'),'class="btn outline"'):''}</div></div>

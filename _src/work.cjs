@@ -1,5 +1,3 @@
-// Add client feedback only with the speaker's approved wording and credit.
-const testimonials = []
 const demos = {
   hyperhq:'Expanding groups and selecting an arcade system in Wheel Manager. Local build with sample collections.',
   hyperspin:'Moving between titles on the HyperSpin game wheel. Local renderer with a sample library.',
@@ -31,11 +29,6 @@ const cases = {
     challenge:'Store staff need to prepare their catalog while customers need to discover relevant items. Both experiences depend on the same product data.',
     result:'Staff manage products and baskets on the web. Shoppers see related products in the mobile app.'
   },
-  hyperlist:{
-    title:'Two editors, one collection',
-    challenge:'A contributor can leave a draft open while a teammate publishes an update. Reopening old work should preserve the newer changes and respect who can edit.',
-    result:'The API checks access and revision together, preventing an older draft from silently replacing a newer one.'
-  },
   poco:{
     title:'Comparing buildings on the same terms',
     challenge:'Property managers need charts, tables and downloaded reports to reflect the same building selection, from occupancy through to costs.',
@@ -57,4 +50,4 @@ const cases = {
     result:'Owners can review results, recommendations and upcoming checkups in the same dashboard.'
   }
 }
-module.exports = {cases, demos, testimonials}
+module.exports = {cases, demos}

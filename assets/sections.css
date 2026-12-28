@@ -18,8 +18,6 @@
   #nav a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
   .home header:has(.shown){background:var(--bg)}
 }
-footer .landscape{opacity:.3}
-footer .landscape::after{background:linear-gradient(to top,var(--bg),transparent 76%)}
 footer .end{padding-block:calc(.74 * var(--gap))}
 .home .directory,.page-contact .directory{border-top:none}
 .directory{display:grid;grid-template-columns:1.5fr .72fr 1fr 1fr;gap:5%;padding-block:64px;border-top:1px solid var(--line)}
@@ -33,15 +31,14 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .foot{display:flex;justify-content:space-between;padding-block:18px}
 .foot .toTop{border:1px solid var(--outline);width:40px;height:40px}
 
-/* The homepage keeps the landscape and copper ribbon from the original site. */
 .home{--gap:clamp(76px,7.25vw,110px)}
 .home :is(.block,.reach) h2,.page-about .flow h2{font-size:clamp(38px,3.95vw,60px);text-wrap:balance;letter-spacing:-.05em}
 .home .block,.home .reach,.home-stack .wrap{max-width:1170px}
 .section-title .over{margin-bottom:15px;font-size:12px;color:var(--brand)}
-:is(.profile,.flow,.stories) .section-title{text-align:center}
-:is(.profile,.flow,.stories) .over{justify-content:center}
-:is(.profile,.flow,.stories) .over::after{content:"";width:25px;height:2px;background:currentColor}
-.profile-grid,.pick-grid,.platform-list,.outcomes{margin-top:clamp(30px,3.3vw,52px)}
+:is(.profile,.flow) .section-title{text-align:center}
+:is(.profile,.flow) .over{justify-content:center}
+:is(.profile,.flow) .over::after{content:"";width:25px;height:2px;background:currentColor}
+.profile-grid,.pick-grid,.platform-list{margin-top:clamp(30px,3.3vw,52px)}
 .profile-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
 .profile-grid article,.figures>*{border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.5vw,36px);background:linear-gradient(150deg,var(--panel),transparent 130%)}
 .profile-grid article{grid-column:span 7}
@@ -109,9 +106,9 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .pick>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px}
 .pick h3{font-size:clamp(21px,1.7vw,25px);letter-spacing:-.04em}
 .pick p{font-weight:450;color:var(--sub);margin-top:7px;font-size:15px}
-.pick .i,.slide-controls button,.ways a:not(.btn)>.i:last-child{width:39px;height:39px;border-radius:50%;padding:10px;background:var(--bg);border:1px solid var(--line)}
+.pick .i,.ways a:not(.btn)>.i:last-child{width:39px;height:39px;border-radius:50%;padding:10px;background:var(--bg);border:1px solid var(--line)}
 .pick:is(:hover,:focus-visible),.brand-wall a:is(:hover,:focus-visible){border-color:var(--brand)}
-.pick:is(:hover,:focus-visible) .i,.slide-controls button:hover,.ways a:not(.btn):hover>.i:last-child{background:var(--brand);color:var(--bg)}
+.pick:is(:hover,:focus-visible) .i,.ways a:not(.btn):hover>.i:last-child{background:var(--brand);color:var(--bg)}
 
 /* Alternating technology and service pairings. */
 .offers{border-top:1px solid var(--line)}
@@ -131,7 +128,7 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .emblem .i,.platform li .i{color:color-mix(in srgb,var(--ink) 80%,white)}
 [data-mode=light] :is(.emblem,.platform li) .i{color:color-mix(in srgb,var(--ink) 55%,black)}
 .platform h3{font-size:clamp(32px,3vw,44px)}
-.platform p,.other-offers p,.web-specialties p,.brand-work>div>p,.reach>div>p,.outcome>div>p:last-of-type{font-size:18px;font-weight:460;line-height:1.65;margin-top:17px;color:var(--sub)}
+.platform p,.other-offers p,.web-specialties p,.reach>div>p{font-size:18px;font-weight:460;line-height:1.65;margin-top:17px;color:var(--sub)}
 .platform ul{margin:24px 0 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .platform li{display:flex;align-items:center;gap:8px;font-size:15px}
 .platform li .i{background:color-mix(in srgb,var(--ink) 15%,transparent);stroke-width:3;border-radius:50%;padding:4px;width:21px;height:21px}
@@ -146,49 +143,6 @@ footer .end{padding-block:calc(.74 * var(--gap))}
 .web-specialties a:last-child{color:var(--accent)}
 
 /* Each slide shows the original screen and its documented outcome. */
-.home .stories{max-width:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--panel) 66%,var(--bg)),transparent);border-block:1px solid var(--line)}
-.stories>.wrap{max-width:1100px}
-.outcome{display:grid;grid-template-columns:1.07fr 1fr;gap:20px}
-/* Size the carousel to its tallest story so the arrows stay under the pointer. */
-.outcomes.interactive>[aria-live]{display:grid}
-.outcomes.interactive .outcome{grid-area:1/1}
-.outcome[hidden]{visibility:hidden;pointer-events:none}
-.outcomes:not(.interactive) .outcome+.outcome{margin-top:24px}
-.outcome-image,.outcome>div{border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.outcome-image{background:radial-gradient(ellipse at top left,#ffffff66,transparent),linear-gradient(135deg,var(--tint),var(--dark));display:grid;place-items:center;overflow:hidden;padding:7%}
-.outcome-image img{border-radius:8px;box-shadow:0 14px 38px #0004}
-.outcome>div{padding:clamp(26px,3vw,46px);background:linear-gradient(135deg,var(--panel),var(--bg));display:flex;flex-direction:column;align-items:start;justify-content:center}
-.outcome h3{font-size:clamp(28px,2.65vw,38px);line-height:1.15;text-wrap:balance}
-.outcome>div>p:first-child{color:var(--accent);font:550 17px Space,DM,sans-serif;margin-bottom:14px}
-.outcome>div>p:last-of-type{margin-bottom:24px}
-.outcome .textlink{font-size:15px}
-.slide-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:17px;margin-top:32px}
-.slide-controls button{border-color:var(--outline);width:45px;height:45px;display:grid;place-items:center}
-.slide-controls i{height:3px;width:min(20vw,170px);border-radius:6px;background:var(--line);overflow:hidden}
-.slide-controls i::after{content:"";display:block;width:100%;height:100%;transform:scaleX(var(--fraction));transform-origin:left;background:var(--brand)}
-.slide-controls span{font:550 15px Space,DM,sans-serif}
-.slide-controls span:last-of-type{color:var(--muted)}
-.brand-work,.reach{display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
-.brand-stats{display:flex;justify-content:space-between;max-width:410px;gap:13px;border-top:1px solid var(--line);padding-top:22px;margin:28px 0}
-.brand-stats a{font-size:14px;font-weight:500;color:var(--sub)}
-.brand-stats strong{display:block;font:650 38px/1.2 Space,DM,sans-serif;color:var(--fg)}
-.brand-stats a:hover strong{color:var(--accent)}
-.brand-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(85px,7vw,108px);gap:12px;grid-auto-flow:dense}
-.brand-wall a{display:grid;place-items:center;background:color-mix(in srgb,var(--panel) 72%,transparent);border:1px solid var(--line);border-radius:13px;padding:8px;color:var(--sub)}
-.brand-wall a:is(:hover,:focus-visible){color:var(--fg);background:var(--panel)}
-.brand-wall span{font:700 clamp(16px,1.6vw,24px)/1.05 Space,DM,sans-serif;text-align:center;letter-spacing:-.04em}
-.brand-wall small{display:block;font:600 .61em/1.1 DM,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
-.brand-wall .i{margin:0 auto 6px}
-.brand-wall [data-slug=shine-in]{grid-row:span 2}
-.brand-wall [data-slug=shine-in] span{font:500 clamp(15px,1.4vw,21px) Georgia,serif;text-transform:uppercase;letter-spacing:.09em}
-.brand-wall [data-slug=brightshelf-books] span{font-family:Georgia,serif;letter-spacing:-.03em}
-.brand-wall [data-slug=same-day-trainers]{grid-column:span 2}
-.brand-wall [data-slug=same-day-trainers] span{font-style:italic;text-transform:uppercase;font-weight:950;font-family:DM,sans-serif;letter-spacing:-.03em}
-.brand-wall [data-slug=same-day-trainers] small{display:inline;font:inherit;letter-spacing:inherit}
-.brand-wall [data-slug=sila-pharma] span{font-size:29px;letter-spacing:.08em;text-transform:uppercase}
-.brand-wall [data-slug=sila-pharma] small{font-size:.45em;letter-spacing:.27em}
-.brand-wall [data-slug=next-day-needles] span{font-family:DM,sans-serif;font-weight:900;font-style:italic}
-.brand-wall [data-slug=tested-peptides] span{letter-spacing:.025em;text-transform:uppercase}
 .reach{margin-bottom:var(--gap);grid-template-columns:1.05fr .95fr;padding:clamp(32px,5vw,72px);gap:9%}
 .reach .place{display:flex;font-size:15px;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .ways{display:grid;gap:12px}
@@ -218,8 +172,6 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .emblem{aspect-ratio:1}
   .pick-grid{gap:16px}
   .reach{gap:5%;grid-template-columns:1fr 1fr}
-  .brand-work{gap:4%}
-  .brand-wall{gap:8px}
 }
 @media (max-width:960px){
   .profile-grid{gap:14px}
@@ -237,16 +189,10 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .platform{gap:4%;grid-template-columns:1fr 1.2fr}
   .platform:nth-child(even){grid-template-columns:1.2fr 1fr}
   .platform h3{font-size:30px}
-  .platform p,.brand-work>div>p,.outcome>div>p:last-of-type{font-size:16px}
+  .platform p{font-size:16px}
   .platform ul{grid-template-columns:1fr;gap:9px;margin:17px 0 22px}
   .emblem{aspect-ratio:.87}
   .emblem img{width:47%}
-  .outcome{grid-template-columns:1fr 1fr;gap:12px}
-  .brand-work{grid-template-columns:1fr;gap:32px}
-  .brand-work>div>p{max-width:51ch}
-  .brand-wall span{font-size:22px}
-  .brand-wall [data-slug=shine-in] span{font-size:20px}
-  .brand-wall{grid-auto-rows:108px;gap:12px}
   .ways a{padding:14px 13px;font-size:16px;gap:10px}
   .ways a:not(.btn)>.i:last-child{width:30px;height:30px;padding:7px}
   .ways a:not(.btn)>.i:first-child{width:32px;height:32px;padding:7px}
@@ -285,7 +231,7 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .pick h3{font-size:20px}
   .pick .i{width:31px;height:31px;padding:7px}
   .offers .lead,.other-offers p,.reach>div>p{font-size:16px}
-  .platform,.platform:nth-child(even),.outcome,.reach{grid-template-columns:1fr;gap:24px}
+  .platform,.platform:nth-child(even),.reach{grid-template-columns:1fr;gap:24px}
   .platform:nth-child(even) .emblem{order:0}
   .emblem{aspect-ratio:1.42;width:100%}
   .emblem img{width:29%}
@@ -295,17 +241,6 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .platform h3{font-size:clamp(27px,6.5vw,34px)}
   .platform li{font-size:14px;gap:6px}
   .platform li .i{width:18px;height:18px;padding:3px}
-  .outcome{gap:0;grid-template-rows:auto 1fr}
-  .outcome .outcome-image{border-radius:17px 17px 0 0;aspect-ratio:1.76;padding:6% 10%}
-  .outcome-image img{height:100%;width:100%;object-fit:contain;min-height:0}
-  .outcome>div{border-radius:0 0 17px 17px;padding:24px}
-  .slide-controls:not([hidden]){margin-top:22px}
-  .brand-wall{grid-auto-rows:82px;gap:8px}
-  .brand-wall a{padding:6px}
-  .brand-wall span,.brand-wall [data-slug=shine-in] span{font-size:clamp(13px,3.7vw,21px)}
-  .brand-wall [data-slug=sila-pharma] span{font-size:clamp(15px,4.7vw,23px)}
-  .brand-stats a{font-size:13px}
-  .brand-stats strong{font-size:32px}
   .reach{padding:28px 22px}
   .reach .place{font-size:14px}
   .directory{grid-template-columns:.9fr 1.1fr;gap:26px 15px;padding-block:37px}
@@ -336,21 +271,14 @@ footer .end{padding-block:calc(.74 * var(--gap))}
   .expertise li{gap:7px;font-size:14px}
   .expertise li b{font-size:12px}
   .platform li{font-size:13px}
-  .brand-wall a{padding:3px}
-  .brand-wall small{letter-spacing:.05em}
-  .brand-wall [data-slug=same-day-trainers] small{letter-spacing:inherit}
   .ways a:not(.btn)>.i:last-child{display:none}
   .ways a{font-size:15px}
   .directory>div>a:not(.brand){font-size:13px}
 }
 @media (prefers-reduced-motion:no-preference){
   .expertise.shown li span::after{animation:beam .94s var(--ease) .15s backwards}
-  .pick-image img,.emblem img,.outcome-image img,.brand-wall span{transition:transform .64s var(--ease)}
-  .pick:is(:hover,:focus-visible) img,.outcome-image:hover img{transform:scale(1.055)}
-  .brand-wall a:hover span{transform:translateY(-3px)}
+  .pick-image img,.emblem img{transition:transform .64s var(--ease)}
+  .pick:is(:hover,:focus-visible) img{transform:scale(1.055)}
   .emblem:is(:focus-visible,:hover) img{transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.08)}
-  .outcome:not([hidden])>div{animation:arrive .52s var(--ease) backwards}
-  .outcome:not([hidden]) img{animation:photo-in .65s var(--ease) backwards}
-  .slide-controls i::after{transition:transform .5s var(--ease)}
   .reveal:focus-within{opacity:1;animation:none}
 }

@@ -62,62 +62,6 @@ if($('.filters')){
   filter()
 }
 
-const siteButtons=[...document.querySelectorAll('.site-item button')]
-const sitePreviews=[...document.querySelectorAll('.site-preview')]
-function showWebsite(i){
-  siteButtons.forEach((b,index)=>{
-    b.setAttribute('aria-pressed',String(i===index))
-    sitePreviews[index].hidden=index!==i
-  })
-}
-siteButtons.forEach((button,i)=>{
-  button.onclick=()=>showWebsite(i)
-  button.parentNode.onpointerenter=e=>{if(e.pointerType==='mouse')showWebsite(i)}
-  button.onfocus=()=>showWebsite(i)
-  button.onkeydown=e=>{
-    if(!['ArrowUp','ArrowDown'].includes(e.key))return
-    e.preventDefault()
-    siteButtons[(i+(e.key==='ArrowUp'?-1:1)+siteButtons.length)%siteButtons.length].focus()
-  }
-})
-
-const outcomes=$('.outcomes')
-if(outcomes){
-  const slides=[...outcomes.querySelectorAll('.outcome')]
-  const controls=outcomes.querySelector('.slide-controls')
-  const [prev,next]=controls.querySelectorAll('button')
-  let current=0
-  function selectSlide(index){
-    current=(index+slides.length)%slides.length
-    slides.forEach((slide,i)=>slide.hidden=i!==current)
-    controls.querySelector('span').textContent=String(current+1).padStart(2,'0')
-    controls.style.setProperty('--fraction',(current+1)/slides.length)
-  }
-  prev.onclick=()=>selectSlide(current-1)
-  next.onclick=()=>selectSlide(current+1)
-  outcomes.addEventListener('keydown',event=>{
-    if(!['ArrowRight','ArrowLeft'].includes(event.key))return
-    event.preventDefault()
-    const direction=event.key==='ArrowLeft'?-1:1
-    if(!controls.contains(event.target))(direction<0?prev:next).focus({preventScroll:true})
-    selectSlide(current+direction)
-  })
-  let touch
-  outcomes.addEventListener('touchstart',e=>{
-    touch=e.touches.length===1?e.touches[0]:null
-  },{passive:true})
-  outcomes.addEventListener('touchend',e=>{
-    if(!touch)return
-    const dx=e.changedTouches[0].clientX-touch.clientX
-    const dy=e.changedTouches[0].clientY-touch.clientY
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.8)selectSlide(current+(dx<0?1:-1))
-    touch=null
-  },{passive:true})
-  selectSlide(0)
-  controls.hidden=slides.length<2
-  if(!controls.hidden)outcomes.classList.add('interactive')
-}
-
 const expand=$('.enlarge')
 if(expand){
   const viewer=document.createElement('dialog')
@@ -351,12 +295,7 @@ for(const button of document.querySelectorAll('.btn')){
   motion.addEventListener('change',reset)
 }
 
-// Keep the page in normal document flow. The large preview follows the chapter in view.
-const chapters=[...document.querySelectorAll('.chapter')]
-const frames=[...document.querySelectorAll('.frame')]
-const indicators=[...document.querySelectorAll('.sequence button')]
-const display=$('.display')
-const stills=[...document.querySelectorAll('.still,.cards .capture')]
+const stills=[...document.querySelectorAll('.cards .capture')]
 const inView=new Set()
 const footer=$('footer')
 
@@ -370,15 +309,8 @@ if ('IntersectionObserver' in window) {
   },{rootMargin:'80px'})
   stills.forEach(el=>watchImages.observe(el))
 }
-indicators.forEach((button,i)=>{
-  button.onclick=()=>{
-    const bounds=chapters[i].getBoundingClientRect()
-    scrollTo({top:scrollY+bounds.top+bounds.height/2-innerHeight*.52-24,behavior:motion.matches?'smooth':'instant'})
-  }
-})
-
 // The artwork moves separately from the text so the reading position stays steady.
-for (const surface of document.querySelectorAll('.frames,.cards .capture,.still,.emblem')){
+for (const surface of document.querySelectorAll('.cards .capture,.emblem')){
   function neutral(){
     surface.style.removeProperty('--rx')
     surface.style.removeProperty('--ry')
@@ -396,9 +328,7 @@ for (const surface of document.querySelectorAll('.frames,.cards .capture,.still,
   motion.addEventListener('change',neutral)
 }
 const hero=$('.hero')
-const desktop=matchMedia('(min-width:950px) and (min-height:620px)')
 const clamp=n=>Math.min(1,Math.max(0,n))
-let active=-1
 let scheduled=false
 const header=$('header')
 const intro=$('.intro,.case-scene')
@@ -424,26 +354,6 @@ function syncScroll(){
     hero.classList.toggle('past',bounds.bottom<0)
     if(bounds.bottom>0)hero.style.setProperty('--drift',clamp(-bounds.top/bounds.height).toFixed(4))
   }
-  if(!desktop.matches||!chapters.length)return
-  const rects=chapters.map(c=>c.getBoundingClientRect())
-  const center=innerHeight*.52+24
-  let next=rects.findIndex(r=>r.bottom>center)
-  if(next===-1)next=chapters.length-1
-  if(next!==active){
-    frames.forEach((frame,i)=>{
-      frame.classList.toggle('current',next===i)
-      frame.inert=next!==i
-      frame.classList.toggle('earlier',i<next)
-      indicators[i].classList.toggle('current',next===i)
-      indicators[i].setAttribute('aria-current',String(next===i))
-    })
-    display.dataset.slug=frames[next].dataset.slug
-    active=next
-  }
-  const current=rects[active]
-  const position=clamp((center-current.top)/current.height)
-  display.style.setProperty('--pan',(2*position-1).toFixed(3))
-  display.style.setProperty('--through',(position*100).toFixed(1)+'%')
 }
 function scheduleScroll(){
   if(scheduled)return
@@ -469,11 +379,11 @@ function initializeMotion(){
       observer.unobserve(entry.target)
     }
   },{rootMargin:'0px 0px -3% 0px'})
-  const elements=document.querySelectorAll('.stack span,.featured .row,.pitch,.frames,.still,.cover,.site-stage,.service,.timeline>div,.skills>div,.client-intro,.client-list,.client-list li,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.portrait,.profile-grid>*,.brief-banner,.pick,.emblem,.brand-wall,.reach,.milestones section')
+  const elements=document.querySelectorAll('.stack span,.cover,.service,.timeline>div,.skills>div,.block h2,.end,.casecopy>div,.casecopy aside,.contact form,.faqs details,.process li,.home-faq details,.portrait,.profile-grid>*,.brief-banner,.pick,.emblem,.reach,.milestones section')
   elements.forEach(el=>{
     const offset=el.closest('.stack')?[...el.parentElement.children].indexOf(el)*.055:
       el.matches('.pick')&&innerWidth>900?[...el.parentElement.children].indexOf(el)%3*.07:
-      el.matches('.client-list li,.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:
+      el.matches('.service,.process li')?[...el.parentElement.children].indexOf(el)*.06:
       el.closest('article:nth-child(even)')&&el.matches('.cover')&&innerWidth>740 ? .09 : 0
     el.style.setProperty('--lag',offset+'s')
     el.classList.add('reveal')

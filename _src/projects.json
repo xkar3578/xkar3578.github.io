@@ -102,26 +102,6 @@
     ]
   },
   {
-    "slug": "hyperlist",
-    "title": "HyperList",
-    "summary": "A shared workspace for editing, reviewing and publishing game collections.",
-    "tags": [
-      "Angular",
-      "ASP.NET Core",
-      "Redis"
-    ],
-    "content": [
-      [
-        "Resuming a draft",
-        "I built Angular features that let contributors reopen a draft, review imported games and change their order. Viewers can inspect a collection without editing it."
-      ],
-      [
-        "Protecting a newer revision",
-        "If two editors start from the same revision, the second save could overwrite the first. I added permission and revision checks to the ASP.NET Core API and tested publishing with SQL Server and Redis. I also wrote Playwright tests for the editor."
-      ]
-    ]
-  },
-  {
     "slug": "poco",
     "title": "POCO Dashboard",
     "summary": "A property dashboard for comparing building costs, occupied space, vacancies and parking.",

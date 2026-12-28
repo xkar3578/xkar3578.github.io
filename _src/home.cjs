@@ -1,5 +1,4 @@
-const {projects,websites} = require('./content.cjs')
-const {cases,testimonials} = require('./work.cjs')
+const {projects} = require('./content.cjs')
 const find = slug => projects.find(p=>p.slug===slug)
 const steps = [
   ['search','Discover','We pick a task your users need to finish and agree on what success looks like.',
@@ -16,9 +15,9 @@ const steps = [
    'Release notes and a handover guide for the people maintaining the product.']
 ]
 const platforms = [
-  {id:'angular', title:'Angular applications', key:'browser', focus:'Web applications', example:'hyperlist',
-    description:'I build tools for teams working with shared data. In HyperList, I made sure an old draft couldn’t overwrite a teammate’s newer changes.',
-    features:['Typed forms','Shared editing','API integration','Browser testing']},
+  {id:'angular', title:'Angular applications', key:'browser', focus:'Web applications', example:'hypertheme',
+    description:'I build editing tools that keep working when the connection drops. In HyperTheme Designer, I helped creators recover drafts and resume uploads after a restart.',
+    features:['Offline drafts','Drag and drop','API integration','Browser testing']},
   {id:'react', title:'React applications', key:'browser', focus:'Interactive dashboards', example:'poco',
     description:'I turn complex reports into dashboards people can explore. In POCO, property managers can filter buildings and export the figures they’re looking at.',
     features:['Reusable components','Data visualization','Search and filters','Report exports']},
@@ -33,17 +32,6 @@ const work = [
   ['hyperspin','Desktop game launcher'],['shine-in','Fashion storefront'],['fluuz','Payments dashboard'],
   ['spark-commerce','E-commerce academy'],['hyperhq','Game library manager'],['same-day-trainers','Footwear store']
 ]
-// Reserve each screenshot's aspect ratio so lazy loading can't move the controls under the mouse.
-const outcomes = [
-  ['hypertheme',1680,988],['brightshelf-books',1584,990],
-  ['mercado-express',1633,837],['hyperlist',1725,1070]
-]
-const wordmarks = {
-  'shine-in':'Shine In', 'brightshelf-books':'BrightShelf <small>Books</small>', 'spark-commerce':'Spark <small>Commerce</small>',
-  'same-day-trainers':'Same Day <small>Trainers</small>', 'next-day-needles':'Next Day <small>Needles</small>',
-  'sila-pharma':'Sila <small>Pharma</small>', 'tested-peptides':'Tested <small>Peptides</small>'
-}
-
 module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,stack,serviceId})=>{
   const textLink=(href,title)=>`<a class="textlink" href="${href}">${title} ${icon('right')}</a>`
   const heading=(label,title)=>`<div class="section-title"><p class="over">${label}</p><h2>${title}${title.endsWith('?')?'':'<span>.</span>'}</h2></div>`
@@ -59,7 +47,7 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
         ${textLink('about.html','More about me')}
       </article>
       <div class="figures">
-        <div>${icon('code')}<strong>2022</strong><p>First year as a professional developer</p></div>
+        <div>${icon('code')}<strong>6+</strong><p>years of experience</p></div>
         <a href="projects.html">${icon('layers')}<strong>${projects.length}</strong><p>Projects in my portfolio ${icon('up')}</p></a>
       </div>
       <article class="expertise">
@@ -119,36 +107,6 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
     <h3>${p.title}</h3><p>${p.description}</p>
     ${textLink('work/'+p.example+'.html','See '+find(p.example).title)}<a href="contact.html?service=browser">Discuss a project ${icon('up')}</a></section>`).join('')}</div>`
 
-  // Publish only credited client feedback. Until then the slides describe the
-  // outcome of each case study in the developer's voice.
-  const stories=()=>`<section class="block stories" id="clients" aria-label="Client projects">
-    <div class="wrap">
-      ${heading('Client projects','What changed for users')}
-      <div class="outcomes" role="region" aria-roledescription="carousel" aria-label="Project outcomes">
-        <div aria-live="polite" aria-atomic="true">${outcomes.map(([slug,width,height],i)=>{
-          const p=find(slug)
-          return `<article class="outcome" role="group" aria-label="${i+1} of ${outcomes.length}">
-            <a class="outcome-image" data-slug="${slug}" href="work/${slug}.html"><img src="${pic(p)}" alt="${p.screen[0]}" loading="lazy" style="width:100%;aspect-ratio:auto ${width}/${height}"></a>
-            <div><p>${p.title}</p><h3>${cases[slug].title}</h3><p>${cases[slug].result}</p>
-              ${textLink('work/'+slug+'.html','Read case study')}</div>
-          </article>`
-        }).join('')}</div>
-        <div class="slide-controls" hidden><button type="button" aria-label="Previous project">${icon('left')}</button>
-          <span>01</span><i aria-hidden="true"></i><span>${String(outcomes.length).padStart(2,'0')}</span>
-          <button type="button" aria-label="Next project">${icon('right')}</button>
-        </div>
-      </div>
-      ${testimonials.length?`<div class="quotes"><h2>Words from founders<span>.</span></h2>${testimonials.map(({text,credit})=>`<figure><blockquote>“${text}”</blockquote><figcaption>${credit}</figcaption></figure>`).join('')}</div>`:''}
-    </div>
-  </section>`
-  const brands=()=>`<section class="wrap block brand-work" id="websites">
-    <div>${heading('Client work','Brands I’ve built for')}
-      <p>From a fashion label to an online bookstore, I built each of these seven websites independently.</p>
-      <div class="brand-stats">${[['Shopify','Shopify stores'],['WordPress','WordPress sites'],['React','React site']].map(([key,label])=>`<a href="${key==='React'?'work/spark-commerce.html':'projects.html#'+key.toLowerCase()}"><strong>${websites.filter(p=>p.tags[0]===key).length}</strong>${label}</a>`).join('')}</div>
-      ${textLink('clients.html','Explore client work')}
-    </div>
-    <div class="brand-wall">${websites.map(p=>`<a href="work/${p.slug}.html" data-slug="${p.slug}" aria-label="View ${p.title} case study"><span>${p.slug==='brightshelf-books'?icon('book'):p.slug==='spark-commerce'?icon('bolt'):''}${wordmarks[p.slug]}</span></a>`).join('')}</div>
-  </section>`
   const getInTouch=()=>`<section class="wrap reach">
     <div>${heading('Get in touch','What are you building?')}
     <p>Send me a few details about your project, the people it’s for and where you need help.</p>
@@ -160,5 +118,5 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,s
       ${link('contact.html','Start a project','right')}
     </div>
   </section>`
-  return {about,approach,processDetails,selected,offers,webDetails,stories,brands,getInTouch}
+  return {about,approach,processDetails,selected,offers,webDetails,getInTouch}
 }

@@ -2,11 +2,11 @@
 
 [Portfolio](https://syedusmanshah.netlify.app/) · [GitHub](https://github.com/xkar3578) · [LinkedIn](https://www.linkedin.com/in/syed-usman-shah-4826a3286/)
 
-I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers 17 projects, including [seven websites I built independently](projects.html#websites).
+I’m a senior full-stack developer in Faisalabad, Pakistan, with 6+ years of experience. My portfolio covers 16 projects, including [seven websites I built independently](projects.html#websites).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/night.jpg">
-  <img src="docs/day.jpg" width="100%" alt="The portfolio homepage with a metallic S above a mountain lake at dawn">
+  <img src="docs/day.jpg" width="100%" alt="Portfolio homepage for Syed Usman Shah with a close-up of TypeScript code">
 </picture>
 
 ## Project guide
@@ -18,7 +18,6 @@ I’m a senior full-stack developer in Faisalabad, Pakistan. My portfolio covers
 | [Fluuz](work/fluuz.html) | Connected account reviews to the API and grouped transaction totals by currency | Next.js, React Native, ASP.NET Core, SQL Server |
 | [Mercado Express](work/mercado-express.html) | Built related-product suggestions from the API to the mobile screen | React Native, React, ASP.NET Core, PostgreSQL |
 | [HyperTheme Designer](work/hypertheme.html) | Worked on draft recovery, upload retries and animation timing | Angular, TypeScript, PixiJS |
-| [HyperList](work/hyperlist.html) | Protected newer revisions from conflicting saves and tested the editor | Angular, ASP.NET Core, SQL Server, Redis, Playwright |
 | [POCO Dashboard](work/poco.html) | Added building filters and improved cost reports, charts and exports | React, Vite, ApexCharts, ASP.NET Core |
 | [Buggernaut](work/buggernaut.html) | Fixed video attachments in bug reports and restored notifications | Next.js, TypeScript, ASP.NET Core |
 | [HyperSpeech](work/hyperspeech.html) | Built a plugin that announces game titles and stops speaking when the selection changes | C#, .NET, text-to-speech |
@@ -34,11 +33,11 @@ I also built test ordering and report screens for [CheckPup](work/checkpup.html)
 
 ## Screenshots and demos
 
-The homepage features six [selected projects](index.html#work) and a [directory of seven brands](index.html#websites). The [Clients page](clients.html) pairs five application demos and case studies with four [interactive website previews](clients.html#websites). The seven website galleries include desktop and mobile screenshots, plus four additional catalog and service views. Each case study links to the live site.
+The homepage features six [selected projects](index.html#work). Browse [all projects](projects.html) or [filter by website](projects.html#websites). The seven website galleries include desktop and mobile screenshots, plus four additional catalog and service views. Each website case study links to the live site.
 
 Three short recordings show local builds with sample data. Watch [HyperHQ’s Wheel Manager](assets/demos/hyperhq.mp4), [the HyperSpin game wheel](assets/demos/hyperspin.mp4) and [HyperTheme Designer’s animation preview](assets/demos/hypertheme.mp4).
 
-The application galleries contain another 24 screenshots. HyperHQ opens on the Systems screen with Sega Genesis selected and the ROM covers visible. Collection rules and the Wheel Manager use example data. HyperSpin opens on the Atari 7800 system wheel, followed by the local game wheel renderer with sample titles and two search views. HyperTheme Designer shows editing, playback and the animation timeline. HyperSpeech shows the plugin configuration in the local HyperHQ settings component. Two public [CheckPup](https://checkpup.com/) pages show the product and ordering process.
+The application galleries contain another 22 screenshots. HyperHQ opens on the Systems screen with Sega Genesis selected and the ROM covers visible. Collection rules and the Wheel Manager use example data. HyperSpin opens on the Atari 7800 system wheel, followed by the local game wheel renderer with sample titles and two search views. HyperTheme Designer shows editing, playback and the animation timeline. HyperSpeech shows the plugin configuration in the local HyperHQ settings component. Two public [CheckPup](https://checkpup.com/) pages show the product and ordering process.
 
 ## Local preview
 
@@ -54,22 +53,21 @@ If the destination address or site origin changes, submit a test inquiry and act
 
 To use a separate backend, set `INQUIRY_ENDPOINT` to an HTTPS URL ending in `/api/inquiries` before rebuilding. The endpoint should accept JSON fields `name`, `email`, `type` and `message`, and return `{"ok":true}` after saving a message. Allow requests from the exact portfolio origin.
 
-## Services and clients
+## Services and process
 
 The homepage highlights Angular, React, Shopify and WordPress with links into [Services](services.html). All six services include examples and links to preselected project briefs. The technology counts come from the project data. A single project can use more than one technology.
 
-The [Process page](process.html) describes what happens at each milestone. The homepage carousel pairs screenshots with documented project outcomes. The [Clients page](clients.html) describes collaboration in my own words.
+The [Process page](process.html) describes what happens at each milestone.
 
 ## Editing
 
-- Edit [_src/websites.json](_src/websites.json) for the seven websites, their links, screenshots and CV summaries. The first four appear in the interactive preview on the Clients page.
-- Edit [_src/projects.json](_src/projects.json) for application copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds application case studies, video descriptions and the optional list of approved quotations. Each quote needs a `text` and a `credit` field.
+- Edit [_src/websites.json](_src/websites.json) for the seven websites, their links, screenshots and CV summaries.
+- Edit [_src/projects.json](_src/projects.json) for application copy and [_src/content.cjs](_src/content.cjs) for metadata, services and FAQs. [_src/work.cjs](_src/work.cjs) holds application case studies and video descriptions.
 - To use a portrait in the introduction and About page, add `assets/usman.jpg` and rebuild. Both sections use the Copper monogram by default.
 - Edit [_src/build.cjs](_src/build.cjs) for shared layouts and [_src/home.cjs](_src/home.cjs) for homepage sections, project selections, platform details and the process. Run `node _src/build.cjs` from the repository root after changing the source. The checked-in HTML is ready for GitHub Pages.
-- [style.css](style.css) and [assets/sections.css](assets/sections.css) define both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, the outcome carousel, the scrolling showcase, pointer effects and the project brief form.
-- [monogram.js](assets/monogram.js) builds the 3D ribbon and its reflective material in WebGL. It stops drawing offscreen. The homepage uses [the still image](assets/monogram.webp) if WebGL is unavailable or visitors prefer reduced motion.
+- [style.css](style.css) and [assets/sections.css](assets/sections.css) define both Copper themes, responsive layouts, page transitions and reduced motion support. [portfolio.js](portfolio.js) handles navigation, filtering, galleries, video dialogs, pointer effects and the project brief form.
 - [cursor.js](assets/cursor.js) and [cursor.css](assets/cursor.css) draw the Fireflies pointer on desktop. The star tracks the mouse directly. Copper sparks follow it, links brighten the star and clicks send out a short burst. Touch, reduced motion, forced colors, editable fields and dialogs keep the system cursor.
-- The light and dark themes use matching sunrise and twilight landscapes. Project artwork responds to pointer movement and scroll position. On the Clients page, the five controls beneath the desktop preview jump to specific projects.
+- The background uses a close-up of a code editor in [terminal.webp](assets/terminal.webp). Project artwork responds to pointer movement and scroll position.
 - Keep existing project slugs stable. The homepage forwards previous fragment links to the new project pages. The PDF at the site root remains available to external profiles through their existing direct links.
 
 ## Tests

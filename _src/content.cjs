@@ -6,7 +6,7 @@ const categories = {
   fluuz: ['Payments', 'Web', 'Mobile', 'APIs'],
   'mercado-express': ['E-commerce', 'Web', 'Mobile', 'APIs','E-commerce'],
   hypertheme: ['Creative tools', 'Web'],
-  hyperlist: ['Collaboration', 'Web', 'APIs'],
+
   poco: ['Property analytics', 'Web', 'APIs'],
   buggernaut: ['Issue tracking', 'Web', 'APIs'],
   hyperspeech: ['Accessibility', 'Desktop'],
@@ -16,7 +16,7 @@ const extras = {
   hyperspin:['TypeScript'],
   fluuz:['React', 'TypeScript', 'Expo', 'EF Core', 'SQL Server'],
   'mercado-express':['Expo modules','Redux','Vite','PostgreSQL'],
-  hyperlist:['SQL Server','Playwright'],
+
   poco:['Vite'],
   hyperspeech:['Windows','Linux']
 }
@@ -26,7 +26,7 @@ const screens = {
   hypertheme:['HyperTheme Designer with a selected layer and two animation tracks','HyperTheme Designer running locally with sample artwork and animation tracks'],
   buggernaut:['Buggernaut reports with votes and issue status','Local Buggernaut build with sample reports'],
   checkpup:['CheckPup’s public website and wellness kit','Public CheckPup pages shown for product context. Personal wellness reports are private.'],
-  hyperlist:['ROM catalog with five games in the review tray','Local HyperList build with sample catalog entries'],
+
   hyperspeech:['Speech controls for title announcements, voice and description delay','HyperHQ’s configuration panel loaded locally with the HyperSpeech plugin settings'],
   fluuz:['Fluuz account dashboard and transaction charts','Local Fluuz dashboard with sample data'],
   'mercado-express':['Store inventory with sample products in the Mercado Express admin panel','Local Mercado Express admin panel with sample products'],
@@ -51,11 +51,11 @@ const projects = [
   ...applications.slice(6,8), ...websites.slice(6), ...applications.slice(8)
 ]
 const services = [
-  ['Web applications','browser','I build dashboards, customer portals and editing tools. I connect the interface to your data and make tasks like reviewing a payment or publishing a collection easy to follow.','Angular · React · Next.js',['spark-commerce','hyperlist','poco']],
+  ['Web applications','browser','I build dashboards, customer portals and editing tools. I connect the interface to your data and make tasks like reviewing a payment or publishing a collection easy to follow.','Angular · React · Next.js',['spark-commerce','hypertheme','poco']],
   ['Shopify stores','shop','I build storefronts with custom product pages, collection filters and reusable theme sections. You can change products and promotions in the Shopify editor.','Liquid · Theme development',['shine-in','brightshelf-books']],
   ['WordPress websites','wordpress','I build business websites and WooCommerce stores with searchable catalogs, mobile navigation and pages your team can update.','WooCommerce · Divi · Elementor',['same-day-trainers','next-day-needles','tested-peptides','sila-pharma']],
   ['Mobile apps','mobile','I build cross-platform apps and connect them to the same services your team uses on the web. I work on flows like onboarding, product discovery and checkout.','React Native · Expo · Redux',['mercado-express','fluuz']],
-  ['Backend & APIs','server','I design endpoints, model how records relate and test what happens when access changes or two people update the same record. I also work on existing APIs and integrations.','ASP.NET Core · SQL Server · PostgreSQL',['hyperlist','buggernaut']],
+  ['Backend & APIs','server','I design endpoints, model how records relate and test what happens when access changes or two people update the same record. I also work on existing APIs and integrations.','ASP.NET Core · SQL Server · PostgreSQL',['fluuz','buggernaut']],
   ['Desktop software','desktop','I build desktop interfaces and plugins for Windows and Linux. My work includes launching games, managing artwork and announcing titles as players browse.','Electron · TypeScript · C#',['hyperhq','hyperspin','hyperspeech']]
 ]
 const faqs = [
