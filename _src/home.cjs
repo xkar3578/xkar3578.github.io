@@ -61,8 +61,7 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,l
     <div class="brief-banner"><div><h3>Have a project in mind?</h3><p>Tell me what you want people to be able to do.</p></div>
       <div>${link('services.html','Explore services','right','outline')}${link('contact.html','Start a project')}</div>
     </div>
-  </section>
-  ${toolkit()}`
+  </section>`
 
   const toolkit=()=>{
     const tech=logos.filter(([,name])=>projects.some(p=>p.stack.includes(name)))
@@ -209,5 +208,5 @@ module.exports = ({icon,link,external,email,linkedin,whatsappLink,portrait,pic,l
       ${link('contact.html','Start a project','right')}
     </div>
   </section>`
-  return {about,approach,processDetails,selected,offers,webDetails,getInTouch}
+  return {about,toolkit,approach,processDetails,selected,offers,webDetails,getInTouch}
 }

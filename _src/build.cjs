@@ -173,7 +173,7 @@ write('index','','Syed Usman Shah, senior full-stack developer with 6+ years of 
  <div class="greeting">
  <p class="hello"><span></span>Senior Full-Stack Developer</p>
  <h1 aria-label="Syed Usman Shah"><span class="line"><b>Syed Usman</b></span> <span class="line"><b>Shah<span>.</span></b></span></h1>
- <p class="lead">I have 6+ years of experience building web and mobile apps, online stores and dashboards.</p>
+ <p class="lead">I build scalable web and mobile applications, intuitive dashboards and high-performing online stores. With 6+ years of experience, I help businesses turn ideas into production-ready software.</p>
  <div class="buttons">${link('#work','View projects','right')}${link('#offer','What I offer','right','outline')}</div>
  <div class="meta">${social()}<span class="place">${icon('pin')}Faisalabad, Pakistan</span></div></div>
  <div class="signature-art">
@@ -186,10 +186,11 @@ write('index','','Syed Usman Shah, senior full-stack developer with 6+ years of 
  </div>
  <a href="#introduction" class="descend" aria-label="Scroll to about me">${icon('top')}</a>
 </section>
-${home.about()}
-${home.approach()}
 ${home.selected()}
+${home.about()}
 ${home.offers()}
+${home.toolkit()}
+${home.approach()}
 ${quickFaqs()}
 ${home.getInTouch()}`)
 

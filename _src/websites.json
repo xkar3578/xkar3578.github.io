@@ -19,7 +19,7 @@
         "I added collection pages with sorting, filters and a choice of grid layouts. Each product card shows the style name, price and sale status."
       ]
     ],
-    "result": "Shoppers can open a collection from the campaign, narrow the selection and compare outfits without opening every product page.",
+    "result": "On phones and desktops, shoppers can go straight from a campaign photo to a collection, filter outfits and compare prices in the grid.",
     "shots": [
       "Seasonal campaign with a link to shop the collection",
       "Portrait campaign with the collection link below the model",
@@ -50,7 +50,7 @@
         "I organized the agency offering into a grid. Each service has a short description and its own links for package details and inquiries."
       ]
     ],
-    "result": "Visitors can move straight to training or compare agency packages and inquire about a specific service.",
+    "result": "New sellers can go straight to courses. Store owners looking for help can compare agency packages and ask about a specific service.",
     "shots": [
       "Training and agency homepage with a diagram of selling platforms",
       "Platform diagram above the introduction and compact navigation",
@@ -80,7 +80,7 @@
         "I built product rows that pair cover art with the full title and price. Readers can add a book to their cart from the row, while bulk orders and tracking have separate links in the header."
       ]
     ],
-    "result": "Readers can compare editions side by side and move from a subject collection to the cart in the same view.",
+    "result": "Readers can compare titles and covers to find the right edition, then add it to the cart without leaving the collection.",
     "shots": [
       "Bookstore homepage with a featured subject and category navigation",
       "Mobile bookstore showing the code books campaign and category shortcuts",
@@ -112,7 +112,7 @@
         "I used a condensed menu and a separate search control on smaller screens. The homepage keeps the delivery offer visible above the featured products."
       ]
     ],
-    "result": "Shoppers can browse by brand or department, or go directly to search when they know the style they want.",
+    "result": "Shoppers can browse by brand or department. On mobile, they can search for a specific style without opening the menu.",
     "shots": [
       "Footwear banner and store navigation by brand and department",
       "Compact search and menu controls above the footwear campaign",
@@ -145,7 +145,7 @@
         "I placed the certificate of analysis section beside the catalog in the main menu. On mobile, the product row scrolls horizontally so the labels remain readable."
       ]
     ],
-    "result": "Visitors can compare listings on a phone or desktop and reach the documentation section from the main menu.",
+    "result": "Visitors can compare full product names and prices on a phone, then open the certificates of analysis section from the main menu.",
     "shots": [
       "Research catalog with a row of labeled products and a documentation link",
       "Mobile product carousel and compact store navigation"
@@ -176,7 +176,7 @@
         "I gave wholesale inquiries a separate entry in the main navigation. A delivery notice runs above the header so visitors can check the ordering window before they browse."
       ]
     ],
-    "result": "Mobile shoppers can return to saved items, check the cart and access their account without reopening the main menu.",
+    "result": "Mobile shoppers can switch between saved items and the cart from the bottom bar. Wholesale buyers have a separate link for inquiries.",
     "shots": [
       "Medical supplies storefront with retail, wholesale and cart links",
       "Mobile shop with a bottom toolbar for saved items, cart and account"
@@ -207,7 +207,7 @@
         "I arranged the collection introduction and product imagery side by side on desktop. The mobile layout brings the catalog below a compact summary and keeps account and cart controls in the header."
       ]
     ],
-    "result": "Visitors can move from the collection overview to individual listings and find documentation through the same navigation.",
+    "result": "Visitors can browse products and bundles, find documentation in the menu and access their cart from the mobile header.",
     "shots": [
       "Dark green storefront with gold accents and a collection introduction",
       "Mobile introduction above the product catalog and account controls"
