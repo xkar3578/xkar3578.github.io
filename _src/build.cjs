@@ -199,9 +199,18 @@ ${intro('Process','How we’ll work together','You’ll see a working version ea
 ${home.processDetails()}
 <div class="wrap more"><a class="textlink" href="faq.html">Read the FAQ ${icon('right')}</a></div>`)
 
+// Include totals in the controls so a tap can announce the count before the cards arrive.
+const projectFilters=['All','Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs'].map(type=>{
+  const count=type==='All'?projects.length:projects.filter(p=>p.types.includes(type)).length
+  const id=type==='Websites'?'':' id="'+type.toLowerCase()+'"'
+  return `<button type="button" aria-pressed="${type==='All'}" data-filter="${type}" data-count="${count}"${id}>${type}</button>`
+}).join('')
 write('projects','Projects','Explore Shopify stores, WordPress websites, React projects and web, mobile and desktop applications by Syed Usman Shah.',()=>`
 ${intro('Portfolio','My projects','Explore the seven websites I built independently, from fashion storefronts to an e-commerce academy, alongside my work on web, mobile and desktop apps.')}
-<div class="wrap archive" id="websites"><div class="filters" role="group" aria-label="Filter projects">${['All','Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs'].map((t,i)=>`<button type="button" aria-pressed="${!i}" data-filter="${t}"${t!=='Websites'?' id="'+t.toLowerCase()+'"':''}>${t}</button>`).join('')}<span role="status">${projects.length} projects</span></div>
+<div class="wrap archive" id="websites">
+<script>
+${fs.readFileSync(path.join(__dirname,'filters.js'),'utf8')}</script>
+<div class="filters" role="group" aria-label="Filter projects">${projectFilters}<span role="status">${projects.length} projects</span></div>
 <div class="cards">${projects.map((p,i)=>card(p,i<2)).join('')}</div></div>`)
 
 write('services','Services','Custom apps, Shopify storefronts, WordPress websites and backend development by Syed Usman Shah.',()=>`

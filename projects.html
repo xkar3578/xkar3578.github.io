@@ -33,7 +33,39 @@
  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="i i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg><svg class="i i-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
 <section class="intro"><div class="backdrop" aria-hidden="true"><img src="assets/terminal.webp" width="1774" height="887" alt="" fetchpriority="high"></div><div class="wrap"><p class="over">Portfolio</p><h1>My projects<span>.</span></h1><p class="lead">Explore the seven websites I built independently, from fashion storefronts to an e-commerce academy, alongside my work on web, mobile and desktop apps.</p></div></section>
-<div class="wrap archive" id="websites"><div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="All" id="all">All</button><button type="button" aria-pressed="false" data-filter="Websites">Websites</button><button type="button" aria-pressed="false" data-filter="Shopify" id="shopify">Shopify</button><button type="button" aria-pressed="false" data-filter="WordPress" id="wordpress">WordPress</button><button type="button" aria-pressed="false" data-filter="E-commerce" id="e-commerce">E-commerce</button><button type="button" aria-pressed="false" data-filter="Web" id="web">Web</button><button type="button" aria-pressed="false" data-filter="Mobile" id="mobile">Mobile</button><button type="button" aria-pressed="false" data-filter="Desktop" id="desktop">Desktop</button><button type="button" aria-pressed="false" data-filter="APIs" id="apis">APIs</button><span role="status">16 projects</span></div>
+<div class="wrap archive" id="websites">
+<script>
+// Run before the first button is parsed, without waiting for deferred scripts.
+{
+  const archive=document.currentScript.parentElement
+  const filter=()=>{
+    const buttons=[...archive.querySelectorAll('[data-filter]')]
+    const active=buttons.find(b=>b.dataset.filter.toLowerCase()===location.hash.slice(1))||buttons[0]
+    if(!active)return
+    const {filter:type,count}=active.dataset
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===active)))
+    for(const card of archive.querySelectorAll('[data-categories]')){
+      const wasHidden=card.hidden
+      card.hidden=type!=='All'&&!card.dataset.categories.split(' ').includes(type)
+      card.querySelector('.card')?.classList.toggle('appear',wasHidden&&!card.hidden)
+    }
+    const status=archive.querySelector('[role="status"]')
+    if(status)status.textContent=count+' project'+(count==='1'?'':'s')
+  }
+  archive.addEventListener('click',event=>{
+    const button=event.target.closest('[data-filter]')
+    if(!button)return
+    // Keep the controls in place when the chosen filter is also a section ID.
+    const hash='#'+button.dataset.filter.toLowerCase()
+    if(location.hash!==hash)history.pushState(null,'',hash)
+    filter()
+  })
+  addEventListener('hashchange',filter)
+  // Apply deep links and early taps to any cards that arrived after the tap.
+  document.addEventListener('readystatechange',filter,{once:true})
+}
+</script>
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="All" data-count="16" id="all">All</button><button type="button" aria-pressed="false" data-filter="Websites" data-count="7">Websites</button><button type="button" aria-pressed="false" data-filter="Shopify" data-count="2" id="shopify">Shopify</button><button type="button" aria-pressed="false" data-filter="WordPress" data-count="4" id="wordpress">WordPress</button><button type="button" aria-pressed="false" data-filter="E-commerce" data-count="7" id="e-commerce">E-commerce</button><button type="button" aria-pressed="false" data-filter="Web" data-count="13" id="web">Web</button><button type="button" aria-pressed="false" data-filter="Mobile" data-count="2" id="mobile">Mobile</button><button type="button" aria-pressed="false" data-filter="Desktop" data-count="3" id="desktop">Desktop</button><button type="button" aria-pressed="false" data-filter="APIs" data-count="5" id="apis">APIs</button><span role="status">16 projects</span></div>
 <div class="cards"><article data-categories="Desktop APIs">
 <a class="card" href="work/hyperspin.html">
 <div class="cover capture" data-slug="hyperspin"><img src="assets/screens/hyperspin.webp"  alt="HyperSpin’s system selection wheel over an arcade theme"><span class="count">4 screens</span></div>

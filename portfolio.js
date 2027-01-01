@@ -38,29 +38,6 @@ document.addEventListener('keydown',event=>{
 for(const eventName of ['click','focusin'])document.addEventListener(eventName,event=>{
   if(!event.target.closest('.bar'))toggle(false)
 })
-if($('.filters')){
-  const buttons = [...document.querySelectorAll('[data-filter]')]
-  function filter(){
-    const type=buttons.find(b=>b.dataset.filter.toLowerCase()===location.hash.slice(1))?.dataset.filter||'All'
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)))
-    let count=0
-    for(const card of document.querySelectorAll('[data-categories]')){
-      const wasHidden=card.hidden
-      card.hidden=type!=='All'&&!card.dataset.categories.split(' ').includes(type)
-      card.querySelector('.card').classList.toggle('appear',wasHidden&&!card.hidden)
-      if(!card.hidden)count++
-    }
-    $('.filters span').textContent=count+' project'+(count===1?'':'s')
-  }
-  buttons.forEach(button=>button.onclick=()=>{
-    // Keep the controls in place when the chosen filter is also a section ID.
-    const hash='#'+button.dataset.filter.toLowerCase()
-    if(location.hash!==hash)history.pushState(null,'',hash)
-    filter()
-  })
-  addEventListener('hashchange',filter)
-  filter()
-}
 
 const expand=$('.enlarge')
 if(expand){

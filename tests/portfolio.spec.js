@@ -71,12 +71,41 @@ test('Filters, theme and mobile menu',async({page})=>{
  await expect(page.locator('html')).toHaveAttribute('data-mode','light')
  for(const type of ['Websites','Shopify','WordPress','E-commerce','Web','Mobile','Desktop','APIs','All']){
    await page.locator('[data-filter="'+type+'"]').click()
-   await expect(page.locator('.cards article:visible')).toHaveCount(projects.filter(p=>type==='All'||p.types.includes(type)).length)
+   const count=projects.filter(p=>type==='All'||p.types.includes(type)).length
+   await expect(page.locator('.cards article:visible')).toHaveCount(count)
+   await expect(page.locator('.filters [role="status"]')).toHaveText(count+' project'+(count===1?'':'s'))
  }
  await page.goBack()
  await expect(page.locator('[data-filter="APIs"]')).toHaveAttribute('aria-pressed','true')
  await page.goForward()
  await expect(page.locator('[data-filter="All"]')).toHaveAttribute('aria-pressed','true')
+})
+test.describe('Mobile project filters',()=>{
+ test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ test('The first tap works while the shared script is still loading',async({page})=>{
+   let resume
+   const paused=new Promise(resolve=>{resume=resolve})
+   await page.route('**/portfolio.js*',async route=>{
+     await paused
+     await route.continue()
+   })
+   const button=page.locator('[data-filter="Websites"]')
+   const cards=page.locator('.cards article:visible')
+   try{
+     await page.goto(url('projects.html'),{waitUntil:'commit'})
+     await button.tap()
+     expect(await page.evaluate(()=>document.readyState)).not.toBe('complete')
+     await expect(button).toHaveAttribute('aria-pressed','true')
+     await expect(page).toHaveURL(url('projects.html#websites'))
+     await expect(cards).toHaveCount(websites.length)
+     await expect(page.locator('.filters [role="status"]')).toHaveText(websites.length+' projects')
+   }finally{
+     resume()
+   }
+   await page.waitForLoadState('load')
+   await expect(button).toHaveAttribute('aria-pressed','true')
+   await expect(cards).toHaveCount(websites.length)
+ })
 })
 test('Website and platform filters open directly',async({page})=>{
  await page.goto(url('projects.html#websites'))
